@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const page = await getPage('merci', lang === 'fr' ? 'merci' : 'thank-you', lang);
+const page = await getPage('merci', 'merci', lang);
 ---
 
 <BaseLayout {lang} title={page.seo.titre} description={page.seo.description} noindex footerCta={false}>

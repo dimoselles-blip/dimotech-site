@@ -1,0 +1,74 @@
+# ──────────────────────────────────────────────────────────────
+# About page (English): /en/about/ — English version of pages/fr/a-propos.yaml
+# [À FAIRE VALIDER] Story and values to be reviewed by Morelle.
+# ──────────────────────────────────────────────────────────────
+page: aPropos
+
+seo:
+  titre: About — DIMO Group, DIMO Tech and DIMO Tech Academy
+  description: "DIMO Group brings together DIMO Tech and DIMO Tech Academy, founded in 2022 in Cotonou, Benin. Our mission: help businesses and people work with their data and with AI."
+
+hero:
+  etiquette: About
+  titre: A Beninese data and AI company, founded in 2022.
+  texte: "DIMO Group brings together two complementary organisations: DIMO Tech, which works with businesses, and DIMO Tech Academy, which trains individuals."
+
+histoire:
+  etiquette: Our story
+  titre: Starting from local needs
+  texte: "DIMO Group was founded in 2022 in Cotonou by Morelle ATIN, a telecoms engineer turned data and AI consultant.\n\nThe starting point: businesses here produce a lot of data, but rarely use it to make decisions. And people who want to train for these jobs seldom find practical courses close to home.\n\nTwo organisations grew out of that: DIMO Tech for businesses, DIMO Tech Academy for individuals. In 2026, DIMO Tech organised the first SADIA, the African Summit on Data and Artificial Intelligence."
+  legendePhoto: SADIA 2026 — Godomey
+
+mission:
+  etiquette: Our mission
+  texte: Help businesses and people in French-speaking Africa work with their own data, and use AI with a method.
+
+entites:
+  etiquette: The group
+  titre: Two organisations, one goal
+  items:
+    - nom: DIMO Tech
+      texte: "Digital, data and AI services for businesses: consulting, team training, digital tools and digital communication. DIMO Tech also organises SADIA."
+      lien: /en/services/
+      bouton: See our services
+    - nom: DIMO Tech Academy
+      texte: The group's training school and the first hybrid Data & AI academy in Benin, based in Akpakpa. For individuals who want to learn data and AI.
+      lien: https://academy.dimotech.fr
+      bouton: Visit the Academy
+      externe: true
+
+valeurs:
+  etiquette: Our values
+  titre: What guides our work
+  items:
+    - titre: Practical first
+      texte: A successful project is a tool people use on Monday morning. We'd rather have a simple solution that gets used than a brilliant one that gathers dust.
+    - titre: Plain language
+      texte: No jargon to impress. You should understand what we propose, what it costs and what it changes.
+    - titre: Passing it on
+      texte: We train the people we work with, so they stay independent once we've gone.
+    - titre: More women in tech
+      texte: Data and AI are built with women too. We make sure of it in our courses, in our teams and on the SADIA stage.
+
+chiffres:
+  etiquette: In numbers
+  titre: A few landmarks
+  items:
+    - valeur: "2022"
+      label: DIMO Tech and DIMO Tech Academy founded
+    - valeur: "2"
+      label: organisations, for businesses and for individuals
+    - valeur: "4"
+      label: areas of expertise, from consulting to communication
+    - valeur: 100+
+      label: attendees at the first SADIA
+
+# Logos from assets/partenaires/ and assets/clients/ (hidden if there are none)
+partenaires:
+  etiquette: Partners
+  titre: Who we work with
+
+fondatrice:
+  titre: Meet the founder
+  texte: Morelle ATIN founded DIMO Group in 2022. Read about her path, from telecom networks to data and AI.
+  bouton: Read her story

@@ -26,7 +26,7 @@ export function organizationLd(site: URL, reglages: Reglages, logoUrl?: string) 
       addressLocality: 'Cotonou',
       addressCountry: 'BJ',
     },
-    areaServed: ['BJ', 'Afrique francophone'],
+    areaServed: { '@type': 'Country', name: 'BJ' },
     subOrganization: {
       '@type': 'EducationalOrganization',
       name: 'DIMO Tech Academy',

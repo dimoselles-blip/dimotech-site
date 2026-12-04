@@ -1,0 +1,78 @@
+# ──────────────────────────────────────────────────────────────
+# "Digital tools" page (English): /en/services/digital-solutions/
+# English version of services/fr/solutions-numeriques.yaml
+# [À FAIRE VALIDER] All texts on this page are to be reviewed by Morelle.
+# ──────────────────────────────────────────────────────────────
+cle: solutions
+ordre: 3
+titre: Digital tools
+resume: Websites, stock and sales management apps, VoIP phone systems connected to a CRM, hosting and business email.
+motsCles: [Websites, Management apps, VoIP + CRM, Hosting, Domain names, Business email]
+
+seo:
+  titre: Digital tools — websites, management apps, VoIP, hosting | DIMO Tech
+  description: Websites, stock and sales management apps, VoIP phone systems connected to a CRM, hosting, domain names and business email, in Cotonou.
+
+hero:
+  etiquette: Digital tools
+  titre: Your stock lives in a notebook. Your customers, in a phone.
+  texte: And your website, if you have one, hasn't changed in a long time. We set up the digital tools that keep your business running day to day, and keep them running with you.
+
+livrables:
+  etiquette: What we set up
+  titre: Simple tools, used every day
+  items:
+    - titre: Websites
+      texte: A clear, fast website that works well on a phone and tells people in a few seconds what you do and how to reach you.
+    - titre: Management apps
+      texte: "Stock, sales, till, customers: an ERP-style app built around the way you work, not the other way round."
+    - titre: VoIP phone system and CRM
+      texte: "Internet telephony connected to your customer relationship tool: every call is linked to the customer's record, and nothing gets lost when a colleague is away."
+    - titre: Hosting, domains and business email
+      texte: Your domain name, your website hosting and email addresses in your company's name (you@your-company.com), set up properly.
+
+etapes:
+  etiquette: How it works
+  titre: We look before we build
+  items:
+    - titre: Needs
+      texte: "We observe how you work today: who enters what, where, and what wastes time."
+    - titre: Mock-up
+      texte: You approve a mock-up before development starts. We adjust it until everything is clear.
+    - titre: Build
+      texte: We develop, test with your teams, then go live or install.
+    - titre: Onboarding and support
+      texte: "We train the users, then keep things running: updates, backups, small improvements."
+
+pourQui:
+  etiquette: Who it's for
+  titre: For businesses that have outgrown their tools
+  items:
+    - Shops and distributors managing a large stock.
+    - Companies that get a lot of customer calls.
+    - Small businesses with no website yet, or one that no longer reflects who they are.
+    - Organisations still emailing their customers from Gmail addresses.
+
+references:
+  etiquette: References
+  titre: Selected work
+  texte: "[À COMPLÉTER : client references for digital tools]"
+  items: []
+
+faq:
+  etiquette: FAQ
+  titre: Your questions about our tools
+  items:
+    - question: How long does it take to build a website?
+      reponse: It depends on the number of pages and the content available. The timeline is set out in the quote, and it allows for review time on your side.
+    - question: Will I be able to update my website myself?
+      reponse: "If you'd like to, yes: we choose a solution that allows it and show you how."
+    - question: I already have a domain name. Do I need a new one?
+      reponse: No, we keep it. We connect it to the new website and the new email addresses, keeping downtime during the switch to a minimum.
+    - question: How much does it cost?
+      reponse: "Every project is quoted after a first conversation. We also tell you the yearly costs (hosting, subscriptions, licences), so there are no surprises."
+
+cta:
+  titre: Let's talk about your tools
+  texte: Describe what wastes your time today. We'll suggest the simplest solution that fixes it.
+  bouton: Tell us about your project

@@ -1,0 +1,111 @@
+# ──────────────────────────────────────────────────────────────
+# "Corporate training" page (English): /en/services/corporate-training/
+# English version of services/fr/formation-entreprise.yaml
+# [À FAIRE VALIDER] All texts on this page are to be reviewed by Morelle.
+# No price shown ("quote on request") unless Morelle provides one.
+# ──────────────────────────────────────────────────────────────
+cle: formation
+ordre: 2
+titre: Corporate training
+resume: Hands-on training for your teams, including "AI at the office", a one-day course on using AI properly in everyday work.
+motsCles: [AI at the office, Data, Power BI, AI, AI agents, Your real cases]
+
+seo:
+  titre: Corporate training — AI at the office, data, Power BI | DIMO Tech
+  description: "Hands-on training for your teams: \"AI at the office\", one day to use AI well at work, plus tailored courses in data, Power BI and AI agents."
+
+hero:
+  etiquette: Corporate training
+  titre: Your teams already use AI. Rarely with a method.
+  texte: Hands-on training built around cases from your own business, so everyone knows what to do the very next day.
+
+photo:
+  fichier: sadia-2026-demo-groupe
+  legende: SADIA 2026 — Live demo
+
+offre:
+  etiquette: Flagship training
+  titre: AI at the office
+  meta:
+    - 1 day
+    - For your teams
+    - Quote on request
+  texte: Your teams probably already use ChatGPT or other AI tools, often without a method, sometimes with sensitive data. In one day, they learn to use them properly in their everyday work.
+  pointsTitre: By the end of the day, your teams can
+  points:
+    - write, summarise and proofread faster, while staying in control of the result;
+    - give clear instructions and check what the AI gives back;
+    - spot the information that should never go into an online tool.
+  optionsTitre: Depending on your needs, the day can be extended with
+  # [À CONFIRMER] Options: Morelle must confirm each line.
+  options:
+    - a one-hour AI assessment with management, followed by an AI roadmap;
+    - an AI usage policy for your company;
+    - a library of 100 ready-to-use prompts, organised by department;
+    - an online Q&A session, one month after the training.
+
+livrables:
+  etiquette: Tailored courses
+  titre: And courses built for your team
+  intro: The programme starts from your tools and your participants' level. Everyone works on examples taken from your business.
+  items:
+    - titre: Data
+      texte: Organise, clean and analyse data in Excel or Google Sheets, without formula errors or endless copy-pasting.
+    - titre: Power BI
+      texte: Build and read dashboards, from the first data import to the report shared with management.
+    - titre: AI, every day
+      texte: Use AI tools to write, summarise and analyse, with clear rules on what can be shared with them.
+    - titre: AI agents
+      texte: Understand what an AI agent is, then build a simple one that takes care of a repetitive task in your department.
+
+etapes:
+  etiquette: How it works
+  titre: From request to training day
+  items:
+    - titre: Scoping
+      texte: We discuss your goals, the number of participants and their level.
+    - titre: Programme and quote
+      texte: You receive a detailed programme and a quote. We adjust it until it suits you.
+    - titre: Training
+      texte: "Sessions are hands-on: every participant practises on cases close to their own work."
+    - titre: After the training
+      texte: Participants keep the course materials. We review with you what has changed in the teams.
+
+pourQui:
+  etiquette: Who it's for
+  titre: For teams that want to save time without taking risks
+  items:
+    - Management teams who want to set rules for AI use in the company.
+    - Admin, sales and finance teams who produce a lot of documents.
+    - Departments that spend hours in Excel every week.
+    - Institutions and NGOs training their staff or partners.
+
+encadre:
+  titre: Looking to train on your own?
+  texte: DIMO Tech Academy, our training school, runs Data & AI programmes for individuals, online and in Akpakpa.
+  bouton: Visit the Academy
+  lien: https://academy.dimotech.fr
+
+references:
+  etiquette: References
+  titre: Teams we have trained
+  texte: "[À COMPLÉTER : client references for corporate training]"
+  items: []
+
+faq:
+  etiquette: FAQ
+  titre: Your questions about training
+  items:
+    - question: Is any particular level needed for "AI at the office"?
+      reponse: No. Being comfortable with a computer and a web browser is enough. The day starts from how each person already works, from the simplest uses to the most advanced.
+    - question: Which AI tools do you use during the training?
+      reponse: "Widely available tools such as ChatGPT, or the ones your company already uses. What matters is the method: it works whatever the tool."
+    - question: Can the content be adapted to our sector?
+      reponse: "Yes, that's the idea: the examples and exercises come from your business."
+    - question: How much does a training course cost?
+      reponse: Every course is quoted based on the number of participants, the length and the options chosen.
+
+cta:
+  titre: Let's train your teams
+  texte: Tell us how many people are involved and what you expect from the training. We'll send you a proposal.
+  bouton: Request a quote

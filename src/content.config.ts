@@ -22,7 +22,8 @@ const reglages = defineCollection({
       telephoneLien: z.string(),
       whatsapp: z.string(),
       adresse: z.string().default(''),
-      ville: z.string(),
+      /** Ville et pays affichés, dans chaque langue */
+      ville: bi,
       carteLien: z.string().default(''),
     }),
     reseaux: z.array(

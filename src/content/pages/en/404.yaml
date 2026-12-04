@@ -1,0 +1,23 @@
+# ──────────────────────────────────────────────────────────────
+# 404 error page (English) — English version of pages/fr/404.yaml
+# ──────────────────────────────────────────────────────────────
+page: erreur
+
+seo:
+  titre: Page not found — DIMO Tech
+  description: This page doesn't exist or has moved.
+
+etiquette: Error 404
+titre: This page doesn't exist, or no longer does.
+texte: The address may have changed when the site was rebuilt. Here's how to find your way.
+
+liensTitre: Useful pages
+liens:
+  - label: Go to the home page
+    cle: accueil
+  - label: See our services
+    cle: services
+  - label: Explore SADIA
+    cle: sadia
+  - label: Contact us
+    cle: contact

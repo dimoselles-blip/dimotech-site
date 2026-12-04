@@ -1,0 +1,29 @@
+# ──────────────────────────────────────────────────────────────
+# Free guide page (English): /en/data-guide/
+# English version of pages/fr/guide-data.yaml. A "no distraction" page:
+# no menu, only the form. The guide's title, summary and table of
+# contents are in src/content/site/en.yaml ("guide" section).
+# ──────────────────────────────────────────────────────────────
+page: guide
+
+seo:
+  titre: Free guide "Getting started with data analysis" — DIMO Tech
+  description: Get DIMO Tech's free PDF guide "Débuter en Data Analyse" (in French), to understand what data can do for you and where to begin.
+
+hero:
+  etiquette: Free guide · PDF
+  titre: Getting started with data analysis
+  # [À FAIRE VALIDER] The guide is assumed to be in French only.
+  texte: "A free guide to understand what data analysis can do for you, and where to begin. The guide itself is written in French. Tell us your goal and we'll follow up with content that fits it."
+
+apprendreTitre: What you'll learn
+
+# [À FAIRE VALIDER]
+pourQuiTitre: Who it's for
+pourQui:
+  - You're a student or recent graduate wondering whether data is for you.
+  - You already work with Excel spreadsheets and want to get more out of them.
+  - You run a business and want to understand what your data can tell you.
+
+# Small back link at the top of the page
+retour: Return to the site

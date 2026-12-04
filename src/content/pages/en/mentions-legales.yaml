@@ -1,0 +1,55 @@
+# ──────────────────────────────────────────────────────────────
+# Legal notice (English): /en/legal-notice/
+# English version of pages/fr/mentions-legales.yaml.
+# [À FAIRE VALIDER] To be reviewed by Morelle (and ideally a lawyer).
+# Formatting: see the header of pages/fr/mentions-legales.yaml.
+# A line containing "[À COMPLÉTER]" is not shown.
+# ──────────────────────────────────────────────────────────────
+page: simple
+
+seo:
+  titre: Legal notice — DIMO Tech
+  description: Publisher, host and terms of use of the dimotech.fr website.
+
+etiquette: Legal information
+titre: Legal notice
+miseAJour: Updated in December 2026
+
+blocs:
+  - titre: Publisher
+    texte: |
+      The dimotech.fr website is published by:
+
+      - **Company:** DIMO Group SARL
+      - **Registered office:** [À COMPLÉTER : registered office address]
+      - **City:** Cotonou, Benin
+      - **RCCM (trade register):** [À COMPLÉTER : RCCM number]
+      - **IFU (tax ID):** [À COMPLÉTER : IFU number]
+      - **Publication director:** Morelle ATIN
+      - **Email:** [contact@dimotech.fr](mailto:contact@dimotech.fr)
+      - **Phone:** [+229 01 43 37 36 86](tel:+2290143373686)
+
+  # [À FAIRE VALIDER] Host details to be checked on hostinger.com
+  - titre: Hosting
+    texte: |
+      The website is hosted by Hostinger International Ltd, 61 Lordou Vironos Street, 6023 Larnaca, Cyprus.
+
+      Website forms are handled by a small script installed with this host, then stored in Brevo. Details are in the [privacy policy](/en/privacy/).
+
+  - titre: Intellectual property
+    texte: |
+      The texts, logos and brands on this website (DIMO Tech, DIMO Tech Academy, SADIA) belong to DIMO Group SARL. Any reproduction, even partial, requires prior written permission.
+
+      The SADIA 2026 photos are the work of @emmanueldiazwinsou and may not be reused without the photographer's consent.
+
+  - titre: Links to other websites
+    texte: |
+      This website links to other websites, such as the DIMO Tech Academy platform and social networks. DIMO Group SARL is not responsible for their content.
+
+  - titre: Personal data
+    texte: |
+      How we use the information you send us is explained in the [privacy policy](/en/privacy/).
+
+  - titre: Contact
+    texte: |
+      For any question about this website, email [contact@dimotech.fr](mailto:contact@dimotech.fr).

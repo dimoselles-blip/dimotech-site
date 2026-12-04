@@ -1,0 +1,86 @@
+# ──────────────────────────────────────────────────────────────
+# "Data & AI consulting" page (English): /en/services/data-ai-consulting/
+# English version of services/fr/conseil-data-ia.yaml
+# [À FAIRE VALIDER] All texts on this page are to be reviewed by Morelle.
+# ──────────────────────────────────────────────────────────────
+cle: conseil
+ordre: 1
+titre: Data & AI consulting
+resume: We bring your numbers together in clear dashboards and automate the tasks that eat up your team's time.
+motsCles: [Assessment, Power BI, Looker Studio, Automation, AI agents, Roadmap]
+
+seo:
+  titre: Data & AI consulting in Cotonou — dashboards, automation | DIMO Tech
+  description: Data and AI assessments, Power BI and Looker Studio dashboards, automation of repetitive tasks and AI roadmaps for businesses in Benin.
+
+hero:
+  etiquette: Data & AI consulting
+  titre: Your numbers are everywhere. Except where you need them.
+  texte: "In Excel, in WhatsApp, in your team's heads. We bring them together and make them readable, so you can make decisions."
+
+photo:
+  fichier: sadia-2026-demo-groupe
+  legende: SADIA 2026 — Live demo
+
+livrables:
+  etiquette: What we deliver
+  titre: From diagnosis to a tool you use every day
+  intro: Four types of engagement, on their own or one after another.
+  items:
+    - titre: Data and AI assessment
+      texte: "We map your data: where it lives, who fills it in, how reliable it is. You leave with a clear list of what can be improved, and what can wait."
+    - titre: Dashboards
+      texte: "Sales, stock, cash collection, Mobile Money: your key figures in Power BI or Looker Studio, readable on a laptop or a phone, and updated automatically when your sources allow it."
+    - titre: Automation and AI agents
+      texte: "Reminders, reports, double data entry, answers to frequent questions: we automate repetitive tasks, and set up AI agents where they genuinely save time."
+    - titre: AI roadmap
+      texte: A plan over several months that says which AI tools to adopt, in what order, with which rules and on what budget.
+
+etapes:
+  etiquette: How it works
+  titre: Four steps, each with a result
+  items:
+    - titre: First conversation
+      texte: A meeting to understand your business, your tools and the question you want answered.
+    - titre: Assessment
+      texte: We look at your files and working habits with the people who use them. You get a clear picture and a list of priorities.
+    - titre: Implementation
+      texte: We build the dashboard or the automation, test it with you on your real data, then train the people who will use it.
+    - titre: Follow-up
+      texte: A few weeks later, we check that the tool is being used and still meets your needs, and adjust what needs adjusting.
+
+pourQui:
+  etiquette: Who it's for
+  titre: For companies that have data, but no overall view
+  items:
+    - Business owners who spend their evenings pulling Excel files together.
+    - Sales managers who want to track sales by product, area or salesperson.
+    - Finance teams who match Mobile Money payments and invoices by hand.
+    - Institutions and NGOs that need to report figures to their partners.
+
+# Client references: while "texte" and "items" are empty, the section is hidden.
+references:
+  etiquette: References
+  titre: They trusted us with their data
+  texte: "[À COMPLÉTER : client references for data & AI consulting]"
+  items: []
+
+faq:
+  etiquette: FAQ
+  titre: Your questions about data & AI consulting
+  items:
+    - question: Do we need clean data before we start?
+      reponse: "No. Most companies start with incomplete Excel files, notebooks and WhatsApp screenshots. That's exactly what the assessment is for: sorting things out and seeing what can be done with them."
+    - question: "Power BI or Looker Studio: which one should we choose?"
+      reponse: It depends on the tools you already use and on your budget. Looker Studio is free and connects easily to Google Sheets. Power BI works well with Excel and Microsoft 365. We recommend one or the other after the assessment.
+    - question: Does our data stay confidential?
+      reponse: Yes. Your data is used only for the project, and we can sign a non-disclosure agreement before we start.
+    - question: How much does it cost?
+      reponse: Every project is quoted after a first conversation. The price depends on the number of data sources, the tools chosen and how many people need training.
+    - question: What happens after delivery?
+      reponse: We train the people who will use the tool and leave you simple documentation. If your needs change, the dashboard can change with you.
+
+cta:
+  titre: Let's talk about your numbers
+  texte: Tell us what you'd like to know every morning when you pick up your phone. We'll tell you how to get there.
+  bouton: Tell us about your project

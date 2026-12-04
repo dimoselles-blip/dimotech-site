@@ -1,0 +1,127 @@
+# ──────────────────────────────────────────────────────────────
+# SADIA page (English): /en/sadia/ — English version of pages/fr/sadia.yaml
+# [À FAIRE VALIDER] texts are shown: Morelle should review them.
+# [À COMPLÉTER] / [À ANNONCER] values are never shown.
+# Programme and speakers: one file per item in src/content/programme/
+# and src/content/intervenants/ (both languages in the same file).
+# ──────────────────────────────────────────────────────────────
+page: sadia
+
+seo:
+  titre: SADIA — African Summit on Data and Artificial Intelligence
+  description: SADIA brings together the people moving data and AI forward in Africa. Look back at the 2026 edition in Godomey, Benin, and join the waiting list for 2027.
+
+hero:
+  etiquette: Organised by DIMO Tech
+  nom: African Summit on Data and Artificial Intelligence
+  # [À FAIRE VALIDER] English version of the slogan
+  slogan: Africa innovates. Africa connects. Africa builds its future.
+  editionLabel: Next edition
+  # Replace with the dates and venue, e.g. "26–28 August 2027 — Cotonou"
+  edition: "[À ANNONCER : dates and venue of SADIA 2027]"
+  editionVide: 2027 edition, dates and venue coming soon
+  boutonAttente: Get news about 2027
+  boutonPartenaire: Become a partner
+  legendePhoto: SADIA 2026 — Godomey
+
+# 2027 dates, in YYYY-MM-DD format (same values as the French file).
+prochaineEdition:
+  nom: SADIA 2027
+  debut: ""
+  fin: ""
+  lieu: ""
+  ville: ""
+
+# [À FAIRE VALIDER] Why SADIA exists and who it is for
+sommet:
+  etiquette: The summit
+  titre: A place for the people moving data and AI forward in Africa
+  texte: "In Benin and across French-speaking Africa, many people work on data and AI: students, entrepreneurs, researchers, companies, public bodies. SADIA gives them a place to meet, share what works and what doesn't, and start projects together.\n\nThe first edition took place from 27 to 29 August 2026, at the Bibliothèque Bénin Excellence in Godomey."
+  publicsTitre: Who the summit is for
+  publics:
+    - Students and recent graduates who want to get into data and AI.
+    - Professionals and entrepreneurs who already use these tools, or want to start.
+    - Business leaders and public decision-makers.
+    - Researchers, trainers and people building the digital ecosystem.
+    - Partners who want to support data and AI on the continent.
+  legendePhoto: SADIA 2026 — On stage
+
+chiffres:
+  etiquette: 2026 edition
+  titre: The 2026 edition in numbers
+  items:
+    - valeur: "27–29"
+      label: August 2026, three days of talks
+    - valeur: Godomey
+      label: at the Bibliothèque Bénin Excellence
+    - valeur: 100+
+      label: attendees
+    - valeur: ≈10
+      label: partners
+    - valeur: "29.08"
+      label: gala evening
+
+galerie:
+  etiquette: Gallery
+  titre: Three days in Godomey
+  credit: "SADIA 2026 photos: @emmanueldiazwinsou"
+
+# [À FAIRE VALIDER]
+gala:
+  etiquette: The gala
+  titre: The gala evening
+  date: 29 August 2026
+  texte: The summit closed with a gala evening on 29 August 2026. Speakers, partners and attendees carried on the conversation over dinner.
+
+programme:
+  etiquette: Programme
+  titre: 2027 programme
+  edition: 2027
+  vide: Programme coming soon
+
+intervenants:
+  etiquette: Speakers
+  titre: 2027 speakers
+  edition: 2027
+  vide: Speakers coming soon
+
+# Logos: assets/partenaires/ folder (the section is hidden while it is empty)
+partenaires:
+  etiquette: Partners
+  titre: They supported the 2026 edition
+  edition: 2026
+
+partenariat:
+  etiquette: Become a partner
+  titre: Put your name on SADIA 2027
+  # [À FAIRE VALIDER]
+  texte: "Partnering with SADIA means meeting students, companies and institutions interested in data and AI, and supporting an event organised in Benin, for Africa. Tell us what you have in mind: the organising team will get back to you with a proposal."
+  niveauxTitre: Partnership levels
+  # [À COMPLÉTER : partnership levels, same as in the French file]
+  niveaux: []
+  formTitre: Partnership request
+
+attente:
+  etiquette: Waiting list
+  titre: Be the first to know
+  texte: "Dates, venue, programme, registration opening: leave your details and we'll write to you as soon as there's news about the 2027 edition."
+
+# [À FAIRE VALIDER]
+faq:
+  etiquette: FAQ
+  titre: Your questions about SADIA
+  items:
+    - question: When will SADIA 2027 take place?
+      reponse: The dates and venue will be announced on this page. Join the waiting list to hear first.
+    - question: Who can attend?
+      reponse: "Anyone interested in data and AI: students, professionals, entrepreneurs, researchers, institutions."
+    - question: How can I propose a talk?
+      reponse: Write to us through the contact form, choose the "SADIA" subject, and tell us the topic you'd like to cover.
+    - question: How can I become a partner or sponsor?
+      reponse: Fill in the partnership form on this page. The organising team will get back to you to discuss it.
+    - question: Who organises SADIA?
+      reponse: SADIA is organised by DIMO Tech, based in Cotonou. The organising committee is led by its founder, Morelle ATIN.
+
+organisation:
+  texte: Organised by
+  lien: About DIMO Tech

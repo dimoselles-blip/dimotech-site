@@ -1,0 +1,81 @@
+# ──────────────────────────────────────────────────────────────
+# Founder page (English): /en/morelle-atin/
+# English version of pages/fr/morelle-atin.yaml. Written in the first person.
+# [À FAIRE VALIDER] Every line on this page is to be reviewed by Morelle.
+# The portrait goes in assets/photos/morelle-atin-portrait.jpg.
+# ──────────────────────────────────────────────────────────────
+page: fondatrice
+
+seo:
+  titre: Morelle ATIN — Telecoms & ICT Engineer, Data & AI Consultant
+  description: Founder of DIMO Group (DIMO Tech, DIMO Tech Academy) and of SADIA, Morelle ATIN advises companies and trains teams in data and AI, in Cotonou, Benin.
+
+hero:
+  etiquette: Founder
+  nom: Morelle ATIN
+  titre: Telecoms & ICT Engineer · Data & AI Consultant · Founder of DIMO Group
+  intro: I started my career in telecoms, configuring and commissioning networks. Today, I help companies and institutions put their data and AI to work, and I train people who want to get into the field.
+
+parcours:
+  etiquette: Background
+  titre: From telecom networks to data
+  etapes:
+    - repere: Education
+      titre: Master's degree in telecommunications engineering
+    - repere: ≈ 8 years
+      titre: Telecom networks
+      texte: I spent around eight years configuring and commissioning networks.
+    - repere: Then
+      titre: The move to data and AI
+      texte: I turned to data analysis and artificial intelligence.
+    - repere: "2022"
+      titre: DIMO Tech and DIMO Tech Academy
+      texte: "I set up two complementary organisations: one works with companies, the other trains individuals."
+    - repere: "2026"
+      titre: The first SADIA
+      texte: I organise the first African Summit on Data and Artificial Intelligence, in Godomey.
+
+aujourdhui:
+  etiquette: Today
+  titre: What I do today
+  items:
+    - I run DIMO Group and lead the SADIA organising committee.
+    - I train teams and individuals, and I work with companies as a data and AI consultant.
+    - I have been a member of the Internet Society Benin chapter since 2018.
+    # [OPTIONAL, À CONFIRMER] Remove "[À CONFIRMER]" to show this line.
+    - "[À CONFIRMER] I founded Reelance, a freelance video-editing platform for French-speaking Africa."
+
+interventions:
+  etiquette: Speaking
+  titre: Talks and panels
+  items:
+    - date: August 2026
+      titre: SADIA 2026
+      texte: Organiser of the African Summit on Data and Artificial Intelligence, in Godomey.
+    - date: 30 October 2026
+      titre: BPIF
+      texte: "Moderated the panel \"Why keep traffic local? Performance, costs and resilience of the Beninese Internet\"."
+    - date: ""
+      titre: "[À COMPLÉTER : other talks and workshops]"
+
+certifications:
+  etiquette: Certifications
+  titre: Certifications
+  items:
+    - Internet Society certificate, 2026
+    - Train-the-trainer course in community wireless networks
+    - "[À COMPLÉTER : other certifications]"
+
+inviter:
+  titre: Organising an event?
+  texte: "Keynote, panel, workshop, moderation: send me a few lines with the date, the topic and the expected audience."
+  bouton: Invite me to speak
+
+# Label of the LinkedIn link (the URL is in src/content/reglages.yaml)
+linkedin: Follow me on LinkedIn
+
+# Areas of expertise, for search engines (not shown)
+expertises:
+  - Data
+  - Artificial intelligence
+  - Telecommunications

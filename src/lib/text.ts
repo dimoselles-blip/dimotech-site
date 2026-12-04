@@ -20,16 +20,18 @@ export function filled<T>(value: T | null | undefined): T | undefined {
 }
 
 /**
- * Typographie française : espaces insécables fines avant ; : ! ? et
- * insécables à l'intérieur des guillemets « ».
+ * Typographie : apostrophe courbe (l’IA, don’t) dans les deux langues.
+ * Français : espaces insécables fines avant ; : ! ? et insécables à
+ * l'intérieur des guillemets « ». Anglais : guillemets courbes “ ”.
  */
 export function typo(input: string, lang: Lang): string {
-  if (lang !== 'fr') return input;
-  return input
-    .replace(/ ([;:!?])(?=\s|$|<)/g, ' $1')
-    .replace(/« /g, '« ')
-    .replace(/ »/g, ' »')
-    .replace(/(\d) (\d{3})(?!\d)/g, '$1 $2');
+  const out = input.replace(/(\p{L})'(\p{L})/gu, '$1\u2019$2');
+  if (lang !== 'fr') return out.replace(/"([^"\n]+)"/g, '\u201c$1\u201d');
+  return out
+    .replace(/ ([;:!?])(?=\s|$|<)/g, '\u202f$1')
+    .replace(/« /g, '«\u00a0')
+    .replace(/ »/g, '\u00a0»')
+    .replace(/(\d) (\d{3})(?!\d)/g, '$1\u202f$2');
 }
 
 /** Applique `typo` à toutes les chaînes d'un objet (contenu chargé depuis YAML). */

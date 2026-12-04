@@ -73,3 +73,9 @@ inviter:
 
 # Libellé du lien vers LinkedIn (l'adresse est dans src/content/reglages.yaml)
 linkedin: Me suivre sur LinkedIn
+
+# Domaines d'expertise, pour les moteurs de recherche (non affichés)
+expertises:
+  - Data
+  - Intelligence artificielle
+  - Télécommunications

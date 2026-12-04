@@ -16,8 +16,7 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const slug = lang === 'fr' ? 'guide-data' : 'data-guide';
-const [page, site, reglages] = await Promise.all([getPage('guide', slug, lang), getSite(lang), getReglages()]);
+const [page, site, reglages] = await Promise.all([getPage('guide', 'guide-data', lang), getSite(lang), getReglages()]);
 const points = site.guide.points.filter(isFilled);
 const pourQui = page.pourQui.filter(isFilled);
 ---

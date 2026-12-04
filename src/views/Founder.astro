@@ -44,7 +44,7 @@ const jsonLd = [
     ...(portrait ? { image: new URL(portrait.meta.src, siteUrl).href } : {}),
     worksFor: { '@id': new URL('/#organisation', siteUrl).href, '@type': 'Organization', name: 'DIMO Tech' },
     memberOf: { '@type': 'Organization', name: 'Internet Society Bénin' },
-    knowsAbout: ['Data', 'Intelligence artificielle', 'Télécommunications'],
+    ...(page.expertises.length ? { knowsAbout: page.expertises } : {}),
     ...(linkedin ? { sameAs: [linkedin] } : {}),
   },
 ];

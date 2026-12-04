@@ -1,0 +1,41 @@
+# ──────────────────────────────────────────────────────────────
+# Thank-you page (English): /en/thank-you/ — English version of pages/fr/merci.yaml
+# Shown after a form is sent. The message depends on the form
+# (/en/thank-you/?formulaire=guide, contact…). Not indexed by search engines.
+# ──────────────────────────────────────────────────────────────
+page: merci
+
+seo:
+  titre: Thank you — DIMO Tech
+  description: We've received your message.
+
+etiquette: Sent
+
+defaut:
+  titre: Got it, thank you.
+  texte: Thanks for your message. We'll get back to you as soon as possible.
+
+messages:
+  guide:
+    titre: Your guide is on its way.
+    texte: "The guide \"Débuter en Data Analyse\" will reach your inbox within a few minutes. Remember to check your spam and Promotions folders."
+  contact:
+    titre: Your request has been sent.
+    texte: "We read every request and will get back to you by email or phone to set up a first conversation. Something urgent? Message us on WhatsApp."
+  newsletter:
+    titre: You're subscribed.
+    texte: The next DIMO Tech letter will arrive in your inbox. Check your spam folder if you don't see it.
+  attente:
+    titre: You're on the list.
+    texte: You'll be among the first to hear the dates of SADIA 2027 and when registration opens.
+  partenaire:
+    titre: Thank you for your interest in SADIA.
+    texte: We've received your partnership request. The organising team will get back to you to discuss it.
+
+liensTitre: In the meantime
+# "cle": accueil, services, sadia, fondatrice, aPropos, contact…
+liens:
+  - label: Explore our services
+    cle: services
+  - label: See SADIA in pictures
+    cle: sadia

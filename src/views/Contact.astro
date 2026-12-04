@@ -17,7 +17,7 @@ const [page, site, reglages] = await Promise.all([getPage('contact', 'contact', 
 const c = reglages.contact;
 const d = page.direct;
 const hasAddress = isFilled(c.adresse);
-const mapQuery = hasAddress ? encodeURIComponent(`${c.adresse}, ${c.ville}`) : '';
+const mapQuery = hasAddress ? encodeURIComponent(`${c.adresse}, ${c.ville.fr}`) : '';
 const mapLink = isFilled(c.carteLien) ? c.carteLien : hasAddress ? `https://www.google.com/maps/search/?api=1&query=${mapQuery}` : '';
 
 const siteUrl = Astro.site ?? new URL('https://dimotech.fr');
@@ -89,7 +89,7 @@ const jsonLd = [
                       <br />
                     </>
                   )}
-                  {c.ville}
+                  {c.ville[lang]}
                 </span>
               </p>
             </dd>

@@ -1,0 +1,28 @@
+# ──────────────────────────────────────────────────────────────
+# Contact page (English): /en/contact/ — English version of pages/fr/contact.yaml
+# The contact details themselves are in src/content/reglages.yaml.
+# Form fields are in src/content/site/en.yaml ("formulaires" section).
+# ──────────────────────────────────────────────────────────────
+page: contact
+
+seo:
+  titre: Contact — DIMO Tech, Cotonou, Benin
+  description: Contact DIMO Tech about data and AI consulting, corporate training, a digital tool, a talk by Morelle ATIN or SADIA.
+
+hero:
+  etiquette: Contact
+  titre: Tell us about your project.
+  texte: Describe what you need in a few lines. We'll get back to you to set up a first conversation.
+
+formTitre: Your request
+
+direct:
+  titre: Reach us directly
+  texte: Prefer to write or call?
+  whatsapp: WhatsApp
+  whatsappAide: Same number for calls and WhatsApp.
+  telephone: Phone
+  email: Email
+  adresse: Address
+  carte: Show the map
+  carteNote: The map is loaded from Google Maps, only if you click.

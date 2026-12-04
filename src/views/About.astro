@@ -20,9 +20,8 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const slug = lang === 'fr' ? 'a-propos' : 'about';
 const [page, site, partenaires, clients] = await Promise.all([
-  getPage('aPropos', slug, lang),
+  getPage('aPropos', 'a-propos', lang),
   getSite(lang),
   getPartenaires(),
   getClients(),

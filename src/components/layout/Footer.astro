@@ -130,7 +130,7 @@ const year = new Date().getFullYear();
           </div>
           <div>
             <dt class="mono">{p.adresse}</dt>
-            <dd>{isFilled(c.adresse) ? c.adresse : c.ville}</dd>
+            <dd>{isFilled(c.adresse) ? c.adresse : c.ville[lang]}</dd>
           </div>
         </dl>
       </div>

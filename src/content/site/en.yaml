@@ -1,0 +1,227 @@
+# ──────────────────────────────────────────────────────────────
+# Shared texts for all English pages:
+# menu, footer, forms, cookie banner.
+# (Textes communs à toutes les pages anglaises.)
+# ──────────────────────────────────────────────────────────────
+
+nomSite: DIMO Tech
+description: Data and AI consulting, corporate training, digital tools and digital communication, based in Cotonou, Benin.
+lienEvitement: Skip to content
+
+# Main menu. "academy" opens academy.dimotech.fr in a new tab.
+navigation:
+  - cle: services
+    label: Services
+  - cle: sadia
+    label: SADIA
+  - cle: academy
+    label: Academy
+  - cle: fondatrice
+    label: Founder
+  - cle: aPropos
+    label: About
+  - cle: contact
+    label: Contact
+
+boutonGuide: Free guide
+
+menu:
+  ouvrir: Menu
+  fermer: Close
+  ouvrirAria: Open the menu
+  fermerAria: Close the menu
+  navAria: Main navigation
+
+langue:
+  aria: Site language
+  fr: Français
+  en: English
+
+nouvelOnglet: opens in a new tab
+
+whatsapp:
+  label: Message DIMO Tech on WhatsApp
+
+filAriane:
+  aria: Breadcrumb
+  accueil: Home
+
+# Full-screen photo viewer (SADIA gallery)
+visionneuse:
+  aria: Photo viewer
+  ouvrir: Enlarge photo
+  fermer: Close
+  precedente: Previous photo
+  suivante: Next photo
+
+faq:
+  etiquette: FAQ
+
+libelles:
+  etape: Step
+  # Read by screen readers on the logo: "DIMO Tech — home"
+  logoAccueil: home
+  # Start of the link under consent boxes: "Read our privacy policy"
+  voirLa: Read our
+  champPiege: Leave this field empty
+  # Title of the table of contents on legal pages
+  sommaire: On this page
+
+piedDePage:
+  accroche: Let's talk about your data.
+  texte: Tell us where you stand and what is costing you time. We'll set up a first conversation to see where to start.
+  bouton: Tell us about your project
+  titreNavigation: Site
+  titreContact: Contact
+  titreReseaux: Social
+  titreGroupe: DIMO Group
+  groupe:
+    - nom: DIMO Tech
+      texte: Digital, data and AI services for businesses.
+    - nom: DIMO Tech Academy
+      texte: Data & AI training, online and in Akpakpa.
+      lien: https://academy.dimotech.fr
+    - nom: SADIA
+      texte: The African Summit on Data and AI.
+  newsletter:
+    titre: The DIMO Tech letter
+    texte: Practical advice on data and AI, and the dates of our events.
+  mentions: Legal notice
+  confidentialite: Privacy
+  cookies: Cookie settings
+  societe: DIMO Group SARL
+  droits: All rights reserved.
+  creditPhotos: "SADIA 2026 photos: @emmanueldiazwinsou"
+  retourHaut: Back to top
+  whatsapp: WhatsApp
+  telephone: Phone
+  email: Email
+  adresse: Address
+
+# "Free guide" block (home page, guide page, end of service pages)
+guide:
+  etiquette: Free guide
+  titre: Getting started with data analysis
+  texte: "A PDF guide to understand what data analysis can do for you, and where to begin. Tell us your goal and we'll follow up with content that fits it."
+  # [À COMPLÉTER : 3 to 5 points from the guide's table of contents]
+  points:
+    - "[À COMPLÉTER : point 1]"
+    - "[À COMPLÉTER : point 2]"
+    - "[À COMPLÉTER : point 3]"
+  # The cover shows the real PDF, which is in French: keep the French title.
+  couverture:
+    surtitre: Guide pratique
+    titre: Débuter en Data Analyse
+    soustitre: Les bases pour lire, nettoyer et présenter vos données.
+    edition: DIMO Tech — Édition 2026
+  court:
+    titre: Get the free guide "Débuter en Data Analyse"
+    texte: Free, as a PDF, straight to your inbox.
+
+formulaires:
+  obligatoire: required
+  facultatif: optional
+  envoiEnCours: Sending…
+  succes: Sent. Thank you!
+  confidentialiteLien: privacy policy
+  erreurs:
+    requis: This field is required.
+    email: "Please check the email address (for example: name@company.com)."
+    choix: Please choose an option.
+    consentement: Please tick the box to continue.
+    envoi: "Your message didn't go through. Please try again in a moment, or message us on WhatsApp."
+    resume: "Please check the form:"
+  champs:
+    prenom:
+      label: First name
+      placeholder: ""
+    nom:
+      label: Last name
+    nomComplet:
+      label: Full name
+    email:
+      label: Email
+      placeholder: you@example.com
+    whatsapp:
+      label: WhatsApp
+      placeholder: "+229 …"
+    telephone:
+      label: Phone or WhatsApp
+      placeholder: "+229 …"
+    profil:
+      label: You are
+    objectif:
+      label: Your goal
+    entreprise:
+      label: Company or organisation
+    fonction:
+      label: Job title
+    sujet:
+      label: Subject
+    budget:
+      label: Budget
+    message:
+      label: Your message
+      aide: "A few lines are enough: what you do, what's getting in the way, what you'd like to achieve."
+    organisation:
+      label: Organisation
+    contact:
+      label: Contact person
+    niveau:
+      label: Partnership level you have in mind
+    newsletterEmail:
+      label: Your email address
+      placeholder: you@example.com
+  options:
+    profil:
+      - valeur: ETUDIANT
+        label: Student
+      - valeur: PROFESSIONNEL
+        label: Professional
+      - valeur: ENTREPRENEUR
+        label: Entrepreneur
+      - valeur: ENTREPRISE
+        label: Company
+    objectif:
+      - valeur: DATA
+        label: Get started with data
+        aide: Learn the basics and know where to begin.
+      - valeur: IA
+        label: Use AI better, every day
+        aide: Save time at work, and use AI properly.
+    sujet:
+      - valeur: conseil
+        label: Data & AI consulting
+      - valeur: formation
+        label: Corporate training
+      - valeur: solutions
+        label: Digital tools
+      - valeur: communication
+        label: Digital communication
+      - valeur: intervention
+        label: Invite Morelle to speak
+      - valeur: sadia
+        label: SADIA
+      - valeur: autre
+        label: Something else
+    # [À CONFIRMER : budget ranges in FCFA]
+    budget: []
+  consentement:
+    guide: I agree to receive the guide and emails from DIMO Tech. I can unsubscribe at any time.
+    contact: I agree that DIMO Tech may use this information to get back to me.
+    newsletter: I agree to receive the DIMO Tech letter. I can unsubscribe at any time.
+    sadia: I agree that DIMO Tech may email me about SADIA.
+  boutons:
+    guide: Send me the guide
+    contact: Send my request
+    newsletter: Subscribe
+    attente: Join the waiting list
+    partenaire: Send the request
+  # [À FAIRE VALIDER] The guide is assumed to exist in French only.
+  noteGuide: Sent by email as a PDF, in French.
+
+cookies:
+  texte: With your consent, we measure visits to improve the site. Nothing is switched on until you choose.
+  accepter: Accept
+  refuser: Decline
+  lien: Learn more

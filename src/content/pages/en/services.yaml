@@ -1,0 +1,43 @@
+# ──────────────────────────────────────────────────────────────
+# "Services" overview page (English): /en/services/
+# Each service has its own file in src/content/services/en/.
+# [À FAIRE VALIDER] Texts to be reviewed by Morelle.
+# ──────────────────────────────────────────────────────────────
+page: services
+
+seo:
+  titre: Services — data & AI consulting, training, digital tools, communication | DIMO Tech
+  description: "Four areas of expertise for businesses in Benin and French-speaking Africa: data and AI consulting, team training, digital tools and digital communication."
+
+hero:
+  etiquette: Services
+  titre: Understand your numbers, equip your teams, get noticed.
+  texte: "DIMO Tech works with small and large companies and with institutions, in Benin and across French-speaking Africa. Call on one team or combine several: you keep a single point of contact."
+
+liste:
+  etiquette: The 4 areas
+  titre: Four areas of expertise
+  lien: See the details
+
+combinaisons:
+  etiquette: How they fit together
+  titre: Most projects touch more than one area
+  intro: A few typical paths. Every project starts with a conversation, to see what you actually need.
+  items:
+    - titre: Keep track of your sales
+      poles: [conseil, formation]
+      texte: We bring your sales together in a dashboard, then train the people who will use it. A tool nobody can read is a tool nobody uses.
+    - titre: Follow up with your customers
+      poles: [solutions, conseil]
+      texte: We set up a phone system connected to a customer relationship tool. That data then shows where your sales come from, and where they slip away.
+    - titre: Launch an offer
+      poles: [solutions, communication]
+      texte: We build the website or sales page, then the campaign that brings in the right customers. You know how many leads each action brought you.
+    - titre: Adopt AI safely
+      poles: [formation, conseil]
+      texte: We train your teams to use AI day to day, then work with them to spot the repetitive tasks that can be automated.
+
+cta:
+  titre: Not sure where to start?
+  texte: "Describe your situation in a few lines. We'll tell you where to begin, even if the answer is \"not yet\"."
+  bouton: Tell us about your project

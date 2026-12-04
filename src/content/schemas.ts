@@ -245,6 +245,8 @@ const fondatrice = z.object({
   certifications: z.object({ ...section, items: z.array(s) }),
   inviter: cta,
   linkedin: s,
+  /** Domaines d'expertise (données structurées, invisibles à l'écran) */
+  expertises: z.array(s).default([]),
 });
 
 /** Page À propos */

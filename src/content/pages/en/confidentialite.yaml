@@ -1,0 +1,80 @@
+# ──────────────────────────────────────────────────────────────
+# Privacy policy (English): /en/privacy/
+# English version of pages/fr/confidentialite.yaml.
+# [À FAIRE VALIDER] To be reviewed by Morelle, and ideally a lawyer,
+# especially the retention period and transfers outside Benin.
+# ──────────────────────────────────────────────────────────────
+page: simple
+
+seo:
+  titre: Privacy policy — DIMO Tech
+  description: How DIMO Tech uses and protects the information you send through the website's forms, and how to exercise your rights.
+
+etiquette: Your data
+titre: Privacy policy
+intro: "This page explains, in plain words, what we do with the information you share with us on dimotech.fr. It follows Law No. 2017-20 of 20 April 2018 on the Digital Code of the Republic of Benin."
+miseAJour: Updated in December 2026
+
+blocs:
+  - titre: Who is responsible for your data?
+    texte: |
+      DIMO Group SARL, which operates the DIMO Tech brand, in Cotonou, Benin.
+
+      For any question about your data: [contact@dimotech.fr](mailto:contact@dimotech.fr).
+
+  - titre: What we collect
+    texte: |
+      Only what you type into our forms:
+
+      - **Free guide:** first name, email, profile, goal, and WhatsApp number if you give it.
+      - **Contact and quotes:** name, email, phone, subject and message; company, job title and budget if you provide them.
+      - **SADIA:** first name, last name, email, organisation and profile for the waiting list; your organisation's details for a partnership request.
+      - **Newsletter:** your email address.
+
+      We also record the page you sent the form from and the language of the site, to understand what interests you.
+
+  - titre: Why we use it
+    texte: |
+      - To send you the guide you asked for, then content related to the goal you chose.
+      - To answer your contact or quote request.
+      - To keep you informed about SADIA, if you joined the waiting list or offered a partnership.
+      - To send you the DIMO Tech letter, if you subscribed.
+
+      Every form asks for your consent with a checkbox. We never sell or rent your data.
+
+  - titre: Brevo, our email tool
+    texte: |
+      Information from the forms is stored in Brevo, an email marketing service run by a French company. Brevo hosts this data in the European Union and acts only on our behalf.
+
+      Every email we send includes an unsubscribe link.
+
+  - titre: How long we keep it
+    texte: |
+      We keep your data for as long as you stay subscribed, and no longer than three years after our last exchange. You can ask us to delete it at any time.
+
+  - titre: Who can see it
+    texte: |
+      Only the DIMO Tech team, and Brevo to send the emails. For a SADIA partnership request, members of the organising committee may also see it.
+
+  - titre: Your rights
+    texte: |
+      At any time, you can:
+
+      - find out what information we hold about you;
+      - have it corrected;
+      - object to its use;
+      - ask for it to be deleted.
+
+      Email us at [contact@dimotech.fr](mailto:contact@dimotech.fr). If you're not satisfied with our answer, you can contact Benin's data protection authority, the Autorité de Protection des Données à caractère Personnel ([APDP](https://apdp.bj)).
+
+  - titre: Cookies and analytics
+    texte: |
+      The website sets no advertising or analytics cookies without your consent.
+
+      When we measure visits to the site (Google Analytics) or the performance of our ads (Meta pixel), a banner first asks for your choice. You can change it later with the "Cookie settings" link at the bottom of every page.
+
+      The Google Maps map on the Contact page only loads if you click to show it.
+
+  - titre: Changes
+    texte: |
+      We may update this page, for example if we add a new tool. The date of the last update is shown at the top of the page.

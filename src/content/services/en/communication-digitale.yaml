@@ -1,0 +1,78 @@
+# ──────────────────────────────────────────────────────────────
+# "Digital communication" page (English): /en/services/digital-communication/
+# English version of services/fr/communication-digitale.yaml
+# [À FAIRE VALIDER] All texts on this page are to be reviewed by Morelle.
+# ──────────────────────────────────────────────────────────────
+cle: communication
+ordre: 4
+titre: Digital communication
+resume: Social media, graphic design, video and marketing campaigns, so customers can find you and understand what you do.
+motsCles: [Social media, Graphic design, Video, Motion design, Campaigns]
+
+seo:
+  titre: Digital communication — social media, design, video, campaigns | DIMO Tech
+  description: Social media strategy and management, graphic design, video and motion design, and marketing campaigns for businesses in Benin and French-speaking Africa.
+
+hero:
+  etiquette: Digital communication
+  titre: You post often. Your customers barely notice.
+  texte: A page updated at random is not a strategy. We help you say clearly what you do, to the right people, with content that looks the part.
+
+livrables:
+  etiquette: What we do
+  titre: A consistent image, wherever people see you
+  items:
+    - titre: Social media strategy and management
+      texte: Editorial line, calendar, writing, posting and replying to comments, on the networks where your customers actually are.
+    - titre: Graphic design
+      texte: "Logo, brand guidelines, social media visuals, posters, brochures: the same colours and the same tone on every format."
+    - titre: Video and motion design
+      texte: Short videos for TikTok and Instagram, company films, animations that explain an offer in a few seconds.
+    - titre: Marketing campaigns
+      texte: Ad campaigns on Facebook, Instagram or TikTok, with a clear goal at the start and results tracked at the end.
+
+etapes:
+  etiquette: How it works
+  titre: Understand first, then post
+  items:
+    - titre: Listening
+      texte: We get to know your offer, your customers and your competitors.
+    - titre: Strategy
+      texte: We define the messages, the networks to focus on and how often to post.
+    - titre: Production
+      texte: We create the content and show it to you before anything goes out.
+    - titre: Measurement
+      texte: "Every month, you get a clear review: what worked, what didn't, and what we're changing."
+
+pourQui:
+  etiquette: Who it's for
+  titre: For people with something to say, and little time to say it
+  items:
+    - Companies that want a social media presence without spending their days on it.
+    - Brands launching a product or an offer.
+    - Event organisers who need to fill a room.
+    - Institutions and NGOs that want their work to be better known.
+
+references:
+  etiquette: References
+  titre: Selected campaigns
+  texte: "[À COMPLÉTER : client references for digital communication]"
+  items: []
+
+faq:
+  etiquette: FAQ
+  titre: Your questions about communication
+  items:
+    - question: Do we need to be on every network?
+      reponse: No. Two well-run accounts beat five abandoned ones. We choose with you the networks where your customers really are.
+    - question: Who approves the posts?
+      reponse: You do. Nothing goes out without your approval, especially at the start. Over time, we can agree on a lighter process.
+    - question: Can results be measured?
+      reponse: "Yes. We track simple, useful indicators: reach, messages received, quote requests, and sales when possible. Not just likes."
+    - question: How much does it cost?
+      reponse: Quote on request, depending on the number of networks, how often you post and the content to produce (visuals, videos).
+
+cta:
+  titre: Let's talk about your image
+  texte: Show us your current social media and tell us what you want to achieve. We'll tell you what we would change first.
+  bouton: Tell us about your project
