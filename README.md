@@ -43,7 +43,7 @@ bloc qui l'utilise ne s'affiche pas (jamais d'image cassée).
 | `assets/logos/dimotech-academy-logo.png` ✓ | Bloc Academy |
 | `assets/logos/sadia-logo.png` ✓ / `sadia-logo-blanc.png` ✓ | Sections SADIA (version blanche sur fond sombre) |
 | `assets/photos/sadia-2026-*.jpg` ✓ | Photos du SADIA 2026 ; textes alternatifs dans `src/content/photos.yaml` |
-| `assets/photos/morelle-atin-portrait.jpg` | Portrait de la fondatrice |
+| `assets/photos/morelle-atin-portrait.jpg` ✓ | Portrait de la fondatrice |
 | `assets/partenaires/*.png` | Logos des partenaires (PNG transparent ou SVG) |
 | `assets/clients/*.png` | Logos des clients |
 | `assets/guide/debuter-en-data-analyse.pdf` | Le guide gratuit |
