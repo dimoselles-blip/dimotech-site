@@ -6,10 +6,11 @@ import { findImage, image, type AssetImage } from './images';
  * est souple pour accepter de petites variations de nom.
  */
 
-/** Logo DIMO Tech pour fond sombre (version blanche / négative). */
+/** Logo DIMO Tech (DIMO en bleu, TECH en orange : lisible sur fond sombre). */
 export function logoDimoTech(): AssetImage | undefined {
   return (
     image('logos/dimotech-logo-blanc') ??
+    image('logos/dimotech-logo') ??
     image('logos/dimo-tech-logo-blanc') ??
     findImage(['dimo', 'logo', 'blanc'], ['academy', 'sadia', 'group']) ??
     findImage(['dimo', 'logo', 'white'], ['academy', 'sadia', 'group']) ??
@@ -21,6 +22,7 @@ export function logoDimoTech(): AssetImage | undefined {
 export function logoAcademy(): AssetImage | undefined {
   return (
     image('logos/dimotech-academy-logo-blanc') ??
+    image('logos/dimotech-academy-logo') ??
     findImage(['academy', 'logo', 'blanc']) ??
     findImage(['academy', 'logo', 'white']) ??
     findImage(['academy', 'logo'])

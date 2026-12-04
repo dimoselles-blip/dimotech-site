@@ -35,17 +35,19 @@ npm run check      # vérifie les types et les fichiers de contenu
 Chaque image est détectée automatiquement : tant qu'un fichier manque, le
 bloc qui l'utilise ne s'affiche pas (jamais d'image cassée).
 
+✓ = fichier déjà présent dans le dépôt.
+
 | Fichier | Usage |
 |---|---|
-| `assets/logos/dimotech-logo-blanc.svg` (ou `.png`) | Logo de l'en-tête et du pied de page |
-| `assets/logos/dimotech-academy-logo-blanc.png` | Bloc Academy |
-| `assets/logos/sadia-logo-blanc.png` | Sections SADIA |
+| `assets/logos/dimotech-logo.png` ✓ | Logo de l'en-tête et du pied de page |
+| `assets/logos/dimotech-academy-logo.png` ✓ | Bloc Academy |
+| `assets/logos/sadia-logo.png` ✓ / `sadia-logo-blanc.png` ✓ | Sections SADIA (version blanche sur fond sombre) |
+| `assets/photos/sadia-2026-*.jpg` ✓ | Photos du SADIA 2026 ; textes alternatifs dans `src/content/photos.yaml` |
 | `assets/photos/morelle-atin-portrait.jpg` | Portrait de la fondatrice |
-| `assets/photos/sadia-2026-*.jpg` | Galerie SADIA (`sadia-2026-une.jpg` = photo principale) |
-| `assets/photos/sadia-2026-gala-*.jpg` | Photos du gala |
 | `assets/partenaires/*.png` | Logos des partenaires (PNG transparent ou SVG) |
 | `assets/clients/*.png` | Logos des clients |
-| `assets/guide/guide-couverture.jpg` | Couverture du guide PDF |
+| `assets/guide/debuter-en-data-analyse.pdf` | Le guide gratuit |
+| `assets/guide/guide-couverture.jpg` | Couverture du guide (sinon couverture dessinée en CSS) |
 | `assets/fonts/satoshi/Satoshi-Medium.woff2` et `Satoshi-Bold.woff2` | Police des titres (sinon DM Sans) |
 
 La documentation complète (modifier un texte, déployer, liste des

@@ -1,7 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import { ROUTES, type Lang } from '~/i18n/routes';
-import type { PageOf } from '~/lib/content';
+import { photoAlt, type PageOf } from '~/lib/content';
 import { logoSadia } from '~/lib/brand';
 import { image, imagesNamed } from '~/lib/images';
 import { isFilled } from '~/lib/text';
@@ -17,9 +17,10 @@ interface Props {
 
 const { lang, num, content } = Astro.props;
 const logo = logoSadia();
-// Photo principale : « sadia-2026-une » si elle existe, sinon la première photo du sommet (hors gala).
+// Photo principale : la plénière (voir assets/README.md), sinon la première photo du sommet hors gala.
 const photo =
-  image('photos/sadia-2026-une') ?? imagesNamed('sadia-2026').find((p) => !p.name.includes('gala') && !p.isSvg);
+  image('photos/sadia-2026-scene-pleniere') ?? imagesNamed('sadia-2026').find((p) => !p.name.includes('gala') && !p.isSvg);
+const alt = photo ? await photoAlt(photo.name, lang) : '';
 const motif = photo ? '' : networkSvg({ width: 1200, height: 520, count: 70, seed: 2026, maxDist: 130 });
 const next = isFilled(content.prochaineEdition) ? content.prochaineEdition : content.prochaineEditionVide;
 ---
@@ -38,7 +39,7 @@ const next = isFilled(content.prochaineEdition) ? content.prochaineEdition : con
                 formats={['avif', 'webp']}
                 widths={[640, 960, 1280, 1920]}
                 sizes="(min-width: 90rem) 1280px, 92vw"
-                alt=""
+                alt={alt}
                 loading="lazy"
                 decoding="async"
               />
@@ -121,6 +122,15 @@ const next = isFilled(content.prochaineEdition) ? content.prochaineEdition : con
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  /* Voile sombre en bas de la photo : rend le logo lisible */
+  .sadia-feature__photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(5 11 22 / 0.88), rgb(5 11 22 / 0) 55%);
+    pointer-events: none;
   }
 
   .sadia-feature__placeholder {

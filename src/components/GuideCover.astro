@@ -1,11 +1,12 @@
 ---
 /*
- * Couverture du guide. Si un fichier « guide-couverture » existe dans
- * assets/guide/, il est utilisé. Sinon : couverture sobre en CSS.
+ * Couverture du guide. Si une image existe dans assets/guide/ (de
+ * préférence nommée « guide-couverture »), elle est utilisée.
+ * Sinon : couverture sobre en CSS.
  */
 import { Image } from 'astro:assets';
 import type { SiteData } from '~/lib/content';
-import { image } from '~/lib/images';
+import { image, images } from '~/lib/images';
 import { networkSvg } from '~/lib/network';
 
 interface Props {
@@ -14,7 +15,7 @@ interface Props {
 }
 
 const { site, eager = false } = Astro.props;
-const cover = image('guide/guide-couverture');
+const cover = image('guide/guide-couverture') ?? images('guide')[0];
 const c = site.guide.couverture;
 const motif = networkSvg({ width: 300, height: 200, count: 26, seed: 7, maxDist: 70 });
 ---

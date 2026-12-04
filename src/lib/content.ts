@@ -9,6 +9,12 @@ export type SiteData = CollectionEntry<'site'>['data'];
 export type Reglages = CollectionEntry<'reglages'>['data'];
 export type Service = CollectionEntry<'services'>['data'] & { id: string };
 
+/** Texte alternatif d'une photo (src/content/photos.yaml), dans la langue demandée. */
+export async function photoAlt(name: string, lang: Lang): Promise<string> {
+  const entry = await getEntry('photos', name);
+  return entry?.data.alt[lang] ?? '';
+}
+
 export async function getSite(lang: Lang): Promise<SiteData> {
   const entry = await getEntry('site', lang);
   if (!entry) throw new Error(`Fichier de contenu manquant : src/content/site/${lang}.yaml`);

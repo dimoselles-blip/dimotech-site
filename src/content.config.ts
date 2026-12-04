@@ -124,7 +124,20 @@ const clients = defineCollection({
   schema: logoEntry,
 });
 
+/** Lit la liste des photos et donne à chaque ligne l'identifiant de son fichier. */
+function listePhotos(text: string) {
+  const data = parseYaml(text) as Array<Record<string, unknown>> | null;
+  return (data ?? []).map((item) => ({ ...item, id: String(item.fichier) }));
+}
+
+/** Textes alternatifs des photos : src/content/photos.yaml */
+const photos = defineCollection({
+  loader: file('./src/content/photos.yaml', { parser: listePhotos }),
+  schema: z.object({ fichier: z.string(), alt: bi }),
+});
+
 export const collections = {
+  photos,
   site,
   reglages,
   pages,

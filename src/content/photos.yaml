@@ -1,0 +1,60 @@
+# ──────────────────────────────────────────────────────────────
+# Textes alternatifs des photos (lus par les lecteurs d'écran et
+# Google). Une ligne par photo de assets/photos/, sans l'extension.
+# Pour ajouter une photo : déposez-la dans assets/photos/ puis
+# ajoutez ses deux textes ici.
+# Toutes les photos SADIA 2026 : © @emmanueldiazwinsou (signature
+# visible sur le bord gauche, à ne pas recadrer).
+# ──────────────────────────────────────────────────────────────
+- fichier: sadia-2026-scene-pleniere
+  alt:
+    fr: Une intervenante prend la parole devant le public du SADIA 2026
+    en: A speaker addresses the SADIA 2026 audience
+- fichier: sadia-2026-scene-duo-intervenantes
+  alt:
+    fr: Deux intervenantes sur la scène du SADIA 2026
+    en: Two speakers on stage at SADIA 2026
+- fichier: sadia-2026-public-salle
+  alt:
+    fr: Le public suit les échanges au SADIA 2026
+    en: Attendees following the sessions at SADIA 2026
+- fichier: sadia-2026-public-micro-jeunes
+  alt:
+    fr: De jeunes participants posent une question au SADIA 2026
+    en: Young attendees asking a question at SADIA 2026
+- fichier: sadia-2026-echange-public
+  alt:
+    fr: Échange avec le public pendant le SADIA 2026
+    en: Q&A with the audience at SADIA 2026
+- fichier: sadia-2026-question-participant
+  alt:
+    fr: Un participant intervient pendant une session du SADIA 2026
+    en: An attendee speaks during a SADIA 2026 session
+- fichier: sadia-2026-public-participantes
+  alt:
+    fr: Des participantes au SADIA 2026
+    en: Attendees at SADIA 2026
+- fichier: sadia-2026-public-participant
+  alt:
+    fr: Un participant au SADIA 2026
+    en: An attendee at SADIA 2026
+- fichier: sadia-2026-demo-groupe
+  alt:
+    fr: Démonstration en petit groupe au SADIA 2026
+    en: Small-group demo at SADIA 2026
+- fichier: sadia-2026-gala-accueil
+  alt:
+    fr: Panneau d'accueil du gala du SADIA 2026
+    en: Welcome sign at the SADIA 2026 gala
+- fichier: sadia-2026-gala-table-sourires
+  alt:
+    fr: Invités au gala du SADIA 2026
+    en: Guests at the SADIA 2026 gala
+- fichier: sadia-2026-gala-table-invites
+  alt:
+    fr: Soirée de gala du SADIA 2026
+    en: SADIA 2026 gala evening
+- fichier: sadia-2026-gala-buffet
+  alt:
+    fr: Buffet du gala du SADIA 2026
+    en: Buffet at the SADIA 2026 gala

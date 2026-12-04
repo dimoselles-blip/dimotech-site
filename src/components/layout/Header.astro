@@ -35,7 +35,7 @@ const c = reglages.contact;
 <header class="site-header" data-header>
   <div class="container site-header__inner">
     <a href={homeHref} class="site-header__brand" aria-label={`${site.nomSite} — ${lang === 'fr' ? 'accueil' : 'home'}`}>
-      <Logo height={30} />
+      <Logo height={32} />
     </a>
 
     <nav class="site-nav" aria-label={site.menu.navAria}>
@@ -189,7 +189,7 @@ const c = reglages.contact;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
+    gap: 1rem;
     height: 100%;
   }
 
@@ -198,6 +198,24 @@ const c = reglages.contact;
     align-items: center;
     min-height: 44px;
     flex: none;
+  }
+
+  /* Logo un peu plus petit sur mobile, pour garder le bouton « Guide gratuit » visible */
+  .site-header__brand :global(.logo) {
+    height: 24px;
+    width: auto;
+  }
+
+  @media (min-width: 30em) {
+    .site-header__brand :global(.logo) {
+      height: 28px;
+    }
+  }
+
+  @media (min-width: 64em) {
+    .site-header__brand :global(.logo) {
+      height: 32px;
+    }
   }
 
   /* Navigation desktop */
@@ -256,7 +274,7 @@ const c = reglages.contact;
   .site-header__actions {
     display: flex;
     align-items: center;
-    gap: clamp(0.75rem, 1.5vw, 1.5rem);
+    gap: clamp(0.5rem, 1.5vw, 1.5rem);
   }
 
   .site-header__cta {

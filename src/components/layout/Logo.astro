@@ -18,6 +18,7 @@ const width = logo ? Math.round((logo.meta.width / logo.meta.height) * height) :
       height={height}
       alt="DIMO Tech"
       class:list={['logo', className]}
+      style={`--h:${height}px`}
       decoding="async"
     />
   ) : (
@@ -30,6 +31,7 @@ const width = logo ? Math.round((logo.meta.width / logo.meta.height) * height) :
 <style>
   .logo {
     display: block;
+    height: var(--h);
     width: auto;
   }
 
