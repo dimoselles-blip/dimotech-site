@@ -1,5 +1,110 @@
+# ──────────────────────────────────────────────────────────────
+# Page « Formation en entreprise » (français) : /services/formation-entreprise/
+# [À FAIRE VALIDER] Tous les textes de cette page sont à relire par Morelle.
+# Pas de prix affiché : « sur devis », sauf si Morelle en donne.
+# ──────────────────────────────────────────────────────────────
 cle: formation
 ordre: 2
 titre: Formation en entreprise
 resume: Des formations pratiques pour vos équipes, dont « L'IA au bureau », une journée pour bien utiliser l'IA dans le travail de tous les jours.
 motsCles: [L'IA au bureau, Data, Power BI, IA, Agents IA, Sur mesure]
+
+seo:
+  titre: Formation en entreprise — L'IA au bureau, data, Power BI | DIMO Tech
+  description: "Des formations pratiques pour vos équipes : « L'IA au bureau », une journée pour bien utiliser l'IA au travail, et des formations sur mesure en data, Power BI et agents IA."
+
+hero:
+  etiquette: Formation en entreprise
+  titre: Vos équipes utilisent déjà l'IA. Rarement avec méthode.
+  texte: Des formations pratiques, construites à partir de cas tirés de votre activité, pour que chacun sache quoi faire dès le lendemain.
+
+photo:
+  fichier: sadia-2026-demo-groupe
+  legende: SADIA 2026 — Démonstration
+
+offre:
+  etiquette: Offre phare
+  titre: L'IA au bureau
+  meta:
+    - 1 journée
+    - Pour vos équipes
+    - Sur devis
+  texte: Vos équipes utilisent sans doute déjà ChatGPT ou d'autres outils d'IA, souvent sans méthode, parfois avec des données sensibles. En une journée, elles apprennent à s'en servir correctement dans leur travail de tous les jours.
+  pointsTitre: À la fin de la journée, vos équipes savent
+  points:
+    - rédiger, résumer et relire plus vite, en gardant la main sur le résultat ;
+    - formuler des consignes claires et vérifier ce que l'IA leur répond ;
+    - reconnaître les informations à ne jamais confier à un outil en ligne.
+  optionsTitre: Selon vos besoins, la journée peut être complétée par
+  # [À CONFIRMER] Liste des options : Morelle doit confirmer chaque ligne.
+  options:
+    - un diagnostic IA d'une heure avec la direction, suivi d'une feuille de route IA ;
+    - une charte d'utilisation de l'IA pour votre entreprise ;
+    - une bibliothèque de 100 consignes prêtes à l'emploi, classées par service ;
+    - une séance de questions en ligne, un mois après la formation.
+
+livrables:
+  etiquette: Formations sur mesure
+  titre: Et des formations construites pour votre équipe
+  intro: Le programme part de vos outils et du niveau des participants. Chacun travaille sur des exemples tirés de votre activité.
+  items:
+    - titre: Data
+      texte: Organiser, nettoyer et analyser des données dans Excel ou Google Sheets, sans erreurs de formule ni copier-coller à n'en plus finir.
+    - titre: Power BI
+      texte: Construire et lire des tableaux de bord, du premier import de données jusqu'au rapport partagé avec la direction.
+    - titre: L'IA au quotidien
+      texte: Utiliser les outils d'IA pour rédiger, synthétiser et analyser, avec des règles claires sur ce qu'on peut leur confier.
+    - titre: Agents IA
+      texte: Comprendre ce qu'est un agent IA, puis en construire un simple, qui prend en charge une tâche répétitive de votre service.
+
+etapes:
+  etiquette: Comment ça se passe
+  titre: De la demande à la formation
+  items:
+    - titre: Cadrage
+      texte: On échange avec vous sur les objectifs, le nombre de participants et leur niveau.
+    - titre: Programme et devis
+      texte: Vous recevez un programme détaillé et un devis. On l'ajuste jusqu'à ce qu'il vous convienne.
+    - titre: Formation
+      texte: "Les sessions sont pratiques : chaque participant manipule, sur des cas proches de son travail."
+    - titre: Après la formation
+      texte: Les participants repartent avec les supports. On fait le point avec vous sur ce qui a changé dans les équipes.
+
+pourQui:
+  etiquette: Pour qui
+  titre: Pour les équipes qui veulent gagner du temps sans prendre de risques
+  items:
+    - Les directions qui veulent encadrer l'usage de l'IA dans l'entreprise.
+    - Les équipes administratives, commerciales et financières, qui produisent beaucoup de documents.
+    - Les services qui passent des heures sur Excel chaque semaine.
+    - Les institutions et ONG qui forment leurs agents ou leurs partenaires.
+
+encadre:
+  titre: Vous voulez vous former à titre personnel ?
+  texte: DIMO Tech Academy, notre organisme de formation, propose des parcours Data & IA pour les particuliers, en ligne et à Akpakpa.
+  bouton: Découvrir l'Academy
+  lien: https://academy.dimotech.fr
+
+references:
+  etiquette: Références
+  titre: Ils ont formé leurs équipes avec nous
+  texte: "[À COMPLÉTER : références clients pour la formation en entreprise]"
+  items: []
+
+faq:
+  etiquette: Questions fréquentes
+  titre: Vos questions sur la formation
+  items:
+    - question: Faut-il un niveau particulier pour suivre « L'IA au bureau » ?
+      reponse: Non. Il suffit de savoir utiliser un ordinateur et un navigateur. La journée part des usages de chacun, du plus simple au plus avancé.
+    - question: Quels outils d'IA utilisez-vous pendant la formation ?
+      reponse: "Les outils grand public, comme ChatGPT, ou ceux que votre entreprise utilise déjà. L'important est la méthode : elle reste valable quel que soit l'outil."
+    - question: Peut-on adapter le contenu à notre secteur ?
+      reponse: "Oui, c'est le principe des formations sur mesure : les exemples et les exercices viennent de votre activité."
+    - question: Combien coûte une formation ?
+      reponse: Chaque formation fait l'objet d'un devis, selon le nombre de participants, la durée et les options retenues.
+
+cta:
+  titre: Formons vos équipes
+  texte: Dites-nous combien de personnes sont concernées et ce que vous attendez de la formation. On vous envoie une proposition.
+  bouton: Demander un devis

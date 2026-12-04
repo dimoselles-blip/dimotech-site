@@ -1,0 +1,78 @@
+---
+/* Grille de logos (partenaires, clients) : gris, en couleur au survol. */
+import type { Logo } from '~/lib/content';
+
+interface Props {
+  logos: Logo[];
+  newTab: string;
+}
+
+const { logos, newTab } = Astro.props;
+---
+
+<ul role="list" class="logo-grid" data-reveal>
+  {
+    logos.map((l) => (
+      <li class="logo-grid__item">
+        {l.lien ? (
+          <a href={l.lien} target="_blank" rel="noopener" class="logo-grid__link">
+            <img src={l.img.meta.src} width={l.img.meta.width} height={l.img.meta.height} alt={l.nom} loading="lazy" decoding="async" />
+            <span class="visually-hidden">({newTab})</span>
+          </a>
+        ) : (
+          <img src={l.img.meta.src} width={l.img.meta.width} height={l.img.meta.height} alt={l.nom} loading="lazy" decoding="async" />
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .logo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+  }
+
+  .logo-grid__item {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 3 / 2;
+    padding: 1.5rem;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .logo-grid img {
+    max-width: 100%;
+    max-height: 3.5rem;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: grayscale(1) brightness(1.6) contrast(0.9);
+    opacity: 0.75;
+    transition:
+      filter var(--dur) ease,
+      opacity var(--dur) ease;
+  }
+
+  .logo-grid__item:hover img,
+  .logo-grid__link:focus-visible img {
+    filter: none;
+    opacity: 1;
+  }
+
+  @media (min-width: 40em) {
+    .logo-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64em) {
+    .logo-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+</style>

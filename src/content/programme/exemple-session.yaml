@@ -1,0 +1,19 @@
+# ──────────────────────────────────────────────────────────────
+# MODÈLE : un fichier par temps fort du programme du SADIA.
+# Copiez ce fichier (ex. « 2027-08-26-ouverture.yaml »), remplissez-le,
+# puis passez « publie » à true. Tant que rien n'est publié, la page
+# affiche « Programme dévoilé prochainement ».
+# ──────────────────────────────────────────────────────────────
+publie: false
+edition: 2027
+# Date au format AAAA-MM-JJ
+jour: 2027-01-01
+heure: "09:00"
+titre:
+  fr: Titre de la session
+  en: Session title
+description:
+  fr: Une phrase pour décrire la session.
+  en: One sentence describing the session.
+# Noms des intervenants, tels qu'écrits dans leur fichier
+intervenants: []

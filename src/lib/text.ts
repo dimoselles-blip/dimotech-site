@@ -78,3 +78,36 @@ export function formatDate(date: Date, lang: Lang): { day: string; month: string
     iso: date.toISOString().slice(0, 10),
   };
 }
+
+function inline(input: string): string {
+  const escaped = input
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+  return escaped
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\(((?:https?:\/\/|mailto:|tel:|\/)[^)\s]+)\)/g, (_m, label: string, href: string) => {
+      const ext = /^https?:/.test(href);
+      return `<a href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${label}</a>`;
+    });
+}
+
+/**
+ * Texte long (pages légales, biographie) : une ligne vide sépare deux
+ * paragraphes, une ligne qui commence par « - » devient un point de liste.
+ * Gère aussi **gras** et [lien](https://…). Le reste est échappé.
+ */
+export function richBlocks(input: string): string {
+  return input
+    .trim()
+    .split(/\n\s*\n/)
+    .map((block) => {
+      const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+      if (lines.length && lines.every((l) => l.startsWith('- '))) {
+        return `<ul>${lines.map((l) => `<li>${inline(l.slice(2))}</li>`).join('')}</ul>`;
+      }
+      return `<p>${lines.map(inline).join('<br>')}</p>`;
+    })
+    .join('');
+}

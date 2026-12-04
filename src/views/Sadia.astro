@@ -1,0 +1,951 @@
+---
+import { Picture } from 'astro:assets';
+import { ROUTES, type Lang } from '~/i18n/routes';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import {
+  getIntervenants,
+  getPage,
+  getPartenairesEdition,
+  getProgramme,
+  getReglages,
+  getSite,
+  photoAlt,
+} from '~/lib/content';
+import { logoDimoTech, logoSadia } from '~/lib/brand';
+import { image, imagesNamed, type AssetImage } from '~/lib/images';
+import { crumbsLd } from '~/lib/jsonld';
+import { formatDate, isFilled, richBlocks } from '~/lib/text';
+import PageHeader from '~/components/page/PageHeader.astro';
+import Figures from '~/components/page/Figures.astro';
+import Faq from '~/components/page/Faq.astro';
+import LogoGrid from '~/components/page/LogoGrid.astro';
+import Photo from '~/components/page/Photo.astro';
+import LightboxPhoto from '~/components/sadia/LightboxPhoto.astro';
+import Lightbox from '~/components/sadia/Lightbox.astro';
+import WaitlistForm from '~/components/forms/WaitlistForm.astro';
+import PartnerForm from '~/components/forms/PartnerForm.astro';
+import Motion from '~/components/Motion.astro';
+import Icon from '~/components/ui/Icon.astro';
+import SectionLabel from '~/components/ui/SectionLabel.astro';
+import Logo from '~/components/layout/Logo.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const [page, site, reglages] = await Promise.all([getPage('sadia', 'sadia', lang), getSite(lang), getReglages()]);
+const [programme, intervenants, partenaires] = await Promise.all([
+  getProgramme(page.programme.edition, lang),
+  getIntervenants(page.intervenants.edition, lang),
+  getPartenairesEdition(page.partenaires.edition),
+]);
+
+const action = reglages.formulaire.action;
+const siteUrl = Astro.site ?? new URL('https://dimotech.fr');
+const logo = logoSadia();
+const logoH = 96;
+
+/* Photos : la plénière en tête, le duo dans « Le sommet », les photos de
+   gala dans leur bloc, toutes les autres (dont le buffet) dans la galerie. */
+const hero = image('photos/sadia-2026-scene-pleniere');
+const heroAlt = hero ? await photoAlt(hero.name, lang) : '';
+const duo = 'sadia-2026-scene-duo-intervenantes';
+const GALA = ['sadia-2026-gala-table-invites', 'sadia-2026-gala-accueil', 'sadia-2026-gala-table-sourires'];
+const gala = GALA.map((n) => image(`photos/${n}`)).filter((i): i is AssetImage => Boolean(i));
+
+/* Ordre et taille des photos de la galerie (sur 12 colonnes). Les nouvelles
+   photos « sadia-2026-… » déposées dans assets/photos s'ajoutent à la fin. */
+const LAYOUT: Array<[string, number]> = [
+  ['sadia-2026-public-salle', 7],
+  ['sadia-2026-echange-public', 5],
+  ['sadia-2026-public-micro-jeunes', 4],
+  ['sadia-2026-question-participant', 4],
+  ['sadia-2026-public-participantes', 4],
+  ['sadia-2026-public-participant', 3],
+  ['sadia-2026-demo-groupe', 6],
+  ['sadia-2026-gala-buffet', 3],
+];
+const used = new Set([hero?.name, duo, ...GALA]);
+const known = LAYOUT.map(([n, span]) => ({ img: image(`photos/${n}`), span })).filter((g) => g.img);
+known.forEach((g) => used.add(g.img!.name));
+const extra = imagesNamed('sadia-2026')
+  .filter((i) => !i.isSvg && !used.has(i.name))
+  .map((img) => ({ img, span: 4 }));
+const galerie = await Promise.all(
+  [...known, ...extra].map(async (g) => ({ img: g.img!, span: g.span, alt: await photoAlt(g.img!.name, lang) })),
+);
+const galaPhotos = await Promise.all(gala.map(async (img) => ({ img, alt: await photoAlt(img.name, lang) })));
+
+const edition = isFilled(page.hero.edition) ? page.hero.edition : page.hero.editionVide;
+const niveaux = page.partenariat.niveaux.filter((n) => isFilled(n.nom));
+
+// Données structurées : fil d'Ariane, et l'événement dès que ses dates sont connues
+const crumbs = [{ label: 'SADIA' }];
+const jsonLd: Array<Record<string, unknown>> = [
+  crumbsLd(siteUrl, { label: site.filAriane.accueil, href: ROUTES.accueil[lang] }, crumbs, ROUTES.sadia[lang]),
+];
+const pe = page.prochaineEdition;
+if (isFilled(pe.debut)) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: pe.nom,
+    description: page.seo.description,
+    startDate: pe.debut,
+    endDate: isFilled(pe.fin) ? pe.fin : pe.debut,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    ...(isFilled(pe.lieu)
+      ? {
+          location: {
+            '@type': 'Place',
+            name: pe.lieu,
+            address: { '@type': 'PostalAddress', addressLocality: isFilled(pe.ville) ? pe.ville : 'Cotonou', addressCountry: 'BJ' },
+          },
+        }
+      : {}),
+    ...(hero ? { image: [new URL(hero.meta.src, siteUrl).href] } : {}),
+    organizer: { '@type': 'Organization', name: 'DIMO Tech', url: new URL('/', siteUrl).href },
+    url: new URL(ROUTES.sadia[lang], siteUrl).href,
+  });
+}
+
+let n = 0;
+const num = () => ++n;
+const nSommet = num();
+const nChiffres = num();
+const nGalerie = num();
+const nGala = gala.length ? num() : 0;
+const nEdition = num();
+const nPartenaires = partenaires.length ? num() : 0;
+const nPartenariat = num();
+const nAttente = num();
+const nFaq = num();
+
+// Programme groupé par jour
+const jours = [...new Set(programme.map((p) => p.jour.toISOString().slice(0, 10)))].map((d) => ({
+  date: formatDate(new Date(d), lang),
+  items: programme.filter((p) => p.jour.toISOString().slice(0, 10) === d),
+}));
+---
+
+<BaseLayout {lang} title={page.seo.titre} description={page.seo.description} {jsonLd} theme="sadia" footerCta={false}>
+  <!-- En-tête -->
+  <PageHeader {lang} {site} {crumbs} label={page.hero.etiquette} title={page.hero.nom} class="sadia-header">
+    <Fragment slot="actions">
+      <a href="#liste-attente" class="btn btn--primary">
+        {page.hero.boutonAttente}
+        <Icon name="arrow-down" />
+      </a>
+      <a href="#partenariat" class="btn">
+        {page.hero.boutonPartenaire}
+        <Icon name="arrow-down" />
+      </a>
+    </Fragment>
+    <Fragment slot="aside">
+      <div class="sadia-header__aside">
+        {
+          logo && (
+            <img
+              src={logo.meta.src}
+              width={Math.round((logo.meta.width / logo.meta.height) * logoH)}
+              height={logoH}
+              alt="SADIA"
+              class="sadia-header__logo"
+              fetchpriority="high"
+            />
+          )
+        }
+        <p class="sadia-header__slogan">{page.hero.slogan}</p>
+        <p class="sadia-header__next">
+          <span class="mono sadia-header__next-label"><span class="sadia-dot" aria-hidden="true"></span>{page.hero.editionLabel}</span>
+          <span>{edition}</span>
+        </p>
+      </div>
+    </Fragment>
+  </PageHeader>
+
+  {
+    hero && (
+      <figure class="container sadia-hero-photo">
+        <div class="photo sadia-hero-photo__frame">
+          <Picture
+            src={hero.meta}
+            formats={['avif', 'webp']}
+            widths={[640, 960, 1280, 1600, 2000]}
+            sizes="(min-width: 90rem) 1280px, 92vw"
+            alt={heroAlt}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <figcaption class="mono caption">{page.hero.legendePhoto}</figcaption>
+      </figure>
+    )
+  }
+
+  <!-- Le sommet -->
+  <section class="section summit" aria-labelledby="sommet-title">
+    <div class="container summit__inner">
+      <div class="summit__head">
+        <SectionLabel num={nSommet} text={page.sommet.etiquette} />
+        <h2 class="h2" id="sommet-title" data-reveal="lines">{page.sommet.titre}</h2>
+      </div>
+      <div class="prose summit__text" data-reveal set:html={richBlocks(page.sommet.texte)} />
+      <Photo
+        {lang}
+        name={duo}
+        caption={page.sommet.legendePhoto}
+        sizes="(min-width: 64em) 42vw, 92vw"
+        class="summit__photo"
+      />
+      <div class="summit__publics" data-reveal>
+        <h3 class="mono summit__publics-title">{page.sommet.publicsTitre}</h3>
+        <ul role="list">
+          {page.sommet.publics.map((p) => <li>{p}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chiffres 2026 -->
+  <section class="section section--rule section--deep figures-2026" aria-labelledby="chiffres-title">
+    <div class="container">
+      <SectionLabel num={nChiffres} text={page.chiffres.etiquette} />
+      <h2 class="h2 figures-2026__title" id="chiffres-title" data-reveal="lines">{page.chiffres.titre}</h2>
+      <Figures items={page.chiffres.items} class="figures-2026__list" />
+    </div>
+  </section>
+
+  <!-- Galerie -->
+  {
+    galerie.length > 0 && (
+      <section class="section gallery" id="galerie" aria-labelledby="galerie-title">
+        <div class="container">
+          <div class="gallery__head">
+            <SectionLabel num={nGalerie} text={page.galerie.etiquette} />
+            <h2 class="h2" id="galerie-title" data-reveal="lines">
+              {page.galerie.titre}
+            </h2>
+          </div>
+          <ul role="list" class="gallery__grid">
+            {galerie.map((g, i) => (
+              <li class="gallery__item" style={`--span:${g.span}`} data-reveal>
+                <LightboxPhoto
+                  img={g.img}
+                  alt={g.alt}
+                  openLabel={site.visionneuse.ouvrir}
+                  sizes={`(min-width: 64em) ${Math.round((g.span / 12) * 100)}vw, ${g.span >= 6 ? 92 : 46}vw`}
+                />
+                <p class="mono gallery__num" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <p class="mono gallery__credit">{page.galerie.credit}</p>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Gala -->
+  {
+    galaPhotos.length > 0 && (
+      <section class="section section--rule gala" aria-labelledby="gala-title">
+        <div class="container gala__inner">
+          <div class="gala__intro">
+            <SectionLabel num={nGala} text={page.gala.etiquette} />
+            <p class="mono gala__date">{page.gala.date}</p>
+            <h2 class="h2" id="gala-title" data-reveal="lines">
+              {page.gala.titre}
+            </h2>
+            <p class="prose" data-reveal>
+              {page.gala.texte}
+            </p>
+          </div>
+          <ul role="list" class="gala__photos">
+            {galaPhotos.map((g, i) => (
+              <li class:list={['gala__photo', `gala__photo--${i + 1}`]} data-reveal>
+                <LightboxPhoto
+                  img={g.img}
+                  alt={g.alt}
+                  openLabel={site.visionneuse.ouvrir}
+                  sizes={i === 0 ? '(min-width: 64em) 55vw, 92vw' : '(min-width: 64em) 27vw, 46vw'}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Édition 2027 : programme et intervenants -->
+  <section class="section section--rule bg-grid edition" aria-labelledby="edition-title">
+    <div class="container">
+      <SectionLabel num={nEdition} text={page.prochaineEdition.nom} />
+      <h2 class="visually-hidden" id="edition-title">{page.prochaineEdition.nom}</h2>
+      <div class="edition__grid">
+        <div class="edition__block" data-reveal>
+          <h3 class="h3">{page.programme.titre}</h3>
+          {
+            jours.length > 0 ? (
+              <div class="programme">
+                {jours.map((j) => (
+                  <div class="programme__day">
+                    <p class="mono programme__date">
+                      <time datetime={j.date.iso}>
+                        {j.date.day} {j.date.month} {j.date.year}
+                      </time>
+                    </p>
+                    <ol role="list" class="programme__list">
+                      {j.items.map((p) => (
+                        <li class="programme__item">
+                          <span class="mono programme__time">{p.heure}</span>
+                          <span class="programme__body">
+                            <span class="programme__title">{p.titre}</span>
+                            {p.description && <span class="programme__desc">{p.description}</span>}
+                            {p.intervenants.length > 0 && <span class="mono programme__who">{p.intervenants.join(' · ')}</span>}
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p class="edition__empty">
+                <span class="sadia-dot" aria-hidden="true" />
+                {page.programme.vide}
+              </p>
+            )
+          }
+        </div>
+
+        <div class="edition__block" data-reveal>
+          <h3 class="h3">{page.intervenants.titre}</h3>
+          {
+            intervenants.length > 0 ? (
+              <ul role="list" class="speakers">
+                {intervenants.map((p) => (
+                  <li class="speaker">
+                    {p.photo && (
+                      <div class="photo speaker__photo">
+                        <Picture
+                          src={p.photo.meta}
+                          formats={['avif', 'webp']}
+                          widths={[240, 400]}
+                          sizes="(min-width: 64em) 12rem, 40vw"
+                          alt={p.nom}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                    )}
+                    <p class="speaker__name">
+                      {p.lien ? (
+                        <a href={p.lien} target="_blank" rel="noopener">
+                          {p.nom}
+                          <span class="visually-hidden">({site.nouvelOnglet})</span>
+                        </a>
+                      ) : (
+                        p.nom
+                      )}
+                    </p>
+                    <p class="speaker__role">
+                      {p.fonction}
+                      {p.organisation && <>, {p.organisation}</>}
+                    </p>
+                    {p.sujet && <p class="mono speaker__topic">{p.sujet}</p>}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="edition__empty">
+                <span class="sadia-dot" aria-hidden="true" />
+                {page.intervenants.vide}
+              </p>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partenaires 2026 -->
+  {
+    partenaires.length > 0 && (
+      <section class="section section--rule" aria-labelledby="partenaires-title">
+        <div class="container">
+          <SectionLabel num={nPartenaires} text={page.partenaires.etiquette} />
+          <h2 class="h2 partners__title" id="partenaires-title" data-reveal="lines">
+            {page.partenaires.titre}
+          </h2>
+          <LogoGrid logos={partenaires} newTab={site.nouvelOnglet} />
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Devenir partenaire -->
+  <section class="section partnership" id="partenariat" aria-labelledby="partenariat-title">
+    <div class="container partnership__inner">
+      <div class="partnership__intro">
+        <SectionLabel num={nPartenariat} text={page.partenariat.etiquette} />
+        <h2 class="h2" id="partenariat-title" data-reveal="lines">{page.partenariat.titre}</h2>
+        <p class="prose">{page.partenariat.texte}</p>
+        {
+          niveaux.length > 0 && (
+            <div class="tiers">
+              <h3 class="mono tiers__title">{page.partenariat.niveauxTitre}</h3>
+              <dl class="tiers__list">
+                {niveaux.map((t) => (
+                  <div class="tiers__item">
+                    <dt class="h4">{t.nom}</dt>
+                    <dd>{t.texte}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )
+        }
+      </div>
+      <div class="partnership__panel">
+        <h3 class="h4 partnership__form-title">{page.partenariat.formTitre}</h3>
+        <PartnerForm {lang} {site} {action} label={page.partenariat.formTitre} niveaux={niveaux.map((t) => t.nom)} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Liste d'attente -->
+  <section class="section section--rule waitlist" id="liste-attente" aria-labelledby="attente-title">
+    <div class="container waitlist__inner">
+      <div class="waitlist__intro">
+        <SectionLabel num={nAttente} text={page.attente.etiquette} />
+        <h2 class="h2" id="attente-title" data-reveal="lines">{page.attente.titre}</h2>
+        <p class="prose">{page.attente.texte}</p>
+      </div>
+      <div class="waitlist__panel">
+        <WaitlistForm {lang} {site} {action} label={page.attente.titre} />
+      </div>
+    </div>
+  </section>
+
+  <Faq id="faq-sadia" num={nFaq} label={page.faq.etiquette} title={page.faq.titre} intro={page.faq.intro} items={page.faq.items} />
+
+  <!-- Organisé par DIMO Tech -->
+  <section class="organizer" aria-label={`${page.organisation.texte} DIMO Tech`}>
+    <div class="container organizer__inner">
+      <p class="mono organizer__label">{page.organisation.texte}</p>
+      <a href={ROUTES.accueil[lang]} class="organizer__logo" aria-label="DIMO Tech">
+        <Logo height={40} />
+      </a>
+      <a href={ROUTES.aPropos[lang]} class="link-arrow organizer__link">
+        {page.organisation.lien}
+        <Icon name="arrow-right" />
+      </a>
+    </div>
+  </section>
+
+  <Lightbox {site} credit={page.galerie.credit} />
+  <Motion />
+</BaseLayout>
+
+<style>
+  .sadia-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--sadia-gold);
+    flex: none;
+  }
+
+  /* En-tête */
+  :global(.sadia-header) {
+    border-bottom: 0;
+    padding-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  }
+
+  .sadia-header__aside {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+  }
+
+  .sadia-header__logo {
+    height: clamp(64px, 50px + 3vw, 96px);
+    width: auto;
+  }
+
+  .sadia-header__slogan {
+    font-family: var(--font-display);
+    font-size: var(--fs-h4);
+    line-height: 1.35;
+    color: var(--text);
+    max-width: 24rem;
+  }
+
+  .sadia-header__next {
+    display: grid;
+    gap: 0.4rem;
+    width: 100%;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--text);
+  }
+
+  .sadia-header__next-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--sadia-gold);
+  }
+
+  /* Grande photo */
+  .sadia-hero-photo {
+    margin-block: 0;
+    padding-bottom: 0;
+  }
+
+  .sadia-hero-photo__frame {
+    aspect-ratio: 3 / 2;
+    border-radius: var(--radius);
+  }
+
+  .sadia-hero-photo__frame :global(picture) {
+    display: contents;
+  }
+
+  @media (min-width: 64em) {
+    /* On ne rogne que le haut (signature du photographe en bas à gauche) */
+    .sadia-hero-photo__frame {
+      aspect-ratio: 16 / 9;
+    }
+  }
+
+  /* Le sommet */
+  .summit__inner {
+    display: grid;
+    gap: 2.5rem var(--gap);
+  }
+
+  .summit__head {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .summit__text {
+    max-width: 38rem;
+  }
+
+  .summit__publics-title {
+    color: var(--text-3);
+    font-weight: 400;
+    margin-bottom: 1rem;
+  }
+
+  .summit__publics ul {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .summit__publics li {
+    position: relative;
+    padding: 0.9rem 0 0.9rem 1.5rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--text-2);
+  }
+
+  .summit__publics li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.55rem;
+    width: 0.625rem;
+    height: 1px;
+    background: var(--sadia-gold);
+  }
+
+  @media (min-width: 64em) {
+    .summit__inner {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      row-gap: 3.5rem;
+    }
+
+    .summit__head {
+      grid-column: 1 / span 6;
+    }
+
+    .summit__text {
+      grid-column: 1 / span 6;
+      grid-row: 2;
+    }
+
+    .summit__inner :global(.summit__photo) {
+      grid-column: 8 / span 5;
+      grid-row: 1 / span 2;
+      align-self: start;
+    }
+
+    .summit__publics {
+      grid-column: 1 / span 6;
+      grid-row: 3;
+    }
+  }
+
+  /* Chiffres */
+  .figures-2026__title {
+    margin: 1.25rem 0 clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  }
+
+  :global(.figures-2026__list) {
+    --cols: 5;
+  }
+
+  :global(.figures-2026__list .figures__value) {
+    color: var(--text);
+  }
+
+  /* Galerie : grille éditoriale, photos jamais recadrées */
+  .gallery__head {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  }
+
+  .gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 0.75rem;
+    margin: 0;
+    align-items: start;
+  }
+
+  .gallery__item {
+    grid-column: span 1;
+  }
+
+  .gallery__item[style*='--span:7'],
+  .gallery__item[style*='--span:6'],
+  .gallery__item[style*='--span:5'] {
+    grid-column: span 2;
+  }
+
+  .gallery__num {
+    margin-top: 0.5rem;
+    color: var(--text-3);
+  }
+
+  .gallery__credit {
+    margin-top: 2rem;
+    color: var(--text-3);
+  }
+
+  @media (min-width: 64em) {
+    .gallery__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 2.5rem var(--gap);
+    }
+
+    .gallery__item,
+    .gallery__item[style] {
+      grid-column: span var(--span);
+    }
+
+    /* Décalages légers : rythme de magazine */
+    .gallery__item:nth-child(2) {
+      margin-top: 6rem;
+    }
+
+    .gallery__item:nth-child(4) {
+      margin-top: 3rem;
+    }
+
+    .gallery__item:nth-child(7) {
+      margin-top: -2rem;
+    }
+  }
+
+  /* Gala */
+  .gala {
+    background: linear-gradient(to bottom, var(--ink-950), var(--ink-900));
+  }
+
+  .gala__inner {
+    display: grid;
+    gap: 2.5rem var(--gap);
+  }
+
+  .gala__intro {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .gala__date {
+    color: var(--sadia-gold);
+  }
+
+  .gala__photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    align-items: start;
+  }
+
+  .gala__photo--1 {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 64em) {
+    .gala__inner {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .gala__intro {
+      grid-column: 1 / span 4;
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+      align-self: start;
+    }
+
+    .gala__photos {
+      grid-column: 6 / span 7;
+      gap: var(--gap);
+    }
+
+    .gala__photo--3 {
+      margin-top: 4rem;
+    }
+  }
+
+  /* Édition 2027 */
+  .edition__grid {
+    display: grid;
+    gap: 3rem var(--gap);
+    margin-top: 2rem;
+  }
+
+  .edition__block {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .edition__empty {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text-2);
+  }
+
+  .programme__day + .programme__day {
+    margin-top: 2rem;
+  }
+
+  .programme__date {
+    color: var(--sadia-gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .programme__list {
+    margin: 0;
+  }
+
+  .programme__item {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .programme__time {
+    color: var(--text-3);
+    padding-top: 0.3em;
+  }
+
+  .programme__body {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .programme__title {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .programme__desc {
+    color: var(--text-2);
+  }
+
+  .programme__who {
+    color: var(--text-3);
+  }
+
+  .speakers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem var(--gap);
+    margin: 0;
+  }
+
+  .speaker {
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+  }
+
+  .speaker__photo {
+    aspect-ratio: 4 / 5;
+    margin-bottom: 0.75rem;
+  }
+
+  .speaker__photo :global(picture) {
+    display: contents;
+  }
+
+  .speaker__photo :global(img) {
+    object-position: 50% 30%;
+  }
+
+  .speaker__name {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .speaker__role {
+    color: var(--text-2);
+    font-size: var(--fs-small);
+  }
+
+  .speaker__topic {
+    color: var(--sadia-gold);
+  }
+
+  @media (min-width: 64em) {
+    .edition__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .speakers {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .partners__title {
+    margin: 1.25rem 0 clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+
+  /* Devenir partenaire : bandeau marine */
+  .partnership {
+    background: linear-gradient(180deg, #021a3d 0%, var(--ink-900) 100%);
+    border-top: 1px solid #0a2a5c;
+  }
+
+  .partnership__inner,
+  .waitlist__inner {
+    display: grid;
+    gap: 2.5rem var(--gap);
+  }
+
+  .partnership__intro,
+  .waitlist__intro {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .partnership__intro .prose,
+  .waitlist__intro .prose {
+    max-width: 32rem;
+  }
+
+  .partnership__panel,
+  .waitlist__panel {
+    padding: clamp(1.5rem, 1rem + 2vw, 3rem);
+    border: 1px solid var(--line);
+    background: var(--ink-900);
+    border-radius: var(--radius);
+  }
+
+  .partnership__panel {
+    border-color: #1b3a6b;
+  }
+
+  .partnership__form-title {
+    margin-bottom: 1.5rem;
+  }
+
+  .tiers__title {
+    color: var(--text-3);
+    font-weight: 400;
+    margin: 1rem 0 0.75rem;
+  }
+
+  .tiers__list {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .tiers__item {
+    display: grid;
+    gap: 0.25rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tiers__item dd {
+    margin: 0;
+    color: var(--text-2);
+  }
+
+  @media (min-width: 64em) {
+    .partnership__inner,
+    .waitlist__inner {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .partnership__intro,
+    .waitlist__intro {
+      grid-column: 1 / span 5;
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+      align-self: start;
+    }
+
+    .partnership__panel,
+    .waitlist__panel {
+      grid-column: 7 / span 6;
+    }
+  }
+
+  /* Organisé par */
+  .organizer {
+    border-top: 1px solid var(--line);
+    padding-block: 2.5rem;
+  }
+
+  .organizer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+  }
+
+  .organizer__label {
+    color: var(--text-3);
+  }
+
+  .organizer__link {
+    margin-left: auto;
+  }
+</style>

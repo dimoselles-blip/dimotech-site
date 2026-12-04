@@ -8,9 +8,11 @@ interface Props {
   text: string;
   lang: Lang;
   linkLabel: string;
+  /** « Voir la » (site.libelles.voirLa) */
+  prefix: string;
 }
 
-const { id, text, lang, linkLabel } = Astro.props;
+const { id, text, lang, linkLabel, prefix } = Astro.props;
 const errorId = `${id}-erreur`;
 ---
 
@@ -21,7 +23,7 @@ const errorId = `${id}-erreur`;
     <span>
       {text}
       {' '}
-      <a href={ROUTES.confidentialite[lang]}>{lang === 'fr' ? 'Voir la' : 'See our'} {linkLabel}</a>.
+      <a href={ROUTES.confidentialite[lang]}>{prefix} {linkLabel}</a>.
     </span>
   </label>
   <p class="field__error" id={errorId} data-error></p>

@@ -1,5 +1,77 @@
+# ──────────────────────────────────────────────────────────────
+# Page « Communication digitale » (français) : /services/communication-digitale/
+# [À FAIRE VALIDER] Tous les textes de cette page sont à relire par Morelle.
+# ──────────────────────────────────────────────────────────────
 cle: communication
 ordre: 4
 titre: Communication digitale
 resume: Réseaux sociaux, design graphique, vidéo et campagnes marketing, pour que vos clients vous trouvent et comprennent ce que vous faites.
 motsCles: [Réseaux sociaux, Design graphique, Vidéo, Motion design, Campagnes]
+
+seo:
+  titre: Communication digitale — réseaux sociaux, design, vidéo, campagnes | DIMO Tech
+  description: Stratégie et gestion des réseaux sociaux, design graphique, vidéo et motion design, campagnes marketing pour les entreprises du Bénin et d'Afrique francophone.
+
+hero:
+  etiquette: Communication digitale
+  titre: Vous publiez souvent. Vos clients ne voient pas grand-chose.
+  texte: Une page animée au hasard ne fait pas une stratégie. On vous aide à dire clairement ce que vous faites, aux bonnes personnes, avec des contenus soignés.
+
+livrables:
+  etiquette: Ce que nous faisons
+  titre: Une image cohérente, partout où l'on vous voit
+  items:
+    - titre: Stratégie et gestion des réseaux sociaux
+      texte: Ligne éditoriale, calendrier, rédaction, publication et réponses aux commentaires, sur les réseaux où se trouvent vos clients.
+    - titre: Design graphique
+      texte: "Logo, charte, visuels pour les réseaux, affiches, plaquettes : les mêmes couleurs et le même ton sur chaque support."
+    - titre: Vidéo et motion design
+      texte: Vidéos courtes pour TikTok et Instagram, films de présentation, animations qui expliquent une offre en quelques secondes.
+    - titre: Campagnes marketing
+      texte: Campagnes publicitaires sur Facebook, Instagram ou TikTok, avec un objectif clair au départ et un suivi des résultats à l'arrivée.
+
+etapes:
+  etiquette: Comment ça se passe
+  titre: D'abord comprendre, ensuite publier
+  items:
+    - titre: Écoute
+      texte: On apprend à connaître votre offre, vos clients et vos concurrents.
+    - titre: Stratégie
+      texte: On définit les messages, les réseaux à privilégier et le rythme de publication.
+    - titre: Production
+      texte: On crée les contenus et on vous les soumet avant toute publication.
+    - titre: Mesure
+      texte: "Chaque mois, vous recevez un point clair : ce qui a marché, ce qui n'a pas marché, ce qu'on change."
+
+pourQui:
+  etiquette: Pour qui
+  titre: Pour ceux qui ont quelque chose à dire, et peu de temps pour le faire
+  items:
+    - Les entreprises qui veulent être présentes sur les réseaux sans y passer leurs journées.
+    - Les marques qui lancent un produit ou une offre.
+    - Les organisateurs d'événements qui doivent remplir une salle.
+    - Les institutions et ONG qui veulent mieux faire connaître leurs actions.
+
+references:
+  etiquette: Références
+  titre: Quelques campagnes
+  texte: "[À COMPLÉTER : références clients pour la communication digitale]"
+  items: []
+
+faq:
+  etiquette: Questions fréquentes
+  titre: Vos questions sur la communication
+  items:
+    - question: Faut-il être présent sur tous les réseaux ?
+      reponse: Non. Mieux vaut deux réseaux bien tenus que cinq abandonnés. On choisit avec vous ceux où se trouvent vraiment vos clients.
+    - question: Qui valide les publications ?
+      reponse: Vous. Rien n'est publié sans votre accord, surtout au début. Avec le temps, on peut convenir d'un fonctionnement plus souple.
+    - question: Peut-on mesurer les résultats ?
+      reponse: "Oui. On suit des indicateurs simples et utiles : portée, messages reçus, demandes de devis, et ventes quand c'est possible. Pas seulement des « j'aime »."
+    - question: Combien coûte une prestation ?
+      reponse: Sur devis, selon le nombre de réseaux, le rythme de publication et les contenus à produire (visuels, vidéos).
+
+cta:
+  titre: Parlons de votre image
+  texte: Montrez-nous vos réseaux actuels et dites-nous ce que vous voulez obtenir. On vous dit ce qu'on changerait en premier.
+  bouton: Parler de votre projet

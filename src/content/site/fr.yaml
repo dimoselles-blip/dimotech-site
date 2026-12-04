@@ -41,6 +41,29 @@ nouvelOnglet: s'ouvre dans un nouvel onglet
 whatsapp:
   label: Écrire à DIMO Tech sur WhatsApp
 
+filAriane:
+  aria: Fil d'Ariane
+  accueil: Accueil
+
+# Visionneuse plein écran de la galerie photo (page SADIA)
+visionneuse:
+  aria: Visionneuse photo
+  ouvrir: Agrandir la photo
+  fermer: Fermer
+  precedente: Photo précédente
+  suivante: Photo suivante
+
+faq:
+  etiquette: Questions fréquentes
+
+libelles:
+  etape: Étape
+  # Nom lu par les lecteurs d'écran sur le logo : « DIMO Tech — accueil »
+  logoAccueil: accueil
+  # Début du lien sous les cases de consentement : « Voir la politique de confidentialité »
+  voirLa: Voir la
+  champPiege: Ne pas remplir ce champ
+
 piedDePage:
   accroche: Parlons de vos données.
   texte: Dites-nous où vous en êtes et ce qui vous fait perdre du temps. On vous propose un premier échange pour voir par où commencer.

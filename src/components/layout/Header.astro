@@ -8,9 +8,11 @@ interface Props {
   lang: Lang;
   site: SiteData;
   reglages: Reglages;
+  /** Landing du guide : logo et langue seulement. */
+  minimal?: boolean;
 }
 
-const { lang, site, reglages } = Astro.props;
+const { lang, site, reglages, minimal = false } = Astro.props;
 const pathname = Astro.url.pathname;
 const currentKey = routeKeyFromPath(pathname);
 const otherLang: Lang = lang === 'fr' ? 'en' : 'fr';
@@ -21,10 +23,15 @@ const SERVICE_KEYS: RouteKey[] = ['services', 'conseil', 'formation', 'solutions
 const items = site.navigation.map((item) => {
   const external = item.cle === 'academy';
   const href = external ? ACADEMY_URL : (ROUTES[item.cle as RouteKey]?.[lang] ?? '#');
-  const current =
-    !external &&
-    (currentKey === item.cle || (item.cle === 'services' && currentKey && SERVICE_KEYS.includes(currentKey)));
-  return { ...item, href, external, current: Boolean(current) };
+  // « page » sur la page elle-même, « true » dans une sous-page (ex. un service)
+  const current: 'page' | 'true' | undefined = external
+    ? undefined
+    : currentKey === item.cle
+      ? 'page'
+      : item.cle === 'services' && currentKey && SERVICE_KEYS.includes(currentKey)
+        ? 'true'
+        : undefined;
+  return { ...item, href, external, current };
 });
 
 const guideHref = ROUTES.guide[lang];
@@ -32,9 +39,9 @@ const homeHref = ROUTES.accueil[lang];
 const c = reglages.contact;
 ---
 
-<header class="site-header" data-header>
+<header class:list={['site-header', { 'site-header--minimal': minimal }]} data-header>
   <div class="container site-header__inner">
-    <a href={homeHref} class="site-header__brand" aria-label={`${site.nomSite} — ${lang === 'fr' ? 'accueil' : 'home'}`}>
+    <a href={homeHref} class="site-header__brand" aria-label={`${site.nomSite} — ${site.libelles.logoAccueil}`}>
       <Logo height={32} />
     </a>
 
@@ -46,7 +53,7 @@ const c = reglages.contact;
               <a
                 href={item.href}
                 class="site-nav__link"
-                aria-current={item.current ? 'page' : undefined}
+                aria-current={item.current}
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener' : undefined}
               >
@@ -111,7 +118,7 @@ const c = reglages.contact;
               <a
                 href={item.href}
                 class="menu__link"
-                aria-current={item.current ? 'page' : undefined}
+                aria-current={item.current}
                 target={item.external ? '_blank' : undefined}
                 rel={item.external ? 'noopener' : undefined}
               >
@@ -509,6 +516,17 @@ const c = reglages.contact;
   .menu__contacts a:hover {
     color: var(--text);
     border-color: var(--line-field);
+  }
+
+  /* Landing du guide : ni menu, ni bouton, seulement le logo et la langue */
+  .site-header--minimal .site-nav,
+  .site-header--minimal .site-header__cta,
+  .site-header--minimal .burger {
+    display: none;
+  }
+
+  .site-header--minimal .lang-switch {
+    display: flex;
   }
 </style>
 

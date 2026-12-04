@@ -1,0 +1,127 @@
+# ──────────────────────────────────────────────────────────────
+# Page SADIA (français) : /sadia/
+# Les textes marqués [À FAIRE VALIDER] s'affichent : Morelle doit les relire.
+# Les valeurs [À COMPLÉTER] / [À ANNONCER] ne s'affichent pas.
+# Programme et intervenants : un fichier par élément dans
+# src/content/programme/ et src/content/intervenants/.
+# ──────────────────────────────────────────────────────────────
+page: sadia
+
+seo:
+  titre: SADIA — Sommet Africain de la Data et de l'Intelligence Artificielle
+  description: Le SADIA réunit celles et ceux qui font avancer la data et l'IA en Afrique. Retour sur l'édition 2026 à Godomey, et liste d'attente pour l'édition 2027.
+
+hero:
+  etiquette: Organisé par DIMO Tech
+  nom: Sommet Africain de la Data et de l'Intelligence Artificielle
+  slogan: L'Afrique innove. L'Afrique se connecte. L'Afrique construit son avenir.
+  editionLabel: Prochaine édition
+  # Remplacez par les dates et le lieu, ex. « 26–28 août 2027 — Cotonou »
+  edition: "[À ANNONCER : dates et lieu du SADIA 2027]"
+  editionVide: Édition 2027, dates et lieu annoncés prochainement
+  boutonAttente: Être informé de l'édition 2027
+  boutonPartenaire: Devenir partenaire
+  legendePhoto: SADIA 2026 — Godomey
+
+# Dates de l'édition 2027, au format AAAA-MM-JJ. Dès qu'elles sont
+# remplies, Google reçoit les informations de l'événement.
+prochaineEdition:
+  nom: SADIA 2027
+  debut: ""
+  fin: ""
+  lieu: ""
+  ville: ""
+
+# [À FAIRE VALIDER] Pourquoi le SADIA existe et à qui il s'adresse
+sommet:
+  etiquette: Le sommet
+  titre: Un lieu pour celles et ceux qui font avancer la data et l'IA en Afrique
+  texte: "Au Bénin et en Afrique francophone, beaucoup de personnes travaillent sur la data et l'IA : étudiants, entrepreneurs, chercheurs, entreprises, administrations. Le SADIA leur donne un lieu pour se rencontrer, partager ce qui marche et ce qui bloque, et lancer des projets ensemble.\n\nLa première édition s'est tenue du 27 au 29 août 2026, à la Bibliothèque Bénin Excellence de Godomey."
+  publicsTitre: À qui s'adresse le sommet
+  publics:
+    - Aux étudiants et aux jeunes diplômés qui veulent se lancer dans la data et l'IA.
+    - Aux professionnels et aux entrepreneurs qui utilisent déjà ces outils, ou veulent s'y mettre.
+    - Aux dirigeants d'entreprise et aux décideurs publics.
+    - Aux chercheurs, aux formateurs et aux acteurs de l'écosystème numérique.
+    - Aux partenaires qui veulent soutenir la data et l'IA sur le continent.
+  legendePhoto: SADIA 2026 — Sur scène
+
+chiffres:
+  etiquette: Édition 2026
+  titre: L'édition 2026 en chiffres
+  items:
+    - valeur: "27–29"
+      label: août 2026, trois jours de sommet
+    - valeur: Godomey
+      label: à la Bibliothèque Bénin Excellence
+    - valeur: 100+
+      label: participants
+    - valeur: ≈10
+      label: partenaires
+    - valeur: "29.08"
+      label: soirée de gala
+
+galerie:
+  etiquette: Galerie
+  titre: Trois jours à Godomey
+  credit: "Photos SADIA 2026 : @emmanueldiazwinsou"
+
+# [À FAIRE VALIDER]
+gala:
+  etiquette: Le gala
+  titre: La soirée de gala
+  date: 29 août 2026
+  texte: Le sommet s'est terminé par une soirée de gala, le 29 août 2026. Intervenants, partenaires et participants ont prolongé les échanges autour d'un dîner.
+
+programme:
+  etiquette: Programme
+  titre: Programme de l'édition 2027
+  edition: 2027
+  vide: Programme dévoilé prochainement
+
+intervenants:
+  etiquette: Intervenants
+  titre: Intervenants de l'édition 2027
+  edition: 2027
+  vide: Intervenants annoncés prochainement
+
+# Logos : dossier assets/partenaires/ (la section ne s'affiche pas tant qu'il est vide)
+partenaires:
+  etiquette: Partenaires
+  titre: Ils ont soutenu l'édition 2026
+  edition: 2026
+
+partenariat:
+  etiquette: Devenir partenaire
+  titre: Associez votre nom au SADIA 2027
+  # [À FAIRE VALIDER]
+  texte: "Être partenaire du SADIA, c'est rencontrer des étudiants, des entreprises et des institutions qui s'intéressent à la data et à l'IA, et soutenir un événement organisé au Bénin, pour l'Afrique. Dites-nous ce que vous envisagez : l'équipe d'organisation revient vers vous avec une proposition."
+  niveauxTitre: Niveaux de partenariat
+  # [À COMPLÉTER : niveaux de partenariat, ex. « - nom: Or / texte: … »]
+  niveaux: []
+  formTitre: Demande de partenariat
+
+attente:
+  etiquette: Liste d'attente
+  titre: Soyez parmi les premiers informés
+  texte: "Dates, lieu, programme, ouverture des inscriptions : laissez-nous vos coordonnées, on vous écrit dès qu'il y a du nouveau sur l'édition 2027."
+
+# [À FAIRE VALIDER]
+faq:
+  etiquette: Questions fréquentes
+  titre: Vos questions sur le SADIA
+  items:
+    - question: Quand aura lieu le SADIA 2027 ?
+      reponse: Les dates et le lieu seront annoncés sur cette page. Inscrivez-vous sur la liste d'attente pour être prévenu en premier.
+    - question: Qui peut participer ?
+      reponse: "Toute personne qui s'intéresse à la data et à l'IA : étudiants, professionnels, entrepreneurs, chercheurs, institutions."
+    - question: Comment proposer une intervention ?
+      reponse: Écrivez-nous avec le formulaire de contact, en choisissant le sujet « SADIA », et indiquez le thème que vous aimeriez aborder.
+    - question: Comment devenir partenaire ou sponsor ?
+      reponse: Remplissez le formulaire de partenariat sur cette page. L'équipe d'organisation revient vers vous pour en discuter.
+    - question: Qui organise le SADIA ?
+      reponse: Le SADIA est organisé par DIMO Tech, à Cotonou. Le comité d'organisation est piloté par sa fondatrice, Morelle ATIN.
+
+organisation:
+  texte: Organisé par
+  lien: Découvrir DIMO Tech

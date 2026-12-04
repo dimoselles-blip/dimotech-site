@@ -45,7 +45,7 @@ const f = site.formulaires;
   <input type="hidden" name="source" value={source} />
   <input type="hidden" name="ts" value={Date.now().toString()} data-ts />
   <div class="hp" aria-hidden="true">
-    <label for={`${id}-site`}>{lang === 'fr' ? 'Ne pas remplir ce champ' : 'Leave this field empty'}</label>
+    <label for={`${id}-site`}>{site.libelles.champPiege}</label>
     <input type="text" id={`${id}-site`} name="site_web" tabindex="-1" autocomplete="off" />
   </div>
   <div class="form__status" role="alert" aria-live="assertive" data-form-status hidden></div>

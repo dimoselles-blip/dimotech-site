@@ -24,6 +24,11 @@ export const siteSchema = z.object({
   langue: z.object({ aria: s, fr: s, en: s }),
   nouvelOnglet: s,
   whatsapp: z.object({ label: s }),
+  filAriane: z.object({ aria: s, accueil: s }),
+  visionneuse: z.object({ aria: s, ouvrir: s, fermer: s, precedente: s, suivante: s }),
+  faq: z.object({ etiquette: s }),
+  /** Petits libellés réutilisés dans plusieurs composants */
+  libelles: z.object({ etape: s, logoAccueil: s, voirLa: s, champPiege: s }),
   piedDePage: z.object({
     accroche: s,
     texte: s,
@@ -150,38 +155,234 @@ const accueil = z.object({
   evenements: z.object({ ...section, lien: s }),
 });
 
+/* Briques communes aux pages intérieures */
+const hero = z.object({ etiquette: s, titre: s, texte: s.default('') });
+const faqBlock = z.object({
+  ...section,
+  intro: s.default(''),
+  items: z.array(z.object({ question: s, reponse: s })),
+});
+const cta = z.object({ titre: s, texte: s, bouton: s });
+const chiffre = z.object({ valeur: s, label: s });
+const cles = z.enum(['conseil', 'formation', 'solutions', 'communication']);
+
+/** Vue d'ensemble des services : /services/ */
+const services = z.object({
+  page: z.literal('services'),
+  seo,
+  hero,
+  liste: z.object({ ...section, intro: s.default(''), lien: s }),
+  combinaisons: z.object({
+    ...section,
+    intro: s,
+    items: z.array(z.object({ titre: s, texte: s, poles: z.array(cles) })),
+  }),
+  cta,
+});
+
+/** Page SADIA */
+const sadia = z.object({
+  page: z.literal('sadia'),
+  seo,
+  hero: z.object({
+    etiquette: s,
+    nom: s,
+    slogan: s,
+    editionLabel: s,
+    edition: s.default(''),
+    editionVide: s,
+    boutonAttente: s,
+    boutonPartenaire: s,
+    legendePhoto: s,
+  }),
+  /** Dates de la prochaine édition (format AAAA-MM-JJ) : servent aux données structurées. */
+  prochaineEdition: z.object({
+    nom: s,
+    debut: s.default(''),
+    fin: s.default(''),
+    lieu: s.default(''),
+    ville: s.default(''),
+  }),
+  sommet: z.object({
+    ...section,
+    texte: s,
+    publicsTitre: s,
+    publics: z.array(s),
+    legendePhoto: s,
+  }),
+  chiffres: z.object({ ...section, items: z.array(chiffre) }),
+  galerie: z.object({ ...section, intro: s.default(''), credit: s }),
+  gala: z.object({ ...section, date: s, texte: s }),
+  programme: z.object({ ...section, edition: z.number(), vide: s }),
+  intervenants: z.object({ ...section, edition: z.number(), vide: s }),
+  partenaires: z.object({ ...section, edition: z.number() }),
+  partenariat: z.object({
+    ...section,
+    texte: s,
+    niveauxTitre: s,
+    niveaux: z.array(z.object({ nom: s, texte: s })),
+    formTitre: s,
+  }),
+  attente: z.object({ ...section, texte: s }),
+  faq: faqBlock,
+  organisation: z.object({ texte: s, lien: s }),
+});
+
+/** Page Fondatrice : /morelle-atin/ */
+const fondatrice = z.object({
+  page: z.literal('fondatrice'),
+  seo,
+  hero: z.object({ etiquette: s, nom: s, titre: s, intro: s }),
+  parcours: z.object({
+    ...section,
+    etapes: z.array(z.object({ repere: s, titre: s, texte: s.default('') })),
+  }),
+  aujourdhui: z.object({ ...section, texte: s.default(''), items: z.array(s) }),
+  interventions: z.object({
+    ...section,
+    items: z.array(z.object({ date: s, titre: s, texte: s.default('') })),
+  }),
+  certifications: z.object({ ...section, items: z.array(s) }),
+  inviter: cta,
+  linkedin: s,
+});
+
+/** Page À propos */
+const aPropos = z.object({
+  page: z.literal('aPropos'),
+  seo,
+  hero,
+  histoire: z.object({ ...section, texte: s, legendePhoto: s }),
+  entites: z.object({
+    ...section,
+    items: z.array(z.object({ nom: s, texte: s, lien: s.default(''), bouton: s.default('') })),
+  }),
+  valeurs: z.object({ ...section, items: z.array(z.object({ titre: s, texte: s })) }),
+  chiffres: z.object({ ...section, items: z.array(chiffre) }),
+  partenaires: z.object({ ...section }),
+  fondatrice: cta,
+});
+
+/** Page Guide gratuit (landing sans distraction) */
+const guide = z.object({
+  page: z.literal('guide'),
+  seo,
+  hero: z.object({ etiquette: s, titre: s, texte: s }),
+  apprendreTitre: s,
+  pourQuiTitre: s,
+  pourQui: z.array(s),
+  retour: s,
+});
+
+/** Page Contact */
+const contact = z.object({
+  page: z.literal('contact'),
+  seo,
+  hero,
+  formTitre: s,
+  direct: z.object({
+    titre: s,
+    texte: s.default(''),
+    whatsapp: s,
+    whatsappAide: s.default(''),
+    telephone: s,
+    email: s,
+    adresse: s,
+    carte: s,
+  }),
+});
+
+/** Page Merci : un message par type de formulaire (?formulaire=guide…) */
+const message = z.object({ titre: s, texte: s });
+const merci = z.object({
+  page: z.literal('merci'),
+  seo,
+  etiquette: s,
+  defaut: message,
+  messages: z.object({
+    guide: message,
+    contact: message,
+    newsletter: message,
+    attente: message,
+    partenaire: message,
+  }),
+  liensTitre: s,
+  liens: z.array(z.object({ label: s, cle: s })),
+});
+
+/** Page 404 */
+const erreur = z.object({
+  page: z.literal('erreur'),
+  seo,
+  etiquette: s,
+  titre: s,
+  texte: s,
+  liensTitre: s,
+  liens: z.array(z.object({ label: s, cle: s })),
+});
+
 /** Page simple (mentions légales, confidentialité…) : titre + blocs de texte. */
 const simple = z.object({
   page: z.literal('simple'),
   seo,
   etiquette: s,
   titre: s,
+  intro: s.default(''),
   miseAJour: s.default(''),
   blocs: z.array(z.object({ titre: s, texte: s })),
 });
 
-export const pageSchema = z.discriminatedUnion('page', [accueil, simple]);
+export const pageSchema = z.discriminatedUnion('page', [
+  accueil,
+  services,
+  sadia,
+  fondatrice,
+  aPropos,
+  guide,
+  contact,
+  merci,
+  erreur,
+  simple,
+]);
 
 /* ---------- Services ---------- */
 
 const item = z.object({ titre: s, texte: s });
 
 export const serviceSchema = z.object({
-  cle: z.enum(['conseil', 'formation', 'solutions', 'communication']),
+  cle: cles,
   ordre: z.number(),
   titre: s,
   resume: s,
   motsCles: z.array(s).default([]),
-  seo: seo.optional(),
-  hero: z.object({ etiquette: s, titre: s, texte: s }).optional(),
-  livrables: z.object({ ...section, intro: s.default(''), items: z.array(item) }).optional(),
-  etapes: z.object({ ...section, items: z.array(item) }).optional(),
-  pourQui: z.object({ ...section, items: z.array(s) }).optional(),
-  references: z.object({ ...section, texte: s.default('') }).optional(),
-  faq: z
-    .object({ ...section, items: z.array(z.object({ question: s, reponse: s })) })
+  seo: seo,
+  hero: z.object({ etiquette: s, titre: s, texte: s }),
+  /** Photo facultative (nom du fichier dans assets/photos, sans extension) */
+  photo: z.object({ fichier: s, legende: s }).optional(),
+  livrables: z.object({ ...section, intro: s.default(''), items: z.array(item) }),
+  /** Offre mise en avant (ex. « L'IA au bureau » sur la page Formation) */
+  offre: z
+    .object({
+      ...section,
+      meta: z.array(s).default([]),
+      texte: s,
+      pointsTitre: s,
+      points: z.array(s),
+      optionsTitre: s.default(''),
+      options: z.array(s).default([]),
+    })
     .optional(),
-  cta: z.object({ titre: s, texte: s, bouton: s }).optional(),
+  etapes: z.object({ ...section, items: z.array(item) }),
+  pourQui: z.object({ ...section, items: z.array(s) }),
+  /** Encadré (ex. renvoi des particuliers vers l'Academy) */
+  encadre: z.object({ titre: s, texte: s, bouton: s, lien: s }).optional(),
+  references: z.object({
+    ...section,
+    texte: s.default(''),
+    items: z.array(z.object({ client: s, texte: s })).default([]),
+  }),
+  faq: faqBlock,
+  cta,
 });
 
 export type ServiceData = z.infer<typeof serviceSchema>;

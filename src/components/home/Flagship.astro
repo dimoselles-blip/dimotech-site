@@ -1,19 +1,34 @@
 ---
 import { ROUTES, type Lang } from '~/i18n/routes';
-import type { PageOf } from '~/lib/content';
+import { isFilled } from '~/lib/text';
 import Icon from '~/components/ui/Icon.astro';
 import SectionLabel from '~/components/ui/SectionLabel.astro';
 
+/* Offre « L'IA au bureau » : accueil et page Formation en entreprise. */
 interface Props {
   lang: Lang;
-  num: number;
-  content: PageOf<'accueil'>['offrePhare'];
+  num?: number;
+  id?: string;
+  content: {
+    etiquette: string;
+    titre: string;
+    meta: string[];
+    texte: string;
+    pointsTitre: string;
+    points: string[];
+    optionsTitre?: string;
+    options?: string[];
+    bouton?: string;
+  };
+  /** Sans lien : pas de bouton (sur la page Formation elle-même). */
+  href?: string | false;
 }
 
-const { lang, num, content } = Astro.props;
+const { lang, num, id = 'flagship', content, href = ROUTES.formation[lang] } = Astro.props;
+const options = (content.options ?? []).filter(isFilled);
 ---
 
-<section class="section flagship" aria-labelledby="flagship-title">
+<section class="section flagship" id={id} aria-labelledby={`${id}-title`}>
   <div class="container">
     <div class="flagship__frame">
       <span class="flagship__mark flagship__mark--tl" aria-hidden="true"></span>
@@ -23,7 +38,7 @@ const { lang, num, content } = Astro.props;
 
       <div class="flagship__main">
         <SectionLabel {num} text={content.etiquette} />
-        <h2 class="h1 flagship__title" id="flagship-title" data-reveal="lines">{content.titre}</h2>
+        <h2 class="h1 flagship__title" id={`${id}-title`} data-reveal="lines">{content.titre}</h2>
         <ul role="list" class="flagship__meta mono">
           {content.meta.map((m) => <li>{m}</li>)}
         </ul>
@@ -42,10 +57,26 @@ const { lang, num, content } = Astro.props;
             ))
           }
         </ol>
-        <a href={ROUTES.formation[lang]} class="btn btn--primary flagship__btn">
-          {content.bouton}
-          <Icon name="arrow-right" />
-        </a>
+        {
+          options.length > 0 && content.optionsTitre && (
+            <>
+              <h3 class="mono flagship__points-title">{content.optionsTitre}</h3>
+              <ul role="list" class="flagship__options">
+                {options.map((o) => (
+                  <li>{o}</li>
+                ))}
+              </ul>
+            </>
+          )
+        }
+        {
+          href && content.bouton && (
+            <a {href} class="btn btn--primary flagship__btn">
+              {content.bouton}
+              <Icon name="arrow-right" />
+            </a>
+          )
+        }
       </div>
     </div>
   </div>
@@ -177,5 +208,27 @@ const { lang, num, content } = Astro.props;
     .flagship__body {
       grid-column: 7 / span 6;
     }
+  }
+
+  .flagship__options {
+    display: grid;
+    gap: 0.625rem;
+    margin: 0 0 0.5rem;
+    color: var(--text-2);
+  }
+
+  .flagship__options li {
+    position: relative;
+    padding-left: 1.25rem;
+  }
+
+  .flagship__options li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.75em;
+    width: 0.5rem;
+    height: 1px;
+    background: var(--blue-300);
   }
 </style>

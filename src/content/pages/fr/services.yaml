@@ -1,0 +1,43 @@
+# ──────────────────────────────────────────────────────────────
+# Page « Services » (vue d'ensemble, français) : /services/
+# Le détail de chaque pôle est dans src/content/services/fr/.
+# [À FAIRE VALIDER] Textes à relire par Morelle.
+# ──────────────────────────────────────────────────────────────
+page: services
+
+seo:
+  titre: Services — conseil data & IA, formation, solutions numériques, communication | DIMO Tech
+  description: "Quatre pôles pour les entreprises du Bénin et d'Afrique francophone : conseil data et IA, formation des équipes, solutions numériques et communication digitale."
+
+hero:
+  etiquette: Services
+  titre: Comprendre vos chiffres, outiller vos équipes, vous faire connaître.
+  texte: "DIMO Tech accompagne les PME, les grandes entreprises et les institutions, au Bénin et en Afrique francophone. Faites appel à un seul pôle ou combinez-les : vous gardez un seul interlocuteur."
+
+liste:
+  etiquette: Les 4 pôles
+  titre: Quatre pôles d'expertise
+  lien: Voir le détail
+
+combinaisons:
+  etiquette: Comment ils se complètent
+  titre: Un projet touche souvent plusieurs pôles
+  intro: Quelques exemples de parcours. Chaque projet commence par un échange, pour voir ce dont vous avez vraiment besoin.
+  items:
+    - titre: Piloter vos ventes
+      poles: [conseil, formation]
+      texte: On rassemble vos ventes dans un tableau de bord, puis on forme les personnes qui vont s'en servir. Un outil que personne ne sait lire ne sert à rien.
+    - titre: Mieux suivre vos clients
+      poles: [solutions, conseil]
+      texte: On installe une téléphonie reliée à un outil de relation client. Ces données servent ensuite à voir d'où viennent les ventes, et où elles se perdent.
+    - titre: Lancer une offre
+      poles: [solutions, communication]
+      texte: On crée le site ou la page de vente, puis la campagne qui fait venir les bons clients. Vous savez combien de contacts chaque action vous a apportés.
+    - titre: Adopter l'IA sans risque
+      poles: [formation, conseil]
+      texte: On forme vos équipes à l'usage de l'IA au quotidien, puis on repère avec elles les tâches répétitives qui peuvent être automatisées.
+
+cta:
+  titre: Vous ne savez pas par où commencer ?
+  texte: "Décrivez votre situation en quelques lignes. On vous dit par où commencer, même si la réponse est « pas tout de suite »."
+  bouton: Parler de votre projet

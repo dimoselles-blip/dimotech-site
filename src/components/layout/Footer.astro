@@ -12,9 +12,13 @@ interface Props {
   lang: Lang;
   site: SiteData;
   reglages: Reglages;
+  /** false : la page a déjà son propre appel à l'action, on ne garde que la lettre. */
+  cta?: boolean;
+  /** Pied de page réduit (landing du guide) : mentions seulement. */
+  minimal?: boolean;
 }
 
-const { lang, site, reglages } = Astro.props;
+const { lang, site, reglages, cta = true, minimal = false } = Astro.props;
 const p = site.piedDePage;
 const c = reglages.contact;
 const action = reglages.formulaire.action;
@@ -36,9 +40,11 @@ const hasSadiaPhotos = imagesNamed('sadia-2026').length > 0;
 const year = new Date().getFullYear();
 ---
 
-<footer id="pied-de-page" class="footer">
+<footer id="pied-de-page" class:list={['footer', { 'footer--minimal': minimal }]}>
   <div class="container">
-    <div class="footer__top">
+    {!minimal && (
+    <div class:list={['footer__top', { 'footer__top--compact': !cta }]}>
+      {cta && (
       <div class="footer__cta">
         <p class="eyebrow mono"><span class="eyebrow__dot" aria-hidden="true"></span>{p.titreContact}</p>
         <p class="h1 footer__accroche">{p.accroche}</p>
@@ -55,6 +61,7 @@ const year = new Date().getFullYear();
           </a>
         </div>
       </div>
+      )}
 
       <div class="footer__newsletter">
         <h2 class="h4">{p.newsletter.titre}</h2>
@@ -62,9 +69,11 @@ const year = new Date().getFullYear();
         <NewsletterForm {lang} {site} {action} />
       </div>
     </div>
+    )}
 
-    <div class="rule footer__rule" aria-hidden="true"></div>
+    {!minimal && <div class="rule footer__rule" aria-hidden="true"></div>}
 
+    {!minimal && (
     <div class:list={['footer__cols', { 'footer__cols--4': parEntite.length > 0 }]}>
       <div class="footer__col footer__col--brand">
         <a href={ROUTES.accueil[lang]} class="footer__logo" aria-label={site.nomSite}>
@@ -148,6 +157,7 @@ const year = new Date().getFullYear();
         )
       }
     </div>
+    )}
 
     <div class="footer__bottom">
       <p class="mono footer__copy">© {year} {p.societe}. {p.droits}</p>
@@ -157,10 +167,10 @@ const year = new Date().getFullYear();
         {hasAnalytics && <li><button type="button" data-cookie-settings>{p.cookies}</button></li>}
       </ul>
       {hasSadiaPhotos && <p class="mono footer__credit">{p.creditPhotos}</p>}
-      <a href="#top" class="mono footer__top-link">
+      {!minimal && <a href="#top" class="mono footer__top-link">
         {p.retourHaut}
         <Icon name="arrow-up" />
-      </a>
+      </a>}
     </div>
   </div>
 </footer>
@@ -175,6 +185,16 @@ const year = new Date().getFullYear();
   .footer__top {
     display: grid;
     gap: 3.5rem var(--gap);
+  }
+
+  .footer--minimal {
+    padding-block: 2rem;
+  }
+
+  .footer--minimal .footer__bottom {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
   }
 
   .footer__cta {
@@ -421,6 +441,23 @@ const year = new Date().getFullYear();
     .footer__newsletter {
       grid-column: 9 / span 4;
       padding-top: 2.5rem;
+    }
+
+    /* Sans appel à l'action : la lettre s'étale sur une ligne */
+    .footer__top--compact .footer__newsletter {
+      grid-column: 1 / -1;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gap);
+      padding-top: 0;
+    }
+
+    .footer__top--compact .footer__newsletter > :not(form) {
+      grid-column: 1 / span 5;
+    }
+
+    .footer__top--compact .footer__newsletter > :global(form) {
+      grid-column: 7 / span 6;
+      grid-row: 1 / span 3;
     }
 
     .footer__cols {

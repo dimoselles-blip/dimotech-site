@@ -1,0 +1,78 @@
+---
+/* Bande de chiffres clés, sans animation (le comptage est réservé à l'accueil). */
+interface Props {
+  items: Array<{ valeur: string; label: string }>;
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+
+<dl class:list={['figures', className]} data-reveal>
+  {
+    items.map((f) => (
+      <div class="figures__item">
+        <dt class="figures__label">{f.label}</dt>
+        <dd class="figures__value">{f.valeur}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .figures__item {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1.75rem 1.25rem 1.75rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .figures__item:nth-child(2n) {
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--line);
+  }
+
+  .figures__value {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 1.3rem + 1.8vw, 3rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .figures__label {
+    color: var(--text-2);
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    max-width: 22ch;
+  }
+
+  @media (min-width: 64em) {
+    .figures {
+      grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+    }
+
+    .figures__item,
+    .figures__item:nth-child(2n) {
+      padding: 2rem 1.5rem;
+      border-left: 1px solid var(--line);
+    }
+
+    .figures__item:first-child {
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+</style>

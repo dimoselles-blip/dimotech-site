@@ -105,3 +105,50 @@ async function logos(collection: 'partenaires' | 'clients'): Promise<Logo[]> {
 
 export const getPartenaires = () => logos('partenaires');
 export const getClients = () => logos('clients');
+
+/** Programme d'une édition du SADIA, trié par jour puis par heure. */
+export async function getProgramme(edition: number, lang: Lang) {
+  const entries = await getCollection('programme', (e) => e.data.publie && e.data.edition === edition);
+  return entries
+    .map((e) => ({
+      id: e.id,
+      jour: e.data.jour,
+      heure: e.data.heure,
+      titre: e.data.titre[lang],
+      description: e.data.description?.[lang] ?? '',
+      intervenants: e.data.intervenants,
+    }))
+    .filter((e) => isFilled(e.titre))
+    .sort((a, b) => a.jour.getTime() - b.jour.getTime() || a.heure.localeCompare(b.heure))
+    .map((e) => deepTypo(e, lang));
+}
+
+/** Intervenants d'une édition du SADIA, dans l'ordre choisi. */
+export async function getIntervenants(edition: number, lang: Lang) {
+  const entries = await getCollection('intervenants', (e) => e.data.publie && e.data.edition === edition);
+  return entries
+    .map((e) => ({
+      id: e.id,
+      ordre: e.data.ordre,
+      nom: e.data.nom,
+      photo: e.data.photo ? image(`intervenants/${e.data.photo}`) ?? image(e.data.photo) : undefined,
+      fonction: e.data.fonction[lang],
+      organisation: e.data.organisation,
+      sujet: e.data.sujet?.[lang] ?? '',
+      lien: isFilled(e.data.lien) ? e.data.lien : '',
+    }))
+    .filter((e) => isFilled(e.nom))
+    .sort((a, b) => a.ordre - b.ordre || a.nom.localeCompare(b.nom, 'fr'))
+    .map((e) => ({ ...deepTypo({ ...e, photo: undefined }, lang), photo: e.photo }));
+}
+
+/** Partenaires d'une édition (champ « editions » du fichier), ou tous si aucun n'est daté. */
+export async function getPartenairesEdition(edition: number): Promise<Logo[]> {
+  const all = await getPartenaires();
+  const entries = await getCollection('partenaires');
+  const dated = new Map(entries.map((e) => [e.data.nom, e.data.editions]));
+  return all.filter((l) => {
+    const eds = dated.get(l.nom);
+    return !eds || eds.length === 0 || eds.includes(edition);
+  });
+}

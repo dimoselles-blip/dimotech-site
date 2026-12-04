@@ -48,3 +48,10 @@ export function breadcrumbLd(site: URL, items: Array<{ name: string; path: strin
     })),
   };
 }
+
+/** Fil d'Ariane (données structurées) à partir des liens affichés en haut de page. */
+export function crumbsLd(site: URL, home: { label: string; href: string }, crumbs: Array<{ label: string; href?: string }>, current: string) {
+  const items = [{ name: home.label, path: home.href }];
+  crumbs.forEach((c) => items.push({ name: c.label, path: c.href ?? current }));
+  return breadcrumbLd(site, items);
+}

@@ -40,7 +40,7 @@ const field = f.champs.newsletterEmail!;
     </div>
     <p class="field__error" id={`${id}-email-erreur`} data-error></p>
   </div>
-  <Consent id={`${id}-consentement`} text={f.consentement.newsletter} {lang} linkLabel={f.confidentialiteLien} />
+  <Consent id={`${id}-consentement`} text={f.consentement.newsletter} {lang} linkLabel={f.confidentialiteLien} prefix={site.libelles.voirLa} />
 </FormShell>
 
 <style>

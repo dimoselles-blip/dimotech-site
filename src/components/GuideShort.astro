@@ -1,0 +1,80 @@
+---
+/* Version courte du formulaire du guide, en fin des pages Services. */
+import type { Lang } from '~/i18n/routes';
+import type { SiteData } from '~/lib/content';
+import GuideForm from '~/components/forms/GuideForm.astro';
+import GuideCover from '~/components/GuideCover.astro';
+import SectionLabel from '~/components/ui/SectionLabel.astro';
+
+interface Props {
+  lang: Lang;
+  site: SiteData;
+  action: string;
+}
+
+const { lang, site, action } = Astro.props;
+const g = site.guide;
+---
+
+<section class="section section--deep guide-short" id="guide" aria-labelledby="guide-short-title">
+  <div class="container guide-short__inner">
+    <div class="guide-short__intro">
+      <SectionLabel text={g.etiquette} />
+      <h2 class="h3" id="guide-short-title">{g.court.titre}</h2>
+      <p class="prose">{g.court.texte}</p>
+      <div class="guide-short__cover" aria-hidden="true">
+        <GuideCover {site} />
+      </div>
+    </div>
+    <div class="guide-short__form">
+      <GuideForm {lang} {site} {action} id="form-guide-court" short />
+    </div>
+  </div>
+</section>
+
+<style>
+  .guide-short {
+    border-top: 1px solid var(--line);
+  }
+
+  .guide-short__inner {
+    display: grid;
+    gap: 2.5rem var(--gap);
+  }
+
+  .guide-short__intro {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .guide-short__intro .h3 {
+    max-width: 20ch;
+  }
+
+  .guide-short__cover {
+    display: none;
+    max-width: 14rem;
+    margin-top: 1rem;
+  }
+
+  @media (min-width: 48em) {
+    .guide-short__cover {
+      display: block;
+    }
+  }
+
+  @media (min-width: 64em) {
+    .guide-short__inner {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .guide-short__intro {
+      grid-column: 1 / span 4;
+    }
+
+    .guide-short__form {
+      grid-column: 6 / span 7;
+    }
+  }
+</style>

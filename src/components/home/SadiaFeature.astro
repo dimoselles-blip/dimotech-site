@@ -112,9 +112,11 @@ const next = isFilled(content.prochaineEdition) ? content.prochaineEdition : con
     border-radius: var(--radius);
   }
 
+  /* 16:9 au plus large : on ne rogne que le haut de la photo, jamais le bas
+     ni les côtés (signature du photographe en bas à gauche). */
   @media (min-width: 64em) {
     .sadia-feature__photo {
-      aspect-ratio: 21 / 9;
+      aspect-ratio: 16 / 9;
     }
   }
 
@@ -124,12 +126,13 @@ const next = isFilled(content.prochaineEdition) ? content.prochaineEdition : con
     object-fit: cover;
   }
 
-  /* Voile sombre en bas de la photo : rend le logo lisible */
+  /* Voile sombre dans l'angle haut gauche : rend le logo lisible
+     sans toucher à la signature du photographe (en bas à gauche). */
   .sadia-feature__photo::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgb(5 11 22 / 0.88), rgb(5 11 22 / 0) 55%);
+    background: linear-gradient(155deg, rgb(5 11 22 / 0.85) 0%, rgb(5 11 22 / 0.5) 22%, rgb(5 11 22 / 0) 45%);
     pointer-events: none;
   }
 
@@ -171,12 +174,13 @@ const next = isFilled(content.prochaineEdition) ? content.prochaineEdition : con
   .sadia-feature__logo {
     position: absolute;
     left: clamp(1rem, 0.5rem + 2vw, 2.5rem);
-    bottom: calc(clamp(1rem, 0.5rem + 2vw, 2.5rem) + 2rem);
+    top: clamp(1rem, 0.5rem + 2vw, 2.5rem);
     height: clamp(44px, 30px + 3vw, 72px);
     width: auto;
   }
 
   .sadia-feature__visual--nophoto .sadia-feature__logo {
+    top: auto;
     bottom: clamp(1rem, 0.5rem + 2vw, 2.5rem);
     left: auto;
     right: clamp(1rem, 0.5rem + 2vw, 2.5rem);

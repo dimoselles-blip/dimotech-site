@@ -1,0 +1,202 @@
+---
+/*
+ * En-tête des pages intérieures : fil d'Ariane, étiquette, grand titre,
+ * texte d'introduction. Emplacements facultatifs : « actions » (boutons)
+ * et « aside » (colonne de droite : photo, logo, informations).
+ */
+import { ROUTES, type Lang } from '~/i18n/routes';
+import type { SiteData } from '~/lib/content';
+import { richText } from '~/lib/text';
+
+export interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  lang: Lang;
+  site: SiteData;
+  crumbs: Crumb[];
+  label: string;
+  title: string;
+  text?: string;
+  /** « wide » : titre sur toute la largeur, aside dessous. */
+  layout?: 'split' | 'wide';
+  class?: string;
+}
+
+const { lang, site, crumbs, label, title, text, layout = 'split', class: className } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+const hasActions = Astro.slots.has('actions');
+---
+
+<section class:list={['page-header', 'bg-grid', `page-header--${layout}`, className]} aria-labelledby="page-title">
+  <div class="container">
+    <nav class="crumbs mono" aria-label={site.filAriane.aria}>
+      <ol role="list">
+        <li><a href={ROUTES.accueil[lang]}>{site.filAriane.accueil}</a></li>
+        {
+          crumbs.map((c, i) => (
+            <li>
+              <span class="crumbs__sep" aria-hidden="true">/</span>
+              {c.href && i < crumbs.length - 1 ? (
+                <a href={c.href}>{c.label}</a>
+              ) : (
+                <span aria-current="page">{c.label}</span>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <div class:list={['page-header__grid', { 'page-header__grid--aside': hasAside }]}>
+      <div class="page-header__main">
+        <p class="eyebrow mono page-header__eyebrow">
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          {label}
+        </p>
+        <h1 class="h1 page-header__title" id="page-title" set:html={richText(title)} />
+        {text && <p class="lead page-header__text">{text}</p>}
+        {
+          hasActions && (
+            <div class="page-header__actions">
+              <slot name="actions" />
+            </div>
+          )
+        }
+      </div>
+      {
+        hasAside && (
+          <div class="page-header__aside">
+            <slot name="aside" />
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .page-header {
+    padding-top: calc(var(--header-h) + clamp(2rem, 1.2rem + 3vw, 4rem));
+    padding-bottom: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0;
+    margin: 0;
+    color: var(--text-3);
+  }
+
+  .crumbs li {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .crumbs__sep {
+    padding-inline: 0.75em;
+    color: var(--line-field);
+  }
+
+  .crumbs a {
+    color: var(--text-2);
+    text-decoration: none;
+    transition: color var(--dur-fast) ease;
+  }
+
+  .crumbs a:hover {
+    color: var(--text);
+  }
+
+  .crumbs [aria-current] {
+    color: var(--text-3);
+  }
+
+  .page-header__grid {
+    display: grid;
+    gap: 3rem var(--gap);
+    margin-top: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+
+  .page-header__main {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+  }
+
+  .page-header__eyebrow {
+    color: var(--text-2);
+  }
+
+  .page-header__title {
+    max-width: 18ch;
+  }
+
+  .page-header--wide .page-header__title {
+    max-width: 22ch;
+  }
+
+  .page-header__text {
+    max-width: 40rem;
+  }
+
+  .page-header__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+  }
+
+  @media (max-width: 29.99em) {
+    .page-header__actions :global(.btn) {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+
+  @media (min-width: 64em) {
+    .page-header--split .page-header__grid--aside {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: end;
+    }
+
+    .page-header--split .page-header__grid--aside .page-header__main {
+      grid-column: 1 / span 7;
+    }
+
+    .page-header--split .page-header__aside {
+      grid-column: 9 / span 4;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .page-header__main > *,
+    .page-header__aside {
+      animation: page-header-in 900ms var(--ease-out) both;
+    }
+
+    .page-header__main > :nth-child(2) {
+      animation-delay: 80ms;
+    }
+
+    .page-header__main > :nth-child(3) {
+      animation-delay: 160ms;
+    }
+
+    .page-header__main > :nth-child(n + 4),
+    .page-header__aside {
+      animation-delay: 240ms;
+    }
+  }
+
+  @keyframes page-header-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+</style>

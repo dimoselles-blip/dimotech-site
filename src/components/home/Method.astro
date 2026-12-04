@@ -9,9 +9,10 @@ interface Props {
   lang: Lang;
   num: number;
   content: PageOf<'accueil'>['methode'];
+  stepLabel: string;
 }
 
-const { lang, num, content } = Astro.props;
+const { lang, num, content, stepLabel } = Astro.props;
 ---
 
 <section class="section section--rule bg-grid method" aria-labelledby="method-title">
@@ -31,7 +32,7 @@ const { lang, num, content } = Astro.props;
               <span class="step__line" data-draw />
             </div>
             <p class="step__num mono">
-              {lang === 'fr' ? 'Étape' : 'Step'} {String(i + 1).padStart(2, '0')}
+              {stepLabel} {String(i + 1).padStart(2, '0')}
             </p>
             <h3 class="h3 step__title">{step.titre}</h3>
             <p class="step__text">{step.texte}</p>

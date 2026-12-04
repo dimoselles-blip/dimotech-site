@@ -1,0 +1,55 @@
+---
+/* Liste d'attente SADIA (liste Brevo « SADIA 2027 »). */
+import type { Lang } from '~/i18n/routes';
+import type { SiteData } from '~/lib/content';
+import Icon from '~/components/ui/Icon.astro';
+import FormShell from './FormShell.astro';
+import TextField from './TextField.astro';
+import ChoiceField from './ChoiceField.astro';
+import Consent from './Consent.astro';
+
+interface Props {
+  lang: Lang;
+  site: SiteData;
+  action: string;
+  id?: string;
+  label: string;
+}
+
+const { lang, site, action, id = 'form-attente', label } = Astro.props;
+const f = site.formulaires;
+const ch = f.champs;
+---
+
+<FormShell type="attente" {lang} {site} {action} {id} {label}>
+  <div class="form__row form__row--2">
+    <TextField id={`${id}-prenom`} name="prenom" label={ch.prenom!.label} required autocomplete="given-name" />
+    <TextField id={`${id}-nom`} name="nom" label={ch.nom!.label} required autocomplete="family-name" />
+  </div>
+  <div class="form__row form__row--2">
+    <TextField
+      id={`${id}-email`}
+      name="email"
+      type="email"
+      label={ch.email!.label}
+      placeholder={ch.email!.placeholder}
+      required
+      autocomplete="email"
+    />
+    <TextField
+      id={`${id}-organisation`}
+      name="organisation"
+      label={ch.organisation!.label}
+      optionalLabel={f.facultatif}
+      autocomplete="organization"
+    />
+  </div>
+  <ChoiceField id={`${id}-profil`} name="profil" label={ch.profil!.label} options={f.options.profil!} required />
+  <Consent id={`${id}-consentement`} text={f.consentement.sadia} {lang} linkLabel={f.confidentialiteLien} prefix={site.libelles.voirLa} />
+  <div>
+    <button type="submit" class="btn btn--primary">
+      {f.boutons.attente}
+      <Icon name="arrow-right" />
+    </button>
+  </div>
+</FormShell>

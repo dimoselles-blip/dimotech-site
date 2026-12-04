@@ -831,6 +831,9 @@ select.input {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* Si une photo doit être rognée, on rogne le haut : la signature du
+     photographe se trouve en bas à gauche des photos SADIA. */
+  object-position: 50% 100%;
   /* Teinte légère et cohérente : un peu moins saturée, sans toucher aux visages */
   filter: saturate(0.88) contrast(1.03);
 }
@@ -838,6 +841,24 @@ select.input {
 .caption {
   margin-top: 0.75rem;
   color: var(--text-3);
+}
+
+/* ---------- Page SADIA : marine et or en accent ---------- */
+
+[data-theme='sadia'] main .eyebrow__dot,
+[data-theme='sadia'] main .rule::after {
+  background: var(--sadia-gold);
+}
+
+[data-theme='sadia'] main .btn--primary {
+  --btn-bg: var(--sadia-gold);
+  --btn-border: var(--sadia-gold);
+  --btn-color: var(--ink-950);
+}
+
+[data-theme='sadia'] main .btn--primary:hover {
+  --btn-bg: #ffc23d;
+  --btn-border: #ffc23d;
 }
 
 /* ---------- Mouvement ---------- */

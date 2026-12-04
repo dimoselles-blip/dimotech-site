@@ -1,0 +1,514 @@
+---
+import { ROUTES, contactUrl, type Lang } from '~/i18n/routes';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getPage, getReglages, getService, getSite, type Service } from '~/lib/content';
+import { crumbsLd } from '~/lib/jsonld';
+import { isFilled } from '~/lib/text';
+import { logoAcademy } from '~/lib/brand';
+import PageHeader from '~/components/page/PageHeader.astro';
+import Faq from '~/components/page/Faq.astro';
+import CtaBand from '~/components/page/CtaBand.astro';
+import Photo from '~/components/page/Photo.astro';
+import Flagship from '~/components/home/Flagship.astro';
+import GuideShort from '~/components/GuideShort.astro';
+import Motion from '~/components/Motion.astro';
+import Icon from '~/components/ui/Icon.astro';
+import SectionLabel from '~/components/ui/SectionLabel.astro';
+
+interface Props {
+  lang: Lang;
+  cle: Service['cle'];
+}
+
+const { lang, cle } = Astro.props;
+const [svc, site, reglages, servicesPage] = await Promise.all([
+  getService(lang, cle),
+  getSite(lang),
+  getReglages(),
+  getPage('services', 'services', lang),
+]);
+
+const siteUrl = Astro.site ?? new URL('https://dimotech.fr');
+const crumbs = [{ label: servicesPage.hero.etiquette, href: ROUTES.services[lang] }, { label: svc.titre }];
+const jsonLd = [
+  crumbsLd(siteUrl, { label: site.filAriane.accueil, href: ROUTES.accueil[lang] }, crumbs, ROUTES[cle][lang]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: svc.titre,
+    description: svc.seo.description,
+    serviceType: svc.titre,
+    provider: { '@id': new URL('/#organisation', siteUrl).href, '@type': 'Organization', name: 'DIMO Tech' },
+    areaServed: 'BJ',
+    url: new URL(ROUTES[cle][lang], siteUrl).href,
+  },
+];
+
+const references = svc.references;
+const refItems = references.items.filter((r) => isFilled(r.client) && isFilled(r.texte));
+const showRefs = isFilled(references.texte) || refItems.length > 0;
+const academyLogo = svc.encadre ? logoAcademy() : undefined;
+const contact = contactUrl(lang, cle);
+
+let n = 0;
+const num = () => ++n;
+// L'offre phare (page Formation) passe avant le reste
+const nOffre = svc.offre ? num() : 0;
+const nLivrables = num();
+const nEtapes = num();
+const nPourQui = num();
+const nRefs = showRefs ? num() : 0;
+const nFaq = num();
+---
+
+<BaseLayout {lang} title={svc.seo.titre} description={svc.seo.description} {jsonLd} footerCta={false}>
+  <PageHeader {lang} {site} {crumbs} label={svc.hero.etiquette} title={svc.hero.titre} text={svc.hero.texte}>
+    <Fragment slot="actions">
+      <a href={contact} class="btn btn--primary">
+        {svc.cta.bouton}
+        <Icon name="arrow-right" />
+      </a>
+      <a href="#etapes" class="btn">
+        {svc.etapes.etiquette}
+        <Icon name="arrow-down" />
+      </a>
+    </Fragment>
+    <Fragment slot="aside">
+      <div class="svc-index">
+        <p class="mono svc-index__num">{String(svc.ordre).padStart(2, '0')} / 04</p>
+        <ul role="list" class="svc-index__list mono">
+          {svc.motsCles.map((m) => <li>{m}</li>)}
+        </ul>
+      </div>
+    </Fragment>
+  </PageHeader>
+
+  {svc.offre && <Flagship {lang} num={nOffre} id="offre" content={svc.offre} href={false} />}
+
+  <!-- Livrables -->
+  <section class="section deliverables" aria-labelledby="livrables-title">
+    <div class="container">
+      <div class="deliverables__head">
+        <SectionLabel num={nLivrables} text={svc.livrables.etiquette} />
+        <h2 class="h2" id="livrables-title" data-reveal="lines">{svc.livrables.titre}</h2>
+        {svc.livrables.intro && <p class="prose deliverables__intro">{svc.livrables.intro}</p>}
+      </div>
+      <ol role="list" class="deliverables__list" data-reveal-group>
+        {
+          svc.livrables.items.map((item, i) => (
+            <li class="deliverables__item" data-reveal>
+              <span class="mono deliverables__num" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 class="h3 deliverables__title">{item.titre}</h3>
+              <p class="deliverables__text">{item.texte}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Étapes -->
+  <section class="section section--rule bg-grid steps" id="etapes" aria-labelledby="etapes-title">
+    <div class="container steps__inner">
+      <div class="steps__head">
+        <SectionLabel num={nEtapes} text={svc.etapes.etiquette} />
+        <h2 class="h2" id="etapes-title" data-reveal="lines">{svc.etapes.titre}</h2>
+      </div>
+      <ol role="list" class="steps__list">
+        {
+          svc.etapes.items.map((step, i) => (
+            <li class="steps__item" data-reveal>
+              <span class="steps__dot" aria-hidden="true" />
+              <p class="mono steps__num">
+                {site.libelles.etape} {String(i + 1).padStart(2, '0')}
+              </p>
+              <h3 class="h4 steps__title">{step.titre}</h3>
+              <p class="steps__text">{step.texte}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Pour qui -->
+  <section class="section section--rule audience" aria-labelledby="pour-qui-title">
+    <div class="container audience__inner">
+      <div class="audience__head">
+        <SectionLabel num={nPourQui} text={svc.pourQui.etiquette} />
+        <h2 class="h2" id="pour-qui-title" data-reveal="lines">{svc.pourQui.titre}</h2>
+      </div>
+      <ul role="list" class="audience__list" data-reveal>
+        {
+          svc.pourQui.items.map((item) => (
+            <li>
+              <Icon name="arrow-right" class="audience__icon" />
+              <span>{item}</span>
+            </li>
+          ))
+        }
+      </ul>
+      {
+        svc.photo && (
+          <Photo
+            {lang}
+            name={svc.photo.fichier}
+            caption={svc.photo.legende}
+            sizes="(min-width: 64em) 50vw, 92vw"
+            class="audience__photo"
+          />
+        )
+      }
+    </div>
+  </section>
+
+  {
+    svc.encadre && (
+      <section class="section section--tight academy-box" aria-labelledby="encadre-title">
+        <div class="container">
+          <div class="academy-box__frame" data-reveal>
+            {academyLogo && (
+              <img
+                src={academyLogo.meta.src}
+                width={Math.round((academyLogo.meta.width / academyLogo.meta.height) * 64)}
+                height={64}
+                alt="DIMO Tech Academy"
+                class="academy-box__logo"
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+            <div class="academy-box__text">
+              <h2 class="h4" id="encadre-title">{svc.encadre.titre}</h2>
+              <p class="prose">{svc.encadre.texte}</p>
+            </div>
+            <a href={svc.encadre.lien} class="btn academy-box__btn" target="_blank" rel="noopener">
+              {svc.encadre.bouton}
+              <Icon name="arrow-up-right" />
+              <span class="visually-hidden">({site.nouvelOnglet})</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    showRefs && (
+      <section class="section section--rule refs" aria-labelledby="refs-title">
+        <div class="container">
+          <SectionLabel num={nRefs} text={references.etiquette} />
+          <h2 class="h2 refs__title" id="refs-title" data-reveal="lines">
+            {references.titre}
+          </h2>
+          {isFilled(references.texte) && <p class="prose refs__text">{references.texte}</p>}
+          {refItems.length > 0 && (
+            <dl class="refs__list">
+              {refItems.map((r) => (
+                <div class="refs__item" data-reveal>
+                  <dt class="h4">{r.client}</dt>
+                  <dd class="prose">{r.texte}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  <Faq num={nFaq} label={svc.faq.etiquette} title={svc.faq.titre} intro={svc.faq.intro} items={svc.faq.items} />
+
+  <CtaBand {site} {reglages} title={svc.cta.titre} text={svc.cta.texte} button={svc.cta.bouton} href={contact} />
+
+  <GuideShort {lang} {site} action={reglages.formulaire.action} />
+  <Motion />
+</BaseLayout>
+
+<style>
+  /* Index du pôle (colonne de droite de l'en-tête) */
+  .svc-index {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .svc-index__num {
+    color: var(--orange-300);
+  }
+
+  .svc-index__list {
+    display: grid;
+    margin: 0;
+    border-top: 1px solid var(--line);
+    color: var(--text-2);
+  }
+
+  .svc-index__list li {
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  @media (max-width: 63.99em) {
+    .svc-index {
+      display: none;
+    }
+  }
+
+  /* Livrables : tableau à trois colonnes */
+  .deliverables__head {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+    max-width: 48rem;
+  }
+
+  .deliverables__intro {
+    max-width: 34rem;
+  }
+
+  .deliverables__list {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .deliverables__item {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 0.75rem 1rem;
+    padding-block: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .deliverables__num {
+    padding-top: 0.55em;
+    color: var(--blue-300);
+  }
+
+  .deliverables__text {
+    grid-column: 2;
+    color: var(--text-2);
+    max-width: 38rem;
+  }
+
+  @media (min-width: 64em) {
+    .deliverables__item {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gap);
+      align-items: baseline;
+    }
+
+    .deliverables__num {
+      grid-column: 1;
+    }
+
+    .deliverables__title {
+      grid-column: 2 / span 4;
+    }
+
+    .deliverables__text {
+      grid-column: 7 / span 6;
+    }
+  }
+
+  /* Étapes : frise verticale */
+  .steps__inner {
+    display: grid;
+    gap: 3rem var(--gap);
+  }
+
+  .steps__head {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .steps__list {
+    position: relative;
+    display: grid;
+    gap: 2.5rem;
+    margin: 0;
+    padding-left: 2rem;
+  }
+
+  .steps__list::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .steps__item {
+    position: relative;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .steps__dot {
+    position: absolute;
+    left: calc(-2rem);
+    top: 0.35rem;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ink-900);
+    border: 1px solid var(--blue-300);
+  }
+
+  .steps__item:last-child .steps__dot {
+    background: var(--orange);
+    border-color: var(--orange);
+  }
+
+  .steps__num {
+    color: var(--text-3);
+  }
+
+  .steps__text {
+    color: var(--text-2);
+    max-width: 34rem;
+  }
+
+  @media (min-width: 64em) {
+    .steps__inner {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .steps__head {
+      grid-column: 1 / span 5;
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+      align-self: start;
+    }
+
+    .steps__list {
+      grid-column: 7 / span 6;
+      gap: 3.5rem;
+    }
+  }
+
+  /* Pour qui */
+  .audience__inner {
+    display: grid;
+    gap: 2.5rem var(--gap);
+  }
+
+  .audience__head {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .audience__list {
+    display: grid;
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .audience__list li {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--fs-lead);
+    line-height: 1.45;
+    color: var(--text);
+  }
+
+  .audience__list :global(.audience__icon) {
+    margin-top: 0.3em;
+    color: var(--orange-300);
+  }
+
+  @media (min-width: 64em) {
+    .audience__inner {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .audience__head {
+      grid-column: 1 / span 6;
+    }
+
+    .audience__list {
+      grid-column: 1 / span 6;
+      grid-row: 2;
+    }
+
+    .audience__inner :global(.audience__photo) {
+      grid-column: 8 / span 5;
+      grid-row: 1 / span 2;
+      align-self: end;
+    }
+  }
+
+  /* Encadré Academy */
+  .academy-box__frame {
+    display: grid;
+    gap: 1.5rem 2rem;
+    padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--blue);
+    background: var(--ink-950);
+  }
+
+  .academy-box__logo {
+    height: 64px;
+    width: auto;
+  }
+
+  .academy-box__text {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 40rem;
+  }
+
+  .academy-box__btn {
+    justify-self: start;
+  }
+
+  @media (min-width: 48em) {
+    .academy-box__frame {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+    }
+  }
+
+  /* Références */
+  .refs__title {
+    margin-top: 1.25rem;
+  }
+
+  .refs__text {
+    margin-top: 1.5rem;
+    max-width: 40rem;
+  }
+
+  .refs__list {
+    display: grid;
+    gap: 0 var(--gap);
+    margin-top: 3rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .refs__item {
+    display: grid;
+    gap: 0.5rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .refs__item dd {
+    margin: 0;
+  }
+
+  @media (min-width: 64em) {
+    .refs__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

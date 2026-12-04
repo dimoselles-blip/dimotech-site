@@ -1,0 +1,73 @@
+---
+/* Demande de partenariat SADIA (liste Brevo « Partenaires SADIA » + notification). */
+import type { Lang } from '~/i18n/routes';
+import type { SiteData } from '~/lib/content';
+import Icon from '~/components/ui/Icon.astro';
+import FormShell from './FormShell.astro';
+import TextField from './TextField.astro';
+import Consent from './Consent.astro';
+
+interface Props {
+  lang: Lang;
+  site: SiteData;
+  action: string;
+  id?: string;
+  label: string;
+  /** Niveaux de partenariat : liste déroulante si renseignés, sinon champ libre. */
+  niveaux: string[];
+}
+
+const { lang, site, action, id = 'form-partenaire', label, niveaux } = Astro.props;
+const f = site.formulaires;
+const ch = f.champs;
+---
+
+<FormShell type="partenaire" {lang} {site} {action} {id} {label}>
+  <div class="form__row form__row--2">
+    <TextField id={`${id}-organisation`} name="organisation" label={ch.organisation!.label} required autocomplete="organization" />
+    <TextField id={`${id}-contact`} name="nom" label={ch.contact!.label} required autocomplete="name" />
+  </div>
+  <div class="form__row form__row--2">
+    <TextField
+      id={`${id}-email`}
+      name="email"
+      type="email"
+      label={ch.email!.label}
+      placeholder={ch.email!.placeholder}
+      required
+      autocomplete="email"
+    />
+    <TextField
+      id={`${id}-telephone`}
+      name="telephone"
+      type="tel"
+      label={ch.telephone!.label}
+      placeholder={ch.telephone!.placeholder}
+      required
+      autocomplete="tel"
+      inputmode="tel"
+    />
+  </div>
+  {
+    niveaux.length > 0 ? (
+      <TextField
+        id={`${id}-niveau`}
+        name="niveau"
+        type="select"
+        label={ch.niveau!.label}
+        optionalLabel={f.facultatif}
+        options={niveaux.map((n) => ({ valeur: n, label: n }))}
+      />
+    ) : (
+      <TextField id={`${id}-niveau`} name="niveau" label={ch.niveau!.label} optionalLabel={f.facultatif} />
+    )
+  }
+  <TextField id={`${id}-message`} name="message" type="textarea" label={ch.message!.label} required />
+  <Consent id={`${id}-consentement`} text={f.consentement.contact} {lang} linkLabel={f.confidentialiteLien} prefix={site.libelles.voirLa} />
+  <div>
+    <button type="submit" class="btn btn--primary">
+      {f.boutons.partenaire}
+      <Icon name="arrow-right" />
+    </button>
+  </div>
+</FormShell>

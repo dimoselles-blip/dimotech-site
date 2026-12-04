@@ -1,0 +1,298 @@
+---
+import { ROUTES, contactUrl, type Lang } from '~/i18n/routes';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getPage, getReglages, getServices, getSite } from '~/lib/content';
+import { crumbsLd } from '~/lib/jsonld';
+import PageHeader from '~/components/page/PageHeader.astro';
+import CtaBand from '~/components/page/CtaBand.astro';
+import Motion from '~/components/Motion.astro';
+import Icon from '~/components/ui/Icon.astro';
+import SectionLabel from '~/components/ui/SectionLabel.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const [page, site, reglages, services] = await Promise.all([
+  getPage('services', 'services', lang),
+  getSite(lang),
+  getReglages(),
+  getServices(lang),
+]);
+
+const siteUrl = Astro.site ?? new URL('https://dimotech.fr');
+const crumbs = [{ label: page.hero.etiquette }];
+const jsonLd = [crumbsLd(siteUrl, { label: site.filAriane.accueil, href: ROUTES.accueil[lang] }, crumbs, ROUTES.services[lang])];
+const byKey = Object.fromEntries(services.map((s) => [s.cle, s]));
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<BaseLayout {lang} title={page.seo.titre} description={page.seo.description} {jsonLd} footerCta={false}>
+  <PageHeader {lang} {site} {crumbs} label={page.hero.etiquette} title={page.hero.titre} text={page.hero.texte} layout="wide" />
+
+  <!-- Les 4 pôles : index éditorial -->
+  <section class="section poles" aria-labelledby="poles-title">
+    <div class="container">
+      <div class="poles__head">
+        <SectionLabel num={1} text={page.liste.etiquette} />
+        <h2 class="visually-hidden" id="poles-title">{page.liste.titre}</h2>
+      </div>
+      <ol role="list" class="poles__list">
+        {
+          services.map((s) => (
+            <li class="pole" data-reveal>
+              <a href={ROUTES[s.cle][lang]} class="pole__link">
+                <span class="pole__num" aria-hidden="true">
+                  {pad(s.ordre)}
+                </span>
+                <span class="pole__main">
+                  <span class="h2 pole__title">{s.titre}</span>
+                  <span class="pole__hero">{s.hero.titre}</span>
+                </span>
+                <span class="pole__side">
+                  <span class="pole__resume">{s.resume}</span>
+                  <span class="pole__items mono" aria-hidden="true">
+                    {s.livrables.items.map((l) => (
+                      <span>{l.titre}</span>
+                    ))}
+                  </span>
+                  <span class="link-arrow pole__more">
+                    {page.liste.lien}
+                    <Icon name="arrow-right" />
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Comment ils se complètent -->
+  <section class="section section--rule section--deep bg-grid combos" aria-labelledby="combos-title">
+    <div class="container">
+      <div class="combos__head">
+        <SectionLabel num={2} text={page.combinaisons.etiquette} />
+        <h2 class="h2" id="combos-title" data-reveal="lines">{page.combinaisons.titre}</h2>
+        <p class="prose combos__intro">{page.combinaisons.intro}</p>
+      </div>
+      <ul role="list" class="combos__grid">
+        {
+          page.combinaisons.items.map((c) => (
+            <li class="combo" data-reveal>
+              <p class="combo__poles mono">
+                {c.poles.map((k, i) => (
+                  <>
+                    {i > 0 && (
+                      <span class="combo__plus" aria-hidden="true">
+                        +
+                      </span>
+                    )}
+                    <a href={ROUTES[k][lang]} class="combo__pole">
+                      <span class="combo__pole-num">{byKey[k] ? pad(byKey[k].ordre) : ''}</span> {byKey[k]?.titre}
+                    </a>
+                  </>
+                ))}
+              </p>
+              <h3 class="h3 combo__title">{c.titre}</h3>
+              <p class="combo__text">{c.texte}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand {site} {reglages} title={page.cta.titre} text={page.cta.texte} button={page.cta.bouton} href={contactUrl(lang)} />
+  <Motion />
+</BaseLayout>
+
+<style>
+  .poles__head {
+    margin-bottom: 2rem;
+  }
+
+  .poles__list {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .pole {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .pole__link {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1rem 1.25rem;
+    padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .pole__num {
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    line-height: 1.2;
+    color: var(--text-3);
+    font-variant-numeric: tabular-nums;
+    transition: color var(--dur) ease;
+  }
+
+  .pole__main {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .pole__title {
+    transition: color var(--dur) ease;
+  }
+
+  .pole__hero {
+    color: var(--text-2);
+    font-size: var(--fs-lead);
+    line-height: 1.45;
+    max-width: 30rem;
+  }
+
+  .pole__side {
+    grid-column: 2;
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .pole__resume {
+    color: var(--text-2);
+  }
+
+  .pole__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    color: var(--text-3);
+  }
+
+  .pole__items span {
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .pole__more {
+    justify-self: start;
+  }
+
+  .pole__link:hover .pole__title {
+    color: var(--blue-300);
+  }
+
+  .pole__link:hover .pole__num {
+    color: var(--orange-300);
+  }
+
+  .pole__link:focus-visible {
+    outline: 2px solid var(--blue-300);
+    outline-offset: 4px;
+  }
+
+  @media (min-width: 64em) {
+    .pole__link {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gap);
+      align-items: start;
+    }
+
+    .pole__num {
+      grid-column: 1;
+      padding-top: 0.35rem;
+    }
+
+    .pole__main {
+      grid-column: 2 / span 6;
+    }
+
+    .pole__side {
+      grid-column: 9 / span 4;
+      padding-top: 0.75rem;
+    }
+  }
+
+  /* Combinaisons : grille 2 × 2 tracée par des filets */
+  .combos__head {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 44rem;
+    margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+  }
+
+  .combos__intro {
+    max-width: 34rem;
+  }
+
+  .combos__grid {
+    display: grid;
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .combo {
+    display: grid;
+    gap: 0.875rem;
+    align-content: start;
+    padding-block: 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .combo__poles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-2);
+  }
+
+  .combo__pole {
+    color: var(--text-2);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition:
+      color var(--dur-fast) ease,
+      border-color var(--dur-fast) ease;
+  }
+
+  .combo__pole:hover {
+    color: var(--text);
+    border-color: var(--line-field);
+  }
+
+  .combo__pole-num {
+    color: var(--blue-300);
+  }
+
+  .combo__plus {
+    color: var(--orange-300);
+  }
+
+  .combo__text {
+    color: var(--text-2);
+    max-width: 32rem;
+  }
+
+  @media (min-width: 48em) {
+    .combos__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .combo {
+      padding: 2.5rem 2.5rem 2.5rem 0;
+    }
+
+    .combo:nth-child(2n) {
+      padding: 2.5rem 0 2.5rem 2.5rem;
+      border-left: 1px solid var(--line);
+    }
+  }
+</style>

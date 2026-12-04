@@ -1,0 +1,85 @@
+---
+/* Appel à l'action de fin de page (remplace celui du pied de page). */
+import type { Reglages, SiteData } from '~/lib/content';
+import Icon from '~/components/ui/Icon.astro';
+
+interface Props {
+  site: SiteData;
+  reglages: Reglages;
+  title: string;
+  text: string;
+  button: string;
+  href: string;
+  id?: string;
+}
+
+const { site, reglages, title, text, button, href, id = 'cta' } = Astro.props;
+const c = reglages.contact;
+---
+
+<section class="section cta-band" aria-labelledby={`${id}-title`}>
+  <div class="container cta-band__inner">
+    <h2 class="h1 cta-band__title" id={`${id}-title`} data-reveal="lines">{title}</h2>
+    <div class="cta-band__side" data-reveal>
+      <p class="lead">{text}</p>
+      <div class="cta-band__actions">
+        <a {href} class="btn btn--primary">
+          {button}
+          <Icon name="arrow-right" />
+        </a>
+        <a href={c.whatsapp} class="link-arrow" target="_blank" rel="noopener">
+          <Icon name="whatsapp" />
+          {c.telephone}
+          <span class="visually-hidden">({site.piedDePage.whatsapp}, {site.nouvelOnglet})</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    border-top: 1px solid var(--line);
+  }
+
+  .cta-band__inner {
+    display: grid;
+    gap: 2rem var(--gap);
+  }
+
+  .cta-band__title {
+    max-width: 14ch;
+  }
+
+  .cta-band__side {
+    display: grid;
+    gap: 1.75rem;
+    align-content: end;
+  }
+
+  .cta-band__side .lead {
+    max-width: 32rem;
+  }
+
+  .cta-band__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 2rem;
+  }
+
+  @media (min-width: 64em) {
+    .cta-band__inner {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: end;
+    }
+
+    .cta-band__title {
+      grid-column: 1 / span 7;
+    }
+
+    .cta-band__side {
+      grid-column: 8 / span 5;
+    }
+  }
+</style>

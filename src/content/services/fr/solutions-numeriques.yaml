@@ -1,5 +1,77 @@
+# ──────────────────────────────────────────────────────────────
+# Page « Solutions numériques » (français) : /services/solutions-numeriques/
+# [À FAIRE VALIDER] Tous les textes de cette page sont à relire par Morelle.
+# ──────────────────────────────────────────────────────────────
 cle: solutions
 ordre: 3
 titre: Solutions numériques
 resume: Site web, application de gestion des stocks et des ventes, téléphonie VoIP reliée à un CRM, hébergement et e-mails professionnels.
 motsCles: [Sites web, Applications de gestion, VoIP + CRM, Hébergement, Noms de domaine, E-mails pro]
+
+seo:
+  titre: Solutions numériques — sites web, applications de gestion, VoIP, hébergement | DIMO Tech
+  description: Sites web, applications de gestion des stocks et des ventes, téléphonie VoIP reliée à un CRM, hébergement, noms de domaine et e-mails professionnels, à Cotonou.
+
+hero:
+  etiquette: Solutions numériques
+  titre: Votre stock tient dans un cahier. Vos clients, dans un téléphone.
+  texte: Et votre site, quand il existe, n'a pas bougé depuis longtemps. On met en place les outils numériques qui font tourner votre entreprise au quotidien, et on les fait vivre avec vous.
+
+livrables:
+  etiquette: Ce que nous mettons en place
+  titre: Des outils simples, qui servent tous les jours
+  items:
+    - titre: Sites web
+      texte: Un site clair et rapide, qui s'affiche bien sur un téléphone et dit en quelques secondes ce que vous faites et comment vous joindre.
+    - titre: Applications de gestion
+      texte: "Stocks, ventes, caisse, clients : une application sur le principe d'un ERP, construite autour de votre façon de travailler, et pas l'inverse."
+    - titre: Téléphonie VoIP et CRM
+      texte: "Une téléphonie par internet reliée à votre outil de relation client : chaque appel est rattaché à la fiche du client, et rien ne se perd quand un collaborateur s'absente."
+    - titre: Hébergement, domaines et e-mails pro
+      texte: Votre nom de domaine, l'hébergement de votre site et des adresses e-mail à votre nom (vous@votre-entreprise.com), configurés proprement.
+
+etapes:
+  etiquette: Comment ça se passe
+  titre: On regarde avant de construire
+  items:
+    - titre: Besoin
+      texte: "On observe comment vous travaillez aujourd'hui : qui saisit quoi, où, et ce qui fait perdre du temps."
+    - titre: Maquette
+      texte: Vous validez une maquette avant que le développement commence. On l'ajuste tant que quelque chose n'est pas clair.
+    - titre: Réalisation
+      texte: On développe, on teste avec vos équipes, puis on met en ligne ou on installe.
+    - titre: Prise en main et suivi
+      texte: "On forme les utilisateurs, puis on assure le suivi : mises à jour, sauvegardes, petites évolutions."
+
+pourQui:
+  etiquette: Pour qui
+  titre: Pour les entreprises qui ont grandi plus vite que leurs outils
+  items:
+    - Les commerces et les distributeurs qui gèrent un stock important.
+    - Les entreprises qui reçoivent beaucoup d'appels de clients.
+    - Les PME qui n'ont pas encore de site, ou un site qui ne leur ressemble plus.
+    - Les structures qui échangent encore avec leurs clients depuis des adresses Gmail.
+
+references:
+  etiquette: Références
+  titre: Quelques réalisations
+  texte: "[À COMPLÉTER : références clients pour les solutions numériques]"
+  items: []
+
+faq:
+  etiquette: Questions fréquentes
+  titre: Vos questions sur nos solutions
+  items:
+    - question: Combien de temps faut-il pour créer un site ?
+      reponse: Cela dépend du nombre de pages et des contenus disponibles. Le calendrier est précisé dans le devis, et il tient compte du temps de relecture de votre côté.
+    - question: Pourrai-je modifier mon site moi-même ?
+      reponse: "Si vous le souhaitez, oui : on choisit une solution qui le permet et on vous montre comment faire."
+    - question: J'ai déjà un nom de domaine. Faut-il en changer ?
+      reponse: Non, on le garde. On le relie au nouveau site et aux nouvelles adresses e-mail, en limitant au maximum la coupure pendant la transition.
+    - question: Combien coûte une solution ?
+      reponse: "Chaque projet fait l'objet d'un devis après un premier échange. On vous indique aussi les coûts qui reviennent chaque année (hébergement, abonnements, licences) : pas de mauvaise surprise."
+
+cta:
+  titre: Parlons de votre outil
+  texte: Décrivez ce qui vous fait perdre du temps aujourd'hui. On vous propose la solution la plus simple qui règle le problème.
+  bouton: Parler de votre projet

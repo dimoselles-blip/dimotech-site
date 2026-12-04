@@ -1,0 +1,97 @@
+---
+/*
+ * Vignette cliquable qui s'ouvre dans la visionneuse plein écran.
+ * Sans JavaScript, le lien ouvre simplement la photo en grand.
+ * La photo n'est jamais recadrée (signature du photographe à gauche).
+ */
+import { Picture, getImage } from 'astro:assets';
+import type { AssetImage } from '~/lib/images';
+
+interface Props {
+  img: AssetImage;
+  alt: string;
+  sizes: string;
+  openLabel: string;
+  class?: string;
+}
+
+const { img, alt, sizes, openLabel, class: className } = Astro.props;
+const full = await getImage({ src: img.meta, width: Math.min(1800, img.meta.width), format: 'webp', quality: 80 });
+---
+
+<a
+  href={full.src}
+  class:list={['lb-photo', className]}
+  data-lightbox
+  data-alt={alt}
+  data-w={full.attributes.width}
+  data-h={full.attributes.height}
+>
+  <span class="photo lb-photo__frame" style={`aspect-ratio:${img.meta.width / img.meta.height}`}>
+    <Picture src={img.meta} formats={['avif', 'webp']} widths={[400, 640, 960, 1280]} {sizes} {alt} loading="lazy" decoding="async" />
+  </span>
+  <span class="lb-photo__zoom" aria-hidden="true">
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6V2h4M14 10v4h-4M10 2h4v4M6 14H2v-4"></path></svg>
+  </span>
+  <span class="visually-hidden">({openLabel})</span>
+</a>
+
+<style>
+  .lb-photo {
+    position: relative;
+    display: block;
+    color: var(--text);
+  }
+
+  .lb-photo__frame {
+    display: block;
+  }
+
+  .lb-photo__frame :global(picture) {
+    display: contents;
+  }
+
+  .lb-photo__frame :global(img) {
+    transition: transform 900ms var(--ease-out);
+  }
+
+  .lb-photo:hover .lb-photo__frame :global(img) {
+    transform: scale(1.03);
+  }
+
+  .lb-photo__zoom {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    background: rgb(5 11 22 / 0.72);
+    border: 1px solid rgb(238 242 248 / 0.18);
+    border-radius: var(--radius);
+    opacity: 0;
+    transform: translateY(4px);
+    transition:
+      opacity var(--dur) ease,
+      transform var(--dur) var(--ease-out);
+  }
+
+  .lb-photo:hover .lb-photo__zoom,
+  .lb-photo:focus-visible .lb-photo__zoom {
+    opacity: 1;
+    transform: none;
+  }
+
+  .lb-photo:focus-visible {
+    outline: 2px solid var(--blue-300);
+    outline-offset: 4px;
+  }
+
+  @media (hover: none) {
+    .lb-photo__zoom {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

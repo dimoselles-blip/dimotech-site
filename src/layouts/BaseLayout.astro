@@ -19,9 +19,21 @@ interface Props {
   theme?: 'default' | 'sadia';
   /** Page sans distraction (landing du guide) : en-tête et pied simplifiés. */
   minimal?: boolean;
+  /** false quand la page a son propre appel à l'action de fin de page. */
+  footerCta?: boolean;
 }
 
-const { lang, title, description, ogImage, noindex, jsonLd, theme = 'default', minimal = false } = Astro.props;
+const {
+  lang,
+  title,
+  description,
+  ogImage,
+  noindex,
+  jsonLd,
+  theme = 'default',
+  minimal = false,
+  footerCta = true,
+} = Astro.props;
 const site = await getSite(lang);
 const reglages = await getReglages();
 ---
@@ -44,13 +56,12 @@ const reglages = await getReglages();
   </head>
   <body>
     <a href="#contenu" class="skip-link">{site.lienEvitement}</a>
-    <Header {lang} {site} {reglages} />
+    <Header {lang} {site} {reglages} {minimal} />
     <main id="contenu" tabindex="-1">
       <slot />
     </main>
-    {!minimal && <Footer {lang} {site} {reglages} />}
-    {minimal && <slot name="footer" />}
-    <WhatsAppFloat href={reglages.contact.whatsapp} label={site.whatsapp.label} newTab={site.nouvelOnglet} />
+    <Footer {lang} {site} {reglages} {minimal} cta={footerCta} />
+    {!minimal && <WhatsAppFloat href={reglages.contact.whatsapp} label={site.whatsapp.label} newTab={site.nouvelOnglet} />}
   </body>
 </html>
 

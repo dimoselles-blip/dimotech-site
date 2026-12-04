@@ -1,5 +1,90 @@
+# ──────────────────────────────────────────────────────────────
+# Page « Conseil data & IA » (français) : /services/conseil-data-ia/
+# [À FAIRE VALIDER] Tous les textes de cette page sont à relire par Morelle,
+# en particulier les réponses de la FAQ.
+# ──────────────────────────────────────────────────────────────
 cle: conseil
 ordre: 1
 titre: Conseil data & IA
 resume: On rassemble vos chiffres dans des tableaux de bord lisibles et on automatise les tâches qui font perdre des heures à vos équipes.
 motsCles: [Diagnostic, Power BI, Looker Studio, Automatisation, Agents IA, Feuille de route]
+
+seo:
+  titre: Conseil data & IA à Cotonou — tableaux de bord, automatisation | DIMO Tech
+  description: Diagnostic data et IA, tableaux de bord Power BI et Looker Studio, automatisation des tâches répétitives et feuille de route IA pour les entreprises du Bénin.
+
+hero:
+  etiquette: Conseil data & IA
+  titre: Vos chiffres sont partout. Sauf là où vous en avez besoin.
+  texte: "Dans Excel, dans WhatsApp, dans la tête de vos équipes. On les rassemble et on les rend lisibles, pour vous aider à décider."
+
+photo:
+  fichier: sadia-2026-demo-groupe
+  legende: SADIA 2026 — Démonstration
+
+livrables:
+  etiquette: Ce que nous livrons
+  titre: Du constat à l'outil qui sert tous les jours
+  intro: Quatre types de missions, à mener séparément ou à la suite.
+  items:
+    - titre: Diagnostic data et IA
+      texte: "On fait l'inventaire de vos données : où elles sont, qui les remplit, ce qu'elles valent. Vous repartez avec une liste claire de ce qui peut être amélioré, et de ce qui peut attendre."
+    - titre: Tableaux de bord
+      texte: "Ventes, stocks, encaissements, Mobile Money : vos indicateurs dans Power BI ou Looker Studio, lisibles sur ordinateur comme sur téléphone, et alimentés automatiquement quand vos sources le permettent."
+    - titre: Automatisation et agents IA
+      texte: "Relances, rapports, saisies en double, réponses aux questions fréquentes : on automatise les tâches répétitives, et on met en place des agents IA là où ils font vraiment gagner du temps."
+    - titre: Feuille de route IA
+      texte: Un plan sur plusieurs mois qui dit quels outils d'IA adopter, dans quel ordre, avec quelles règles et pour quel budget.
+
+etapes:
+  etiquette: Comment ça se passe
+  titre: Quatre étapes, un résultat à chacune
+  items:
+    - titre: Premier échange
+      texte: Un rendez-vous pour comprendre votre activité, vos outils et la question à laquelle vous voulez répondre.
+    - titre: Diagnostic
+      texte: On examine vos fichiers et vos façons de faire avec les personnes qui les utilisent. Vous recevez un état des lieux et des priorités.
+    - titre: Mise en place
+      texte: On construit le tableau de bord ou l'automatisation, on le teste avec vous sur vos vraies données, puis on forme les utilisateurs.
+    - titre: Suivi
+      texte: Quelques semaines plus tard, on vérifie que l'outil est utilisé et qu'il répond toujours à vos besoins. On ajuste ce qui doit l'être.
+
+pourQui:
+  etiquette: Pour qui
+  titre: Pour les entreprises qui ont des données, mais pas de vue d'ensemble
+  items:
+    - Les dirigeants de PME qui passent leurs soirées à compiler des fichiers Excel.
+    - Les directions commerciales qui veulent suivre les ventes par produit, par zone ou par vendeur.
+    - Les équipes financières qui rapprochent à la main les paiements Mobile Money et les factures.
+    - Les institutions et ONG qui doivent rendre des comptes chiffrés à leurs partenaires.
+
+# Références clients : tant que « texte » et « items » sont vides, la section ne s'affiche pas.
+references:
+  etiquette: Références
+  titre: Ils nous ont confié leurs données
+  texte: "[À COMPLÉTER : références clients pour le conseil data & IA]"
+  items: []
+  # Exemple :
+  # items:
+  #   - client: Nom de l'entreprise
+  #     texte: Tableau de bord des ventes pour 12 points de vente.
+
+faq:
+  etiquette: Questions fréquentes
+  titre: Vos questions sur le conseil data & IA
+  items:
+    - question: Faut-il déjà avoir des données propres pour commencer ?
+      reponse: Non. La plupart des entreprises commencent avec des fichiers Excel incomplets, des cahiers et des captures WhatsApp. Le diagnostic sert justement à faire le tri et à voir ce qu'on peut en tirer.
+    - question: "Power BI ou Looker Studio : lequel choisir ?"
+      reponse: Cela dépend des outils que vous utilisez déjà et de votre budget. Looker Studio est gratuit et se branche facilement sur Google Sheets. Power BI s'intègre bien à Excel et à Microsoft 365. On vous conseille l'un ou l'autre après le diagnostic.
+    - question: Nos données restent-elles confidentielles ?
+      reponse: Oui. Vos données servent uniquement à la mission, et nous pouvons signer un accord de confidentialité avant de commencer.
+    - question: Combien coûte une mission ?
+      reponse: Chaque mission fait l'objet d'un devis, après un premier échange. Le prix dépend du nombre de sources de données, des outils retenus et du nombre de personnes à former.
+    - question: Que se passe-t-il après la livraison ?
+      reponse: On forme les personnes qui vont utiliser l'outil et on vous laisse une documentation simple. Si vos besoins évoluent, le tableau de bord peut évoluer avec vous.
+
+cta:
+  titre: Parlons de vos chiffres
+  texte: Dites-nous ce que vous aimeriez savoir chaque matin en ouvrant votre téléphone. On vous dit comment y arriver.
+  bouton: Parler de votre projet

@@ -1,0 +1,22 @@
+# ──────────────────────────────────────────────────────────────
+# MODÈLE : un fichier par intervenant du SADIA.
+# Copiez ce fichier (ex. « prenom-nom.yaml »), remplissez-le, puis
+# passez « publie » à true. La photo va dans assets/intervenants/
+# (format carré ou portrait, nom du fichier sans extension ci-dessous).
+# Tant qu'aucun intervenant n'est publié, la page affiche
+# « Intervenants annoncés prochainement ».
+# ──────────────────────────────────────────────────────────────
+publie: false
+edition: 2027
+ordre: 1
+nom: Prénom Nom
+photo: prenom-nom
+fonction:
+  fr: Fonction
+  en: Job title
+organisation: Organisation
+sujet:
+  fr: Sujet de l'intervention
+  en: Talk topic
+# Lien facultatif (LinkedIn, site…)
+lien: ""
