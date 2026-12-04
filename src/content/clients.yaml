@@ -1,0 +1,15 @@
+# ──────────────────────────────────────────────────────────────
+# Références clients
+#
+# 1. Déposez le logo dans assets/clients/ (PNG transparent ou SVG).
+# 2. Ajoutez une ligne ci-dessous (nom exact, lien, ordre).
+#
+# Exemple :
+# - logo: nom-du-fichier
+#   nom: Nom du client
+#   lien: https://…
+#   ordre: 1
+#
+# [À COMPLÉTER : Morelle fournit ses références clients]
+# ──────────────────────────────────────────────────────────────
+[]

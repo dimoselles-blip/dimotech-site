@@ -1,0 +1,62 @@
+---
+/*
+ * Polices auto-hébergées (woff2, sous-ensemble latin).
+ * - Texte : Inter 400 et 500
+ * - Étiquettes et chiffres : JetBrains Mono 400
+ * - Titres : Satoshi 500 et 700 si les fichiers sont présents dans
+ *   assets/fonts/satoshi/ (Satoshi-Medium.woff2, Satoshi-Bold.woff2),
+ *   sinon DM Sans, la police la plus proche, en attendant.
+ */
+import inter400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import inter500 from '@fontsource/inter/files/inter-latin-500-normal.woff2?url';
+import mono400 from '@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url';
+import dmsans500 from '@fontsource/dm-sans/files/dm-sans-latin-500-normal.woff2?url';
+import dmsans700 from '@fontsource/dm-sans/files/dm-sans-latin-700-normal.woff2?url';
+
+const satoshiFiles = import.meta.glob<string>('/assets/fonts/satoshi/*.woff2', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+const findSatoshi = (re: RegExp) =>
+  Object.entries(satoshiFiles).find(([path]) => re.test(path.split('/').pop() ?? ''))?.[1];
+
+const satoshi500 = findSatoshi(/medium/i);
+const satoshi700 = findSatoshi(/bold/i) ?? satoshi500;
+const satoshiVar = findSatoshi(/variable/i);
+
+let display500: string;
+let display700: string;
+let displayRange = '';
+if (satoshiVar) {
+  display500 = display700 = satoshiVar;
+  displayRange = 'font-weight: 300 900;';
+} else if (satoshi500) {
+  display500 = satoshi500;
+  display700 = satoshi700 ?? satoshi500;
+} else {
+  display500 = dmsans500;
+  display700 = dmsans700;
+}
+
+const latin =
+  'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD';
+
+const face = (family: string, url: string, weight: string, extra = '') =>
+  `@font-face{font-family:'${family}';src:url('${url}') format('woff2');font-weight:${weight};font-style:normal;font-display:swap;unicode-range:${latin};${extra}}`;
+
+const css = [
+  face('Inter', inter400, '400'),
+  face('Inter', inter500, '500'),
+  face('JetBrains Mono', mono400, '400'),
+  displayRange
+    ? `@font-face{font-family:'DIMO Display';src:url('${display500}') format('woff2');${displayRange}font-style:normal;font-display:swap;}`
+    : face('DIMO Display', display500, '500') + face('DIMO Display', display700, '700'),
+  // Police de secours aux mêmes proportions qu'Inter : évite les sauts de mise en page.
+  "@font-face{font-family:'Inter Fallback';src:local('Arial'),local('Helvetica'),local('Roboto');ascent-override:90.44%;descent-override:22.52%;line-gap-override:0%;size-adjust:107.12%}",
+].join('');
+---
+
+<link rel="preload" href={display500} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={inter400} as="font" type="font/woff2" crossorigin />
+<style is:inline set:html={css}></style>

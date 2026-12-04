@@ -1,0 +1,60 @@
+---
+import Icon from '~/components/ui/Icon.astro';
+
+interface Props {
+  href: string;
+  label: string;
+  newTab: string;
+}
+const { href, label, newTab } = Astro.props;
+---
+
+<a href={href} class="wa-float" target="_blank" rel="noopener" data-wa-float>
+  <Icon name="whatsapp" size={24} />
+  <span class="visually-hidden">{label} ({newTab})</span>
+</a>
+
+<style>
+  .wa-float {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border: 1px solid var(--line-field);
+    border-radius: var(--radius-lg);
+    background: var(--ink-800);
+    color: var(--text);
+    transition:
+      opacity var(--dur) var(--ease-out),
+      transform var(--dur) var(--ease-out),
+      visibility var(--dur),
+      background-color var(--dur-fast),
+      border-color var(--dur-fast);
+  }
+
+  .wa-float:hover {
+    background: var(--ink-700);
+    border-color: var(--text-2);
+  }
+
+  .wa-float.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(0.75rem);
+  }
+</style>
+
+<script>
+  // Le bouton apparaît après un peu de défilement.
+  const btn = document.querySelector<HTMLElement>('[data-wa-float]');
+  if (btn) {
+    const threshold = () => Math.min(window.innerHeight * 0.8, 640);
+    const update = () => btn.classList.toggle('is-hidden', window.scrollY < threshold());
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+</script>

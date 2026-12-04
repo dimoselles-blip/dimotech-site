@@ -1,0 +1,130 @@
+---
+import type { Lang } from '~/i18n/routes';
+import type { SiteData } from '~/lib/content';
+import { isFilled } from '~/lib/text';
+import GuideForm from '~/components/forms/GuideForm.astro';
+import GuideCover from '~/components/GuideCover.astro';
+import SectionLabel from '~/components/ui/SectionLabel.astro';
+
+interface Props {
+  lang: Lang;
+  site: SiteData;
+  action: string;
+  num?: number;
+  id?: string;
+}
+
+const { lang, site, action, num, id = 'guide' } = Astro.props;
+const g = site.guide;
+const points = g.points.filter(isFilled);
+---
+
+<section class="section guide-block" id={id} aria-labelledby={`${id}-title`}>
+  <div class="container guide-block__inner">
+    <div class="guide-block__intro">
+      <SectionLabel {num} text={g.etiquette} />
+      <h2 class="h2" id={`${id}-title`} data-reveal="lines">{g.titre}</h2>
+      <p class="prose guide-block__text">{g.texte}</p>
+      {
+        points.length > 0 && (
+          <ul role="list" class="guide-block__points">
+            {points.map((p) => (
+              <li>{p}</li>
+            ))}
+          </ul>
+        )
+      }
+      <div class="guide-block__cover" data-reveal>
+        <GuideCover {site} />
+      </div>
+    </div>
+
+    <div class="guide-block__panel">
+      <GuideForm {lang} {site} {action} id={`${id}-form`} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .guide-block {
+    background: var(--ink-950);
+    border-top: 1px solid var(--line);
+  }
+
+  .guide-block__inner {
+    display: grid;
+    gap: 3rem var(--gap);
+  }
+
+  .guide-block__intro {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+  }
+
+  .guide-block__text {
+    max-width: 32rem;
+  }
+
+  .guide-block__points {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    color: var(--text-2);
+  }
+
+  .guide-block__points li {
+    position: relative;
+    padding-left: 1.25rem;
+  }
+
+  .guide-block__points li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 0.5rem;
+    height: 1px;
+    background: var(--blue-300);
+  }
+
+  .guide-block__cover {
+    display: none;
+    margin-top: 1rem;
+    max-width: 15rem;
+  }
+
+  @media (min-width: 48em) {
+    .guide-block__cover {
+      display: block;
+    }
+  }
+
+  .guide-block__panel {
+    padding: clamp(1.5rem, 1rem + 2vw, 3rem);
+    border: 1px solid var(--line);
+    background: var(--ink-900);
+    border-radius: var(--radius);
+  }
+
+  @media (min-width: 64em) {
+    .guide-block__inner {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .guide-block__intro {
+      grid-column: 1 / span 5;
+      align-self: start;
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+    }
+
+    .guide-block__cover {
+      max-width: 17rem;
+    }
+
+    .guide-block__panel {
+      grid-column: 7 / span 6;
+    }
+  }
+</style>

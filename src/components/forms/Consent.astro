@@ -1,0 +1,28 @@
+---
+import type { Lang } from '~/i18n/routes';
+import { ROUTES } from '~/i18n/routes';
+import Icon from '~/components/ui/Icon.astro';
+
+interface Props {
+  id: string;
+  text: string;
+  lang: Lang;
+  linkLabel: string;
+}
+
+const { id, text, lang, linkLabel } = Astro.props;
+const errorId = `${id}-erreur`;
+---
+
+<div class="field" data-field>
+  <label class="check">
+    <input type="checkbox" name="consentement" value="1" id={id} required aria-describedby={errorId} />
+    <span class="check__box" aria-hidden="true"><Icon name="check" /></span>
+    <span>
+      {text}
+      {' '}
+      <a href={ROUTES.confidentialite[lang]}>{lang === 'fr' ? 'Voir la' : 'See our'} {linkLabel}</a>.
+    </span>
+  </label>
+  <p class="field__error" id={errorId} data-error></p>
+</div>

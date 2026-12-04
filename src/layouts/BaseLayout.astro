@@ -1,0 +1,61 @@
+---
+import '~/styles/global.css';
+import type { Lang } from '~/i18n/routes';
+import { getReglages, getSite } from '~/lib/content';
+import Fonts from '~/components/layout/Fonts.astro';
+import Seo from '~/components/layout/Seo.astro';
+import Header from '~/components/layout/Header.astro';
+import Footer from '~/components/layout/Footer.astro';
+import WhatsAppFloat from '~/components/layout/WhatsAppFloat.astro';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  ogImage?: string;
+  noindex?: boolean;
+  jsonLd?: Array<Record<string, unknown>>;
+  /** Thème de page (ex. « sadia » pour les accents du sommet). */
+  theme?: 'default' | 'sadia';
+  /** Page sans distraction (landing du guide) : en-tête et pied simplifiés. */
+  minimal?: boolean;
+}
+
+const { lang, title, description, ogImage, noindex, jsonLd, theme = 'default', minimal = false } = Astro.props;
+const site = await getSite(lang);
+const reglages = await getReglages();
+---
+
+<!doctype html>
+<html lang={lang} data-theme={theme} id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#08111F" />
+    <meta name="format-detection" content="telephone=no" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <Fonts />
+    <Seo {lang} {title} {description} {ogImage} {noindex} {jsonLd} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a href="#contenu" class="skip-link">{site.lienEvitement}</a>
+    <Header {lang} {site} {reglages} />
+    <main id="contenu" tabindex="-1">
+      <slot />
+    </main>
+    {!minimal && <Footer {lang} {site} {reglages} />}
+    {minimal && <slot name="footer" />}
+    <WhatsAppFloat href={reglages.contact.whatsapp} label={site.whatsapp.label} newTab={site.nouvelOnglet} />
+  </body>
+</html>
+
+<style is:global>
+  main:focus {
+    outline: none;
+  }
+</style>

@@ -1,0 +1,70 @@
+---
+import type { Lang } from '~/i18n/routes';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getClients, getPage, getPartenaires, getReglages, getServices, getSite, getUpcomingEvents } from '~/lib/content';
+import { logoDimoTech } from '~/lib/brand';
+import { organizationLd } from '~/lib/jsonld';
+import Hero from '~/components/home/Hero.astro';
+import Proof from '~/components/home/Proof.astro';
+import ServicesList from '~/components/home/ServicesList.astro';
+import Method from '~/components/home/Method.astro';
+import Flagship from '~/components/home/Flagship.astro';
+import AcademyBand from '~/components/home/AcademyBand.astro';
+import SadiaFeature from '~/components/home/SadiaFeature.astro';
+import FounderQuote from '~/components/home/FounderQuote.astro';
+import Events from '~/components/home/Events.astro';
+import GuideBlock from '~/components/GuideBlock.astro';
+import Motion from '~/components/Motion.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const [page, site, reglages, services, events, partenaires, clients] = await Promise.all([
+  getPage('accueil', 'accueil', lang),
+  getSite(lang),
+  getReglages(),
+  getServices(lang),
+  getUpcomingEvents(lang),
+  getPartenaires(),
+  getClients(),
+]);
+
+const logos = [...partenaires, ...clients];
+const siteUrl = Astro.site ?? new URL('https://dimotech.fr');
+const jsonLd = [organizationLd(siteUrl, reglages, logoDimoTech()?.meta.src)];
+const action = reglages.formulaire.action;
+
+// Numérotation des sections visibles (01, 02…) : s'adapte si une section est masquée.
+let n = 0;
+const next = () => ++n;
+const numServices = next();
+const numMethode = next();
+const numOffre = next();
+const numSadia = next();
+const numFondatrice = next();
+const numEvents = events.length ? next() : 0;
+const numGuide = next();
+---
+
+<BaseLayout {lang} title={page.seo.titre} description={page.seo.description} {jsonLd}>
+  <Hero {lang} hero={page.hero} />
+  <Proof preuves={page.preuves} {logos} newTab={site.nouvelOnglet} />
+  <ServicesList {lang} num={numServices} content={page.services} {services} />
+  <Method {lang} num={numMethode} content={page.methode} />
+  <Flagship {lang} num={numOffre} content={page.offrePhare} />
+  <AcademyBand {lang} content={page.academy} newTab={site.nouvelOnglet} />
+  <SadiaFeature {lang} num={numSadia} content={page.sadia} />
+  <FounderQuote {lang} num={numFondatrice} content={page.fondatrice} />
+  <Events
+    {lang}
+    num={numEvents}
+    label={page.evenements.etiquette}
+    title={page.evenements.titre}
+    linkLabel={page.evenements.lien}
+    {events}
+  />
+  <GuideBlock {lang} {site} {action} num={numGuide} />
+  <Motion />
+</BaseLayout>

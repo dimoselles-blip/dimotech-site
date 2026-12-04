@@ -1,0 +1,80 @@
+import type { Lang } from '~/i18n/routes';
+
+/**
+ * Marqueurs utilisés dans les fichiers de contenu pour signaler une
+ * information manquante. Une valeur qui en contient un est considérée
+ * comme vide : le bloc correspondant ne s'affiche pas sur le site.
+ */
+const MISSING = /\[\s*(À|A)\s+(COMPL[ÉE]TER|CONFIRMER|ANNONCER)|\[\s*LISTE\s+À\s+FOURNIR/i;
+
+export function isFilled(value: unknown): boolean {
+  if (value === null || value === undefined) return false;
+  if (typeof value === 'string') return value.trim() !== '' && !MISSING.test(value);
+  if (Array.isArray(value)) return value.some(isFilled);
+  return true;
+}
+
+/** Renvoie la valeur si elle est renseignée, sinon `undefined`. */
+export function filled<T>(value: T | null | undefined): T | undefined {
+  return isFilled(value) ? (value as T) : undefined;
+}
+
+/**
+ * Typographie française : espaces insécables fines avant ; : ! ? et
+ * insécables à l'intérieur des guillemets « ».
+ */
+export function typo(input: string, lang: Lang): string {
+  if (lang !== 'fr') return input;
+  return input
+    .replace(/ ([;:!?])(?=\s|$|<)/g, ' $1')
+    .replace(/« /g, '« ')
+    .replace(/ »/g, ' »')
+    .replace(/(\d) (\d{3})(?!\d)/g, '$1 $2');
+}
+
+/** Applique `typo` à toutes les chaînes d'un objet (contenu chargé depuis YAML). */
+export function deepTypo<T>(data: T, lang: Lang): T {
+  if (typeof data === 'string') return typo(data, lang) as T;
+  if (Array.isArray(data)) return data.map((d) => deepTypo(d, lang)) as T;
+  if (data && typeof data === 'object' && !(data instanceof Date)) {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(data)) {
+      // On ne touche pas aux adresses, e-mails, numéros, identifiants.
+      out[k] = /^(lien|url|href|email|telephone|whatsapp|id|cle|logo|photo|image)$/i.test(k)
+        ? v
+        : deepTypo(v, lang);
+    }
+    return out as T;
+  }
+  return data;
+}
+
+/** Champ bilingue { fr, en } → valeur dans la langue demandée. */
+export type Bilingue<T = string> = { fr: T; en: T };
+export function pick<T>(value: Bilingue<T>, lang: Lang): T {
+  return value[lang];
+}
+
+/** Petit formatage de texte : **gras** et retour à la ligne → <br>. Le reste est échappé. */
+export function richText(input: string): string {
+  const escaped = input
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+  return escaped.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+}
+
+const MONTHS: Record<Lang, string[]> = {
+  fr: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+};
+
+export function formatDate(date: Date, lang: Lang): { day: string; month: string; year: string; iso: string } {
+  return {
+    day: String(date.getUTCDate()).padStart(2, '0'),
+    month: MONTHS[lang][date.getUTCMonth()] ?? '',
+    year: String(date.getUTCFullYear()),
+    iso: date.toISOString().slice(0, 10),
+  };
+}

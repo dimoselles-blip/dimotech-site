@@ -1,0 +1,23 @@
+# build
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# environment
+.env
+.env.*
+!.env.example
+
+# Brevo : la clé API ne doit JAMAIS être dans Git
+public/api/config.php
+public/api/data/
+
+# divers
+.DS_Store
+*.local
+/captures/tmp/

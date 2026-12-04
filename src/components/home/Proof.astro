@@ -1,0 +1,124 @@
+---
+import type { Logo, PageOf } from '~/lib/content';
+import LogoMarquee from '~/components/ui/LogoMarquee.astro';
+
+interface Props {
+  preuves: PageOf<'accueil'>['preuves'];
+  logos: Logo[];
+  newTab: string;
+}
+
+const { preuves, logos, newTab } = Astro.props;
+---
+
+<section class="proof" aria-labelledby="proof-title">
+  <div class="container">
+    <h2 class="visually-hidden" id="proof-title">{preuves.etiquette}</h2>
+    <ul role="list" class="proof__stats">
+      {
+        preuves.chiffres.map((c) => (
+          <li class="proof__stat">
+            <p class="proof__num">
+              <span class="visually-hidden">
+                {c.prefixe}
+                {c.valeur}
+                {c.suffixe}
+              </span>
+              <span aria-hidden="true">
+                {c.prefixe && <span class="proof__affix">{c.prefixe}</span>}
+                <span data-count={c.compter ? c.valeur : undefined}>{c.valeur}</span>
+                {c.suffixe && <span class="proof__affix">{c.suffixe}</span>}
+              </span>
+            </p>
+            <p class="proof__label">{c.label}</p>
+          </li>
+        ))
+      }
+    </ul>
+    {
+      logos.length > 0 && (
+        <div class="proof__logos">
+          <LogoMarquee logos={logos} label={preuves.logosTitre} newTab={newTab} />
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .proof {
+    border-block: 1px solid var(--line);
+    background: var(--ink-950);
+  }
+
+  .proof__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+  }
+
+  .proof__stat {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding: clamp(1.75rem, 1rem + 2.5vw, 3.25rem) clamp(1rem, 0.5rem + 1.5vw, 2rem);
+    border-left: 1px solid var(--line);
+  }
+
+  .proof__stat:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .proof__stat:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .proof__num {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(2.5rem, 1.6rem + 3vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+
+  /* « + » et « ≈ » : l'orange, en touche rare */
+  .proof__affix {
+    color: var(--orange);
+  }
+
+  .proof__label {
+    max-width: 22ch;
+    font-size: var(--fs-small);
+    line-height: 1.5;
+    color: var(--text-2);
+  }
+
+  .proof__logos {
+    padding-block: 2.5rem 3rem;
+    border-top: 1px solid var(--line);
+  }
+
+  @media (min-width: 64em) {
+    .proof__stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .proof__stat,
+    .proof__stat:nth-child(odd) {
+      border-left: 1px solid var(--line);
+      padding-left: clamp(1rem, 0.5rem + 1.5vw, 2rem);
+    }
+
+    .proof__stat:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+
+    .proof__stat:nth-child(n + 3) {
+      border-top: 0;
+    }
+  }
+</style>

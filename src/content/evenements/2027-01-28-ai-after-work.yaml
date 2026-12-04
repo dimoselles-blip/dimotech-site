@@ -1,0 +1,15 @@
+# [À CONFIRMER] Exemple d'événement. Passez « publie » à true une fois
+# la date, l'heure et le lieu confirmés : il apparaîtra sur l'accueil.
+publie: false
+date: 2027-01-28
+heure: "[À CONFIRMER]"
+titre:
+  fr: AI After-Work
+  en: AI After-Work
+description:
+  fr: Une soirée pour échanger sur l'usage de l'IA au travail, entre dirigeants, managers et équipes.
+  en: An evening to talk about how people actually use AI at work, with business leaders, managers and their teams.
+lieu:
+  fr: "[À CONFIRMER]"
+  en: "[À CONFIRMER]"
+lien: ""

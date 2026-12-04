@@ -1,0 +1,17 @@
+---
+/* Étiquette de section en police mono : « 01 — SERVICES » */
+interface Props {
+  num?: string | number;
+  text: string;
+  class?: string;
+  as?: 'p' | 'span' | 'div';
+}
+const { num, text, class: className, as: Tag = 'p' } = Astro.props;
+const n = typeof num === 'number' ? String(num).padStart(2, '0') : num;
+---
+
+<Tag class:list={['eyebrow', 'mono', className]}>
+  {n && <span class="eyebrow__num">{n}</span>}
+  {n && <span aria-hidden="true">—</span>}
+  <span>{text}</span>
+</Tag>

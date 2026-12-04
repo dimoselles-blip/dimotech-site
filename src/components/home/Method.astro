@@ -1,0 +1,166 @@
+---
+import { contactUrl, type Lang } from '~/i18n/routes';
+import type { PageOf } from '~/lib/content';
+import { isFilled } from '~/lib/text';
+import Icon from '~/components/ui/Icon.astro';
+import SectionLabel from '~/components/ui/SectionLabel.astro';
+
+interface Props {
+  lang: Lang;
+  num: number;
+  content: PageOf<'accueil'>['methode'];
+}
+
+const { lang, num, content } = Astro.props;
+---
+
+<section class="section section--rule bg-grid method" aria-labelledby="method-title">
+  <div class="container">
+    <header class="method__head">
+      <SectionLabel {num} text={content.etiquette} />
+      <h2 class="h2" id="method-title" data-reveal="lines">{content.titre}</h2>
+      <p class="lead method__intro" data-reveal>{content.intro}</p>
+    </header>
+
+    <ol role="list" class="method__steps" data-reveal-group>
+      {
+        content.etapes.map((step, i) => (
+          <li class="step" data-reveal>
+            <div class="step__marker" aria-hidden="true">
+              <span class="step__dot" />
+              <span class="step__line" data-draw />
+            </div>
+            <p class="step__num mono">
+              {lang === 'fr' ? 'Étape' : 'Step'} {String(i + 1).padStart(2, '0')}
+            </p>
+            <h3 class="h3 step__title">{step.titre}</h3>
+            <p class="step__text">{step.texte}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="method__cta" data-reveal>
+      <a href={contactUrl(lang, 'conseil')} class="btn btn--primary">
+        {content.bouton}
+        <Icon name="arrow-right" />
+      </a>
+      {isFilled(content.dureeDiagnostic) && <p class="mono method__duration">{content.dureeDiagnostic}</p>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .method__head {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 46rem;
+    margin-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+
+  .method__steps {
+    display: grid;
+    gap: 2.5rem;
+    margin: 0;
+  }
+
+  .step {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+    padding-left: 2.25rem;
+  }
+
+  .step__marker {
+    position: absolute;
+    left: 0;
+    top: 0.3rem;
+    bottom: -2.5rem;
+    width: 9px;
+  }
+
+  .step__dot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--blue-300);
+    border-radius: 50%;
+    background: var(--ink-900);
+  }
+
+  .step__line {
+    position: absolute;
+    left: 4px;
+    top: 14px;
+    bottom: 6px;
+    width: 1px;
+    background: var(--line-field);
+    transform-origin: top center;
+  }
+
+  /* Le dernier filet se termine par le point orange de la marque */
+  .step:last-child .step__line {
+    display: none;
+  }
+
+  .step:last-child .step__dot {
+    border-color: var(--orange);
+    background: var(--orange);
+  }
+
+  .step__num {
+    color: var(--text-3);
+  }
+
+  .step__text {
+    color: var(--text-2);
+    max-width: 26rem;
+  }
+
+  .method__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: clamp(3rem, 2rem + 3vw, 5rem);
+  }
+
+  .method__duration {
+    color: var(--text-2);
+  }
+
+  @media (min-width: 64em) {
+    .method__steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--gap);
+    }
+
+    .step {
+      padding-left: 0;
+      padding-top: 2.75rem;
+      padding-right: 1.5rem;
+    }
+
+    .step__marker {
+      top: 0;
+      left: 0;
+      right: calc(var(--gap) * -1);
+      bottom: auto;
+      width: auto;
+      height: 9px;
+    }
+
+    .step__line {
+      left: 14px;
+      right: 6px;
+      top: 4px;
+      bottom: auto;
+      width: auto;
+      height: 1px;
+      transform-origin: left center;
+    }
+  }
+</style>

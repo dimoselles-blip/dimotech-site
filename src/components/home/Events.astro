@@ -1,0 +1,139 @@
+---
+import type { Lang } from '~/i18n/routes';
+import { formatDate, isFilled } from '~/lib/text';
+import Icon from '~/components/ui/Icon.astro';
+import SectionLabel from '~/components/ui/SectionLabel.astro';
+
+interface EventItem {
+  id: string;
+  date: Date;
+  heure: string;
+  titre: string;
+  description: string;
+  lieu: string;
+  lien: string;
+}
+
+interface Props {
+  lang: Lang;
+  num: number;
+  label: string;
+  title: string;
+  linkLabel: string;
+  events: EventItem[];
+}
+
+const { lang, num, label, title, linkLabel, events } = Astro.props;
+---
+
+{
+  events.length > 0 && (
+    <section class="section section--rule events" aria-labelledby="events-title">
+      <div class="container">
+        <header class="events__head">
+          <SectionLabel {num} text={label} />
+          <h2 class="h2" id="events-title" data-reveal="lines">
+            {title}
+          </h2>
+        </header>
+        <ul role="list" class="events__list">
+          {events.map((e) => {
+            const d = formatDate(e.date, lang);
+            return (
+              <li class="event" data-reveal>
+                <time class="event__date" datetime={d.iso}>
+                  <span class="event__day">{d.day}</span>
+                  <span class="mono event__month">
+                    {d.month} {d.year}
+                  </span>
+                </time>
+                <div class="event__body">
+                  <h3 class="h3">{e.titre}</h3>
+                  {isFilled(e.description) && <p class="event__text">{e.description}</p>}
+                  <p class="mono event__meta">
+                    {[e.heure, e.lieu].filter((v) => isFilled(v)).join(' · ')}
+                  </p>
+                </div>
+                {isFilled(e.lien) && (
+                  <a href={e.lien} class="link-arrow event__link">
+                    {linkLabel}
+                    <Icon name="arrow-right" />
+                  </a>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .events__head {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .events__list {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .event {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1rem var(--gap);
+    padding-block: 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .event__date {
+    display: grid;
+    align-content: start;
+  }
+
+  .event__day {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+
+  .event__month {
+    color: var(--text-2);
+  }
+
+  .event__body {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .event__text {
+    color: var(--text-2);
+    max-width: 40rem;
+  }
+
+  .event__meta {
+    color: var(--text-3);
+  }
+
+  .event__link {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  @media (min-width: 64em) {
+    .event {
+      grid-template-columns: 2fr 7fr 3fr;
+      align-items: start;
+    }
+
+    .event__link {
+      grid-column: 3;
+      justify-self: end;
+    }
+  }
+</style>

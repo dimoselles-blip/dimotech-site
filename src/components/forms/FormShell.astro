@@ -1,0 +1,66 @@
+---
+/*
+ * Enveloppe commune à tous les formulaires : champs cachés (langue,
+ * page d'origine, type de formulaire), champ piège anti-spam et
+ * message d'état. Fonctionne sans JavaScript (envoi POST classique).
+ */
+import type { Lang } from '~/i18n/routes';
+import type { SiteData } from '~/lib/content';
+
+export type FormType = 'guide' | 'contact' | 'newsletter' | 'attente' | 'partenaire';
+
+interface Props {
+  type: FormType;
+  lang: Lang;
+  site: SiteData;
+  action: string;
+  id: string;
+  class?: string;
+  label?: string;
+}
+
+const { type, lang, site, action, id, class: className, label } = Astro.props;
+const source = Astro.url.pathname;
+const f = site.formulaires;
+---
+
+<form
+  id={id}
+  class:list={['form', className]}
+  method="post"
+  action={action}
+  novalidate
+  data-form={type}
+  aria-label={label}
+  data-msg-required={f.erreurs.requis}
+  data-msg-email={f.erreurs.email}
+  data-msg-choice={f.erreurs.choix}
+  data-msg-consent={f.erreurs.consentement}
+  data-msg-send={f.erreurs.envoi}
+  data-msg-summary={f.erreurs.resume}
+  data-msg-sending={f.envoiEnCours}
+>
+  <input type="hidden" name="formulaire" value={type} />
+  <input type="hidden" name="langue" value={lang} />
+  <input type="hidden" name="source" value={source} />
+  <input type="hidden" name="ts" value={Date.now().toString()} data-ts />
+  <div class="hp" aria-hidden="true">
+    <label for={`${id}-site`}>{lang === 'fr' ? 'Ne pas remplir ce champ' : 'Leave this field empty'}</label>
+    <input type="text" id={`${id}-site`} name="site_web" tabindex="-1" autocomplete="off" />
+  </div>
+  <div class="form__status" role="alert" aria-live="assertive" data-form-status hidden></div>
+  <slot />
+</form>
+
+<style>
+  .form__status {
+    display: flex;
+    gap: 0.625rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--orange-300);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-size: var(--fs-small);
+    line-height: 1.5;
+  }
+</style>

@@ -1,0 +1,146 @@
+---
+import { Picture } from 'astro:assets';
+import { ROUTES, type Lang } from '~/i18n/routes';
+import type { PageOf } from '~/lib/content';
+import { image } from '~/lib/images';
+import { isFilled } from '~/lib/text';
+import Icon from '~/components/ui/Icon.astro';
+import SectionLabel from '~/components/ui/SectionLabel.astro';
+
+interface Props {
+  lang: Lang;
+  num: number;
+  content: PageOf<'accueil'>['fondatrice'];
+}
+
+const { lang, num, content } = Astro.props;
+const portrait = image('photos/morelle-atin-portrait');
+const hasQuote = isFilled(content.citation);
+---
+
+<section class:list={['section section--rule founder', { 'founder--noportrait': !portrait }]} aria-labelledby="founder-title">
+  <div class="container founder__inner">
+    {
+      portrait && (
+        <figure class="founder__figure">
+          <div class="photo founder__photo" data-reveal="image">
+            <Picture
+              src={portrait.meta}
+              formats={['avif', 'webp']}
+              widths={[400, 640, 900]}
+              sizes="(min-width: 64em) 34vw, 90vw"
+              alt={`${content.nom}, ${content.titre}`}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="mono caption">{content.nom} — {content.etiquette}</figcaption>
+        </figure>
+      )
+    }
+
+    <div class="founder__content">
+      <SectionLabel {num} text={content.etiquette} />
+      <h2 class="visually-hidden" id="founder-title">{content.nom}</h2>
+      {
+        hasQuote && (
+          <blockquote class="founder__quote" data-reveal>
+            <span class="founder__qmark" aria-hidden="true">«</span>
+            <p class="h2">{content.citation}</p>
+          </blockquote>
+        )
+      }
+      <div class="founder__who" data-reveal>
+        <p class="founder__name">{content.nom}</p>
+        <p class="mono founder__role">{content.titre}</p>
+      </div>
+      <a href={ROUTES.fondatrice[lang]} class="link-arrow">
+        {content.bouton}
+        <Icon name="arrow-right" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .founder__inner {
+    display: grid;
+    gap: 3rem var(--gap);
+    align-items: end;
+  }
+
+  .founder__photo {
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius);
+  }
+
+  .founder__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 25%;
+  }
+
+  .founder__content {
+    display: grid;
+    gap: 2rem;
+    justify-items: start;
+  }
+
+  .founder__quote {
+    position: relative;
+    margin: 0;
+  }
+
+  .founder__quote p {
+    font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3.25rem);
+    line-height: 1.15;
+    text-wrap: pretty;
+  }
+
+  .founder__qmark {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-body);
+    font-size: clamp(2.5rem, 2rem + 2vw, 4rem);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--orange);
+  }
+
+  .founder__who {
+    display: grid;
+    gap: 0.25rem;
+    padding-left: 1rem;
+    border-left: 1px solid var(--orange);
+  }
+
+  .founder__name {
+    font-weight: 500;
+    font-size: 1.125rem;
+  }
+
+  .founder__role {
+    color: var(--text-2);
+    letter-spacing: 0.1em;
+  }
+
+  @media (min-width: 64em) {
+    .founder__inner {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .founder__figure {
+      grid-column: 1 / span 5;
+    }
+
+    .founder__content {
+      grid-column: 7 / span 6;
+      padding-bottom: 2.5rem;
+    }
+
+    .founder--noportrait .founder__content {
+      grid-column: 1 / span 10;
+    }
+  }
+</style>

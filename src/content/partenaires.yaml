@@ -1,0 +1,16 @@
+# ──────────────────────────────────────────────────────────────
+# Partenaires (SADIA 2026 et suivants)
+#
+# 1. Déposez le logo dans assets/partenaires/ (PNG transparent ou SVG).
+#    Il s'affiche automatiquement, même sans ligne ici.
+# 2. Ajoutez une ligne ci-dessous pour donner le nom exact, un lien
+#    et l'ordre d'affichage (le plus petit en premier).
+#
+# Exemple :
+# - logo: bibliotheque-benin-excellence   # nom du fichier, sans .png
+#   nom: Bibliothèque Bénin Excellence
+#   lien: https://…
+#   ordre: 1
+#   editions: [2026]
+# ──────────────────────────────────────────────────────────────
+[]

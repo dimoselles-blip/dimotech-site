@@ -1,0 +1,562 @@
+---
+import { ACADEMY_URL, ROUTES, alternatePath, routeKeyFromPath, type Lang, type RouteKey } from '~/i18n/routes';
+import type { Reglages, SiteData } from '~/lib/content';
+import Icon from '~/components/ui/Icon.astro';
+import Logo from './Logo.astro';
+
+interface Props {
+  lang: Lang;
+  site: SiteData;
+  reglages: Reglages;
+}
+
+const { lang, site, reglages } = Astro.props;
+const pathname = Astro.url.pathname;
+const currentKey = routeKeyFromPath(pathname);
+const otherLang: Lang = lang === 'fr' ? 'en' : 'fr';
+const otherHref = alternatePath(pathname, otherLang);
+
+const SERVICE_KEYS: RouteKey[] = ['services', 'conseil', 'formation', 'solutions', 'communication'];
+
+const items = site.navigation.map((item) => {
+  const external = item.cle === 'academy';
+  const href = external ? ACADEMY_URL : (ROUTES[item.cle as RouteKey]?.[lang] ?? '#');
+  const current =
+    !external &&
+    (currentKey === item.cle || (item.cle === 'services' && currentKey && SERVICE_KEYS.includes(currentKey)));
+  return { ...item, href, external, current: Boolean(current) };
+});
+
+const guideHref = ROUTES.guide[lang];
+const homeHref = ROUTES.accueil[lang];
+const c = reglages.contact;
+---
+
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <a href={homeHref} class="site-header__brand" aria-label={`${site.nomSite} — ${lang === 'fr' ? 'accueil' : 'home'}`}>
+      <Logo height={30} />
+    </a>
+
+    <nav class="site-nav" aria-label={site.menu.navAria}>
+      <ul role="list" class="site-nav__list">
+        {
+          items.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="site-nav__link"
+                aria-current={item.current ? 'page' : undefined}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener' : undefined}
+              >
+                {item.label}
+                {item.external && (
+                  <>
+                    <Icon name="arrow-up-right" class="site-nav__ext" />
+                    <span class="visually-hidden">({site.nouvelOnglet})</span>
+                  </>
+                )}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a href={guideHref} class="btn btn--primary btn--small site-header__cta">
+        {site.boutonGuide}
+      </a>
+      <div class="lang-switch mono" role="group" aria-label={site.langue.aria}>
+        <span aria-current="true" lang={lang} title={site.langue[lang]}>{lang.toUpperCase()}</span>
+        <span class="lang-switch__sep" aria-hidden="true">/</span>
+        <a href={otherHref} hreflang={otherLang} lang={otherLang} title={site.langue[otherLang]}>
+          {otherLang.toUpperCase()}
+        </a>
+      </div>
+      <a
+        href="#pied-de-page"
+        class="burger"
+        data-menu-open
+        aria-label={site.menu.ouvrirAria}
+        aria-haspopup="dialog"
+        aria-controls="menu-mobile"
+        aria-expanded="false"
+      >
+        <span class="burger__lines" aria-hidden="true"><span></span><span></span></span>
+        <span class="burger__label mono" aria-hidden="true">{site.menu.ouvrir}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<dialog id="menu-mobile" class="menu" aria-label={site.menu.navAria} data-menu>
+  <div class="menu__inner">
+    <div class="container menu__top">
+      <a href={homeHref} class="site-header__brand" aria-label={site.nomSite}>
+        <Logo height={30} />
+      </a>
+      <button type="button" class="burger burger--close" data-menu-close aria-label={site.menu.fermerAria} autofocus>
+        <span class="burger__label mono" aria-hidden="true">{site.menu.fermer}</span>
+        <Icon name="close" size={22} />
+      </button>
+    </div>
+
+    <nav class="container menu__nav" aria-label={site.menu.navAria}>
+      <ol role="list" class="menu__list">
+        {
+          items.map((item, i) => (
+            <li class="menu__item" style={`--i:${i}`}>
+              <a
+                href={item.href}
+                class="menu__link"
+                aria-current={item.current ? 'page' : undefined}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener' : undefined}
+              >
+                <span class="menu__num mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <span class="menu__label">{item.label}</span>
+                {item.external && (
+                  <>
+                    <Icon name="arrow-up-right" class="menu__ext" />
+                    <span class="visually-hidden">({site.nouvelOnglet})</span>
+                  </>
+                )}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <div class="container menu__bottom">
+      <a href={guideHref} class="btn btn--primary btn--block">
+        {site.boutonGuide}
+        <Icon name="arrow-right" />
+      </a>
+      <div class="menu__meta">
+        <div class="lang-switch mono" role="group" aria-label={site.langue.aria}>
+          <span aria-current="true" lang={lang}>{site.langue[lang]}</span>
+          <span class="lang-switch__sep" aria-hidden="true">/</span>
+          <a href={otherHref} hreflang={otherLang} lang={otherLang}>{site.langue[otherLang]}</a>
+        </div>
+        <ul role="list" class="menu__contacts">
+          <li>
+            <a href={c.whatsapp} target="_blank" rel="noopener" aria-label={`${site.piedDePage.whatsapp} (${site.nouvelOnglet})`}>
+              <Icon name="whatsapp" size={22} />
+            </a>
+          </li>
+          <li>
+            <a href={`tel:${c.telephoneLien}`} aria-label={`${site.piedDePage.telephone} ${c.telephone}`}>
+              <Icon name="phone" size={22} />
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${c.email}`} aria-label={`${site.piedDePage.email} ${c.email}`}>
+              <Icon name="envelope" size={22} />
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    height: var(--header-h);
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color var(--dur) var(--ease-out),
+      border-color var(--dur) var(--ease-out),
+      transform var(--dur) var(--ease-out);
+  }
+
+  .site-header.is-scrolled {
+    background: rgb(8 17 31 / 0.96);
+    border-bottom-color: var(--line);
+  }
+
+  .site-header.is-hidden:not(:focus-within) {
+    transform: translateY(-100%);
+  }
+
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: 100%;
+  }
+
+  .site-header__brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    flex: none;
+  }
+
+  /* Navigation desktop */
+  .site-nav {
+    display: none;
+  }
+
+  .site-nav__list {
+    display: flex;
+    gap: clamp(1.25rem, 2vw, 2.25rem);
+    margin: 0;
+  }
+
+  .site-nav__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding-block: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--text-2);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .site-nav__link:hover,
+  .site-nav__link[aria-current='page'] {
+    color: var(--text);
+  }
+
+  /* Page active : un point orange, la signature de la marque */
+  .site-nav__link[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -0.25rem;
+    width: 5px;
+    height: 5px;
+    margin-left: -2.5px;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+
+  .site-nav__ext {
+    width: 0.875em;
+    height: 0.875em;
+    color: var(--text-3);
+    transition: transform var(--dur) var(--ease-out), color var(--dur-fast);
+  }
+
+  .site-nav__link:hover .site-nav__ext {
+    transform: translate(2px, -2px);
+    color: var(--text);
+  }
+
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  }
+
+  .site-header__cta {
+    min-height: 2.5rem;
+  }
+
+  .lang-switch {
+    display: none;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-3);
+  }
+
+  .lang-switch [aria-current] {
+    color: var(--text);
+  }
+
+  .lang-switch a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--text-2);
+    transition: color var(--dur-fast);
+  }
+
+  .lang-switch a:hover {
+    color: var(--text);
+  }
+
+  .lang-switch__sep {
+    color: var(--line-field);
+  }
+
+  /* Bouton menu */
+  .burger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text);
+  }
+
+  .burger__lines {
+    display: grid;
+    gap: 6px;
+    width: 22px;
+  }
+
+  .burger__lines span {
+    display: block;
+    height: 1.5px;
+    background: currentColor;
+  }
+
+  .burger__lines span:last-child {
+    width: 14px;
+    justify-self: end;
+  }
+
+  .burger__label {
+    display: none;
+    color: var(--text-2);
+  }
+
+  @media (min-width: 30em) {
+    .burger__label {
+      display: inline;
+    }
+  }
+
+  @media (min-width: 40em) {
+    .site-header > .container .lang-switch {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 72em) {
+    .site-nav {
+      display: block;
+    }
+
+    .site-header .burger {
+      display: none;
+    }
+  }
+
+  /* Menu plein écran (mobile) */
+  .menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--ink-950);
+    color: var(--text);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .menu::backdrop {
+    background: var(--ink-950);
+  }
+
+  .menu[open] {
+    animation: menu-in var(--dur) var(--ease-out);
+  }
+
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .menu__inner {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+
+  .menu__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-h);
+    border-bottom: 1px solid var(--line);
+    flex: none;
+  }
+
+  .burger--close .burger__label {
+    display: inline;
+  }
+
+  .menu__nav {
+    flex: 1;
+    padding-block: 1.5rem;
+  }
+
+  .menu__list {
+    margin: 0;
+  }
+
+  .menu__item {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .menu[open] .menu__item {
+    animation: menu-item-in 480ms var(--ease-out) both;
+    animation-delay: calc(60ms + var(--i) * 40ms);
+  }
+
+  @keyframes menu-item-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  .menu__link {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 0.875rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 1.2rem + 3vw, 2.75rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+
+  .menu__num {
+    min-width: 2ch;
+    color: var(--text-3);
+    transform: translateY(-0.4em);
+  }
+
+  .menu__link[aria-current='page'] .menu__label {
+    text-decoration: underline;
+    text-decoration-color: var(--orange);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+
+  .menu__ext {
+    width: 0.6em;
+    height: 0.6em;
+    color: var(--text-3);
+    align-self: center;
+  }
+
+  .menu__bottom {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: 1.5rem 2rem;
+    flex: none;
+  }
+
+  .menu__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .menu__meta .lang-switch {
+    display: inline-flex;
+  }
+
+  .menu__contacts {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+  }
+
+  .menu__contacts a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--text-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  .menu__contacts a:hover {
+    color: var(--text);
+    border-color: var(--line-field);
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const dialog = document.querySelector<HTMLDialogElement>('[data-menu]');
+  const openers = document.querySelectorAll<HTMLAnchorElement>('[data-menu-open]');
+
+  // En-tête : fond au défilement, masqué en descendant, visible en remontant.
+  if (header) {
+    let lastY = window.scrollY;
+    let ticking = false;
+    const update = () => {
+      const y = window.scrollY;
+      header.classList.toggle('is-scrolled', y > 24);
+      const goingDown = y > lastY + 4;
+      const goingUp = y < lastY - 4;
+      if (y < 400 || goingUp) header.classList.remove('is-hidden');
+      else if (goingDown) header.classList.add('is-hidden');
+      lastY = y;
+      ticking = false;
+    };
+    update();
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+  }
+
+  // Menu plein écran : <dialog> natif (piège le focus, se ferme avec Échap).
+  if (dialog && typeof dialog.showModal === 'function') {
+    const setExpanded = (value: boolean) =>
+      openers.forEach((o) => o.setAttribute('aria-expanded', String(value)));
+
+    openers.forEach((opener) => {
+      opener.setAttribute('role', 'button');
+      opener.addEventListener('click', (event) => {
+        event.preventDefault();
+        dialog.showModal();
+        document.documentElement.style.overflow = 'hidden';
+        setExpanded(true);
+      });
+      opener.addEventListener('keydown', (event) => {
+        if (event.key === ' ') {
+          event.preventDefault();
+          opener.click();
+        }
+      });
+    });
+
+    dialog.querySelector('[data-menu-close]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+      setExpanded(false);
+    });
+    // Un lien interne ferme le menu (utile pour les ancres).
+    dialog.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => dialog.close()));
+    // Si l'écran s'élargit, on ferme le menu mobile.
+    window.matchMedia('(min-width: 72em)').addEventListener('change', (e) => {
+      if (e.matches && dialog.open) dialog.close();
+    });
+  }
+</script>

@@ -1,0 +1,255 @@
+---
+import { Picture } from 'astro:assets';
+import { ROUTES, type Lang } from '~/i18n/routes';
+import type { PageOf } from '~/lib/content';
+import { logoSadia } from '~/lib/brand';
+import { image, imagesNamed } from '~/lib/images';
+import { isFilled } from '~/lib/text';
+import { networkSvg } from '~/lib/network';
+import Icon from '~/components/ui/Icon.astro';
+import SectionLabel from '~/components/ui/SectionLabel.astro';
+
+interface Props {
+  lang: Lang;
+  num: number;
+  content: PageOf<'accueil'>['sadia'];
+}
+
+const { lang, num, content } = Astro.props;
+const logo = logoSadia();
+// Photo principale : « sadia-2026-une » si elle existe, sinon la première photo du sommet (hors gala).
+const photo =
+  image('photos/sadia-2026-une') ?? imagesNamed('sadia-2026').find((p) => !p.name.includes('gala') && !p.isSvg);
+const motif = photo ? '' : networkSvg({ width: 1200, height: 520, count: 70, seed: 2026, maxDist: 130 });
+const next = isFilled(content.prochaineEdition) ? content.prochaineEdition : content.prochaineEditionVide;
+---
+
+<section class="section sadia-feature" aria-labelledby="sadia-title">
+  <div class="container">
+    <SectionLabel {num} text={content.etiquette} class="sadia-feature__label" />
+
+    <div class:list={['sadia-feature__visual', { 'sadia-feature__visual--nophoto': !photo }]}>
+      {
+        photo ? (
+          <figure class="sadia-feature__figure">
+            <div class="photo sadia-feature__photo" data-reveal="image">
+              <Picture
+                src={photo.meta}
+                formats={['avif', 'webp']}
+                widths={[640, 960, 1280, 1920]}
+                sizes="(min-width: 90rem) 1280px, 92vw"
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption class="mono caption">{content.legendePhoto}</figcaption>
+          </figure>
+        ) : (
+          <div class="sadia-feature__placeholder bg-grid" aria-hidden="true">
+            <svg class="sadia-feature__net" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" set:html={motif} />
+            <span class="sadia-feature__word">SADIA</span>
+          </div>
+        )
+      }
+      {
+        logo && (
+          <img
+            src={logo.meta.src}
+            width={Math.round((logo.meta.width / logo.meta.height) * 72)}
+            height={72}
+            alt="SADIA"
+            class="sadia-feature__logo"
+            loading="lazy"
+            decoding="async"
+          />
+        )
+      }
+    </div>
+
+    <div class="sadia-feature__content">
+      <div class="sadia-feature__main">
+        <h2 class="h2" id="sadia-title" data-reveal="lines">{content.nom}</h2>
+        <p class="sadia-feature__slogan" data-reveal>{content.slogan}</p>
+      </div>
+      <div class="sadia-feature__side" data-reveal>
+        <p class="prose">{content.texte}</p>
+        <dl class="sadia-feature__facts">
+          <div class="sadia-feature__next">
+            <dt class="mono">{content.prochaineEditionLabel}</dt>
+            <dd>{next}</dd>
+          </div>
+          {
+            content.faits.map((f) => (
+              <div>
+                <dt class="mono">{f.label}</dt>
+                <dd>{f.valeur}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <a href={ROUTES.sadia[lang]} class="btn btn--primary">
+          {content.bouton}
+          <Icon name="arrow-right" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sadia-feature__label {
+    margin-bottom: 2rem;
+  }
+
+  .sadia-feature__visual {
+    position: relative;
+  }
+
+  .sadia-feature__photo {
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius);
+  }
+
+  @media (min-width: 64em) {
+    .sadia-feature__photo {
+      aspect-ratio: 21 / 9;
+    }
+  }
+
+  .sadia-feature__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .sadia-feature__placeholder {
+    position: relative;
+    display: grid;
+    place-items: end start;
+    aspect-ratio: 4 / 3;
+    padding: clamp(1.25rem, 1rem + 2vw, 3rem);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  @media (min-width: 48em) {
+    .sadia-feature__placeholder {
+      aspect-ratio: 21 / 9;
+    }
+  }
+
+  .sadia-feature__net {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.7;
+  }
+
+  .sadia-feature__word {
+    position: relative;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(4.5rem, 2rem + 14vw, 16rem);
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--line-field);
+  }
+
+  .sadia-feature__logo {
+    position: absolute;
+    left: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+    bottom: calc(clamp(1rem, 0.5rem + 2vw, 2.5rem) + 2rem);
+    height: clamp(44px, 30px + 3vw, 72px);
+    width: auto;
+  }
+
+  .sadia-feature__visual--nophoto .sadia-feature__logo {
+    bottom: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+    left: auto;
+    right: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+  }
+
+  .sadia-feature__content {
+    display: grid;
+    gap: 2.5rem var(--gap);
+    margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+  }
+
+  .sadia-feature__main {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+  }
+
+  .sadia-feature__slogan {
+    font-family: var(--font-display);
+    font-size: var(--fs-h4);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--text-2);
+    max-width: 30ch;
+  }
+
+  .sadia-feature__side {
+    display: grid;
+    gap: 2rem;
+    align-content: start;
+    justify-items: start;
+  }
+
+  .sadia-feature__facts {
+    display: grid;
+    width: 100%;
+    border-top: 1px solid var(--line);
+  }
+
+  .sadia-feature__facts > div {
+    display: grid;
+    grid-template-columns: minmax(8rem, 2fr) 3fr;
+    gap: 1rem;
+    padding-block: 0.875rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sadia-feature__facts dt {
+    color: var(--text-3);
+    padding-top: 0.3em;
+  }
+
+  .sadia-feature__facts dd {
+    color: var(--text);
+  }
+
+  .sadia-feature__next dd {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .sadia-feature__next dt::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 0.6em;
+    border-radius: 50%;
+    background: var(--orange);
+    vertical-align: 0.15em;
+  }
+
+  @media (min-width: 64em) {
+    .sadia-feature__content {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .sadia-feature__main {
+      grid-column: 1 / span 6;
+    }
+
+    .sadia-feature__side {
+      grid-column: 8 / span 5;
+    }
+  }
+</style>

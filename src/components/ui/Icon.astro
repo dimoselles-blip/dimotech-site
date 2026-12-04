@@ -1,0 +1,29 @@
+---
+import { ICONS, type IconName } from './icons';
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+  /** Texte lu par les lecteurs d'écran ; sans lui l'icône est décorative. */
+  label?: string;
+}
+
+const { name, size, class: className, label } = Astro.props;
+const svg = ICONS[name];
+const inner = svg.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+const style = size ? `width:${size}px;height:${size}px` : undefined;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 256 256"
+  fill="currentColor"
+  class:list={['icon', `icon--${name}`, className]}
+  style={style}
+  aria-hidden={label ? undefined : 'true'}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  focusable="false"
+  set:html={inner}
+/>

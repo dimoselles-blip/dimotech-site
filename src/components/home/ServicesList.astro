@@ -1,0 +1,239 @@
+---
+import { ROUTES, type Lang, type RouteKey } from '~/i18n/routes';
+import type { PageOf, Service } from '~/lib/content';
+import Icon from '~/components/ui/Icon.astro';
+import SectionLabel from '~/components/ui/SectionLabel.astro';
+
+interface Props {
+  lang: Lang;
+  num: number;
+  content: PageOf<'accueil'>['services'];
+  services: Service[];
+}
+
+const { lang, num, content, services } = Astro.props;
+---
+
+<section class="section services" aria-labelledby="services-title">
+  <div class="container">
+    <header class="services__head">
+      <div class="services__head-main">
+        <SectionLabel {num} text={content.etiquette} />
+        <h2 class="h2 services__title" id="services-title" data-reveal="lines">{content.titre}</h2>
+      </div>
+      <div class="services__head-side" data-reveal>
+        <p class="prose">{content.intro}</p>
+        <a href={ROUTES.services[lang]} class="link-arrow">
+          {content.lienTous}
+          <Icon name="arrow-right" />
+        </a>
+      </div>
+    </header>
+
+    <ol role="list" class="services__list" data-reveal-group>
+      {
+        services.map((s, i) => {
+          const href = ROUTES[s.cle as RouteKey][lang];
+          return (
+            <li class="srv" data-reveal>
+              <a href={href} class="srv__link">
+                <span class="srv__num mono" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span class="srv__main">
+                  <span class="srv__title h3">{s.titre}</span>
+                  {s.motsCles.length > 0 && (
+                    <span class="srv__tags mono" aria-hidden="true">
+                      {s.motsCles.map((t) => (
+                        <span class="srv__tag">{t}</span>
+                      ))}
+                    </span>
+                  )}
+                </span>
+                <span class="srv__text">{s.resume}</span>
+                <span class="srv__go" aria-hidden="true">
+                  <Icon name="arrow-right" size={22} />
+                </span>
+                <span class="visually-hidden">— {content.lienService}</span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .services__head {
+    display: grid;
+    gap: 2rem var(--gap);
+    margin-bottom: clamp(3rem, 2rem + 3vw, 5rem);
+  }
+
+  .services__head-main {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .services__title {
+    max-width: 14ch;
+  }
+
+  .services__head-side {
+    display: grid;
+    gap: 1.25rem;
+    align-content: end;
+    justify-items: start;
+    max-width: 30rem;
+  }
+
+  .services__list {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .srv {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .srv__link {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      'num main go'
+      'num text text';
+    gap: 0.75rem 1rem;
+    padding-block: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+    transition: background-color var(--dur) var(--ease-out);
+  }
+
+  .srv__num {
+    grid-area: num;
+    padding-top: 0.6em;
+    color: var(--text-3);
+    transition: color var(--dur-fast);
+  }
+
+  .srv__main {
+    grid-area: main;
+    display: grid;
+    gap: 0.625rem;
+  }
+
+  .srv__title {
+    transition: transform var(--dur) var(--ease-out);
+  }
+
+  .srv__tags {
+    display: none;
+    flex-wrap: wrap;
+    gap: 0.25rem 0;
+    color: var(--text-3);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+  }
+
+  .srv__tag:not(:last-child)::after {
+    content: '·';
+    margin-inline: 0.7em;
+    color: var(--line-field);
+  }
+
+  .srv__text {
+    grid-area: text;
+    color: var(--text-2);
+    max-width: 34rem;
+  }
+
+  .srv__go {
+    grid-area: go;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--text-2);
+    transition:
+      background-color var(--dur) var(--ease-out),
+      border-color var(--dur) var(--ease-out),
+      color var(--dur) var(--ease-out);
+  }
+
+  .srv__go .icon {
+    transition: transform var(--dur) var(--ease-out);
+  }
+
+  .srv__link:hover .srv__num {
+    color: var(--orange-300);
+  }
+
+  .srv__link:hover .srv__go {
+    background: var(--blue-btn);
+    border-color: var(--blue-btn);
+    color: #fff;
+  }
+
+  .srv__link:hover .srv__go .icon {
+    transform: translateX(2px);
+  }
+
+  .srv__link:focus-visible {
+    outline-offset: -2px;
+  }
+
+  @media (min-width: 48em) {
+    .srv__tags {
+      display: flex;
+    }
+  }
+
+  @media (min-width: 64em) {
+    .services__head {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .services__head-main {
+      grid-column: 1 / span 7;
+    }
+
+    .services__head-side {
+      grid-column: 9 / span 4;
+    }
+
+    .srv__link {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-areas: none;
+      column-gap: var(--gap);
+      align-items: start;
+    }
+
+    .srv__num {
+      grid-area: auto;
+      grid-column: 1 / span 1;
+    }
+
+    .srv__main {
+      grid-area: auto;
+      grid-column: 2 / span 5;
+    }
+
+    .srv__text {
+      grid-area: auto;
+      grid-column: 8 / span 4;
+      padding-top: 0.35em;
+    }
+
+    .srv__go {
+      grid-area: auto;
+      grid-column: 12 / span 1;
+      justify-self: end;
+    }
+
+    .srv__link:hover .srv__title {
+      transform: translateX(0.5rem);
+    }
+  }
+</style>

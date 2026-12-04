@@ -1,0 +1,114 @@
+---
+import { ACADEMY_URL, type Lang } from '~/i18n/routes';
+import type { PageOf } from '~/lib/content';
+import { logoAcademy } from '~/lib/brand';
+import Icon from '~/components/ui/Icon.astro';
+
+interface Props {
+  lang: Lang;
+  content: PageOf<'accueil'>['academy'];
+  newTab: string;
+}
+
+const { lang, content, newTab } = Astro.props;
+const logo = logoAcademy();
+const H = 48;
+---
+
+<section class="academy" aria-labelledby="academy-title">
+  <div class="container academy__inner" data-reveal>
+    <div class="academy__id">
+      <p class="mono academy__label">{content.etiquette}</p>
+      {
+        logo ? (
+          <h2 id="academy-title">
+            <img
+              src={logo.meta.src}
+              width={Math.round((logo.meta.width / logo.meta.height) * H)}
+              height={H}
+              alt={content.nom}
+              loading="lazy"
+              decoding="async"
+              class="academy__logo"
+            />
+          </h2>
+        ) : (
+          <h2 class="h3" id="academy-title">{content.nom}</h2>
+        )
+      }
+    </div>
+    <div class="academy__text">
+      <p>{content.texte}</p>
+      <p class="academy__slogan">{lang === 'fr' ? `«\u00A0${content.slogan}\u00A0»` : `“${content.slogan}”`}</p>
+    </div>
+    <a href={ACADEMY_URL} class="btn academy__btn" target="_blank" rel="noopener">
+      {content.bouton}
+      <Icon name="arrow-up-right" />
+      <span class="visually-hidden">({newTab})</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .academy {
+    border-block: 1px solid var(--line);
+  }
+
+  .academy__inner {
+    display: grid;
+    gap: 1.75rem var(--gap);
+    padding-block: clamp(2.5rem, 2rem + 2vw, 4rem);
+    align-items: center;
+  }
+
+  .academy__id {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .academy__label {
+    color: var(--text-3);
+  }
+
+  .academy__logo {
+    height: 48px;
+    width: auto;
+  }
+
+  .academy__text {
+    display: grid;
+    gap: 0.5rem;
+    color: var(--text-2);
+    max-width: 38rem;
+  }
+
+  .academy__slogan {
+    font-family: var(--font-display);
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .academy__btn {
+    justify-self: start;
+  }
+
+  @media (min-width: 64em) {
+    .academy__inner {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .academy__id {
+      grid-column: 1 / span 3;
+    }
+
+    .academy__text {
+      grid-column: 4 / span 6;
+    }
+
+    .academy__btn {
+      grid-column: 10 / span 3;
+      justify-self: end;
+    }
+  }
+</style>

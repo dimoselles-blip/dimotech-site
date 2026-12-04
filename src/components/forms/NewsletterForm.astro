@@ -1,0 +1,70 @@
+---
+import type { Lang } from '~/i18n/routes';
+import type { SiteData } from '~/lib/content';
+import Icon from '~/components/ui/Icon.astro';
+import FormShell from './FormShell.astro';
+import Consent from './Consent.astro';
+
+interface Props {
+  lang: Lang;
+  site: SiteData;
+  action: string;
+}
+
+const { lang, site, action } = Astro.props;
+const f = site.formulaires;
+const id = 'form-newsletter';
+const field = f.champs.newsletterEmail!;
+---
+
+<FormShell type="newsletter" {lang} {site} {action} {id} class="newsletter" label={site.piedDePage.newsletter.titre}>
+  <div class="field" data-field>
+    <label class="visually-hidden" for={`${id}-email`}>{field.label}</label>
+    <div class="newsletter__row">
+      <input
+        id={`${id}-email`}
+        name="email"
+        type="email"
+        class="input"
+        required
+        aria-required="true"
+        autocomplete="email"
+        spellcheck="false"
+        placeholder={field.placeholder}
+        aria-describedby={`${id}-email-erreur`}
+      />
+      <button type="submit" class="btn btn--primary newsletter__btn">
+        <span>{f.boutons.newsletter}</span>
+        <Icon name="arrow-right" />
+      </button>
+    </div>
+    <p class="field__error" id={`${id}-email-erreur`} data-error></p>
+  </div>
+  <Consent id={`${id}-consentement`} text={f.consentement.newsletter} {lang} linkLabel={f.confidentialiteLien} />
+</FormShell>
+
+<style>
+  .newsletter {
+    gap: 1rem;
+  }
+
+  .newsletter__row {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .newsletter__row .input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .newsletter__btn {
+    flex: none;
+  }
+
+  @media (max-width: 26em) {
+    .newsletter__row {
+      flex-direction: column;
+    }
+  }
+</style>

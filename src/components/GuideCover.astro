@@ -1,0 +1,135 @@
+---
+/*
+ * Couverture du guide. Si un fichier « guide-couverture » existe dans
+ * assets/guide/, il est utilisé. Sinon : couverture sobre en CSS.
+ */
+import { Image } from 'astro:assets';
+import type { SiteData } from '~/lib/content';
+import { image } from '~/lib/images';
+import { networkSvg } from '~/lib/network';
+
+interface Props {
+  site: SiteData;
+  eager?: boolean;
+}
+
+const { site, eager = false } = Astro.props;
+const cover = image('guide/guide-couverture');
+const c = site.guide.couverture;
+const motif = networkSvg({ width: 300, height: 200, count: 26, seed: 7, maxDist: 70 });
+---
+
+<div class="cover-wrap">
+  {
+    cover ? (
+      <Image
+        src={cover.meta}
+        widths={[280, 420, 560]}
+        sizes="(min-width: 64em) 22rem, 70vw"
+        alt={`${c.surtitre} — ${c.titre}`}
+        class="cover-img"
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    ) : (
+      <div class="cover" role="img" aria-label={`${c.surtitre} — ${c.titre}`}>
+        <p class="mono cover__top">
+          <span>{c.surtitre}</span>
+          <span>PDF</span>
+        </p>
+        <svg class="cover__motif" viewBox="0 0 300 200" aria-hidden="true" set:html={motif} />
+        <div class="cover__body">
+          <p class="cover__title">{c.titre}</p>
+          <p class="cover__sub">{c.soustitre}</p>
+        </div>
+        <p class="mono cover__foot">
+          <span>{c.edition}</span>
+          <span class="cover__dot" />
+        </p>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .cover-wrap {
+    position: relative;
+    width: min(100%, 22rem);
+  }
+
+  /* Deuxième feuille, décalée : évoque un document */
+  .cover-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translate(10px, 10px);
+    border: 1px solid var(--line-field);
+    border-radius: var(--radius);
+  }
+
+  .cover,
+  .cover-img {
+    position: relative;
+    display: grid;
+    aspect-ratio: 3 / 4;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+
+  .cover {
+    grid-template-rows: auto 1fr auto auto;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--ink-800);
+    border: 1px solid var(--line-field);
+    overflow: hidden;
+  }
+
+  .cover__top,
+  .cover__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-2);
+    font-size: 0.625rem;
+  }
+
+  .cover__motif {
+    width: 100%;
+    height: auto;
+    align-self: center;
+    opacity: 0.9;
+  }
+
+  .cover__body {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .cover__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+
+  .cover__sub {
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--text-2);
+  }
+
+  .cover__foot {
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .cover__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+</style>

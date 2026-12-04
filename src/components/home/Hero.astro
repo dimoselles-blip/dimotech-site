@@ -1,0 +1,235 @@
+---
+import { contactUrl, type Lang } from '~/i18n/routes';
+import type { PageOf } from '~/lib/content';
+import { networkSvg } from '~/lib/network';
+import { isFilled } from '~/lib/text';
+import Icon from '~/components/ui/Icon.astro';
+
+interface Props {
+  lang: Lang;
+  hero: PageOf<'accueil'>['hero'];
+}
+
+const { lang, hero } = Astro.props;
+const NET = { width: 1440, height: 900, count: 96, seed: 2022, maxDist: 150 };
+const svg = networkSvg(NET);
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__bg" aria-hidden="true">
+    <svg class="hero__svg" viewBox={`0 0 ${NET.width} ${NET.height}`} preserveAspectRatio="xMidYMid slice" set:html={svg} />
+    <canvas class="hero__canvas" data-network={JSON.stringify(NET)}></canvas>
+  </div>
+
+  <div class="container hero__inner">
+    <p class="eyebrow mono hero__eyebrow">
+      <span class="eyebrow__dot" aria-hidden="true"></span>
+      {hero.etiquette}
+    </p>
+
+    <h1 class="display hero__title" id="hero-title">
+      {
+        hero.titre.map((line, i) => (
+          <span class="hero__line" style={`--d:${i}`}>
+            <span class="hero__line-inner">{line}</span>
+          </span>
+        ))
+      }
+    </h1>
+
+    <div class="hero__bottom">
+      <p class="lead hero__sub">{hero.sousTitre}</p>
+      <div class="hero__actions">
+        <a href="#guide" class="btn btn--primary">
+          {hero.boutonGuide}
+          <Icon name="arrow-down" />
+        </a>
+        <a href={contactUrl(lang)} class="btn">
+          {hero.boutonProjet}
+          <Icon name="arrow-right" />
+        </a>
+      </div>
+    </div>
+  </div>
+
+  {
+    isFilled(hero.legende) && (
+      <div class="container hero__meta">
+        <p class="mono">{hero.legende}</p>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: min(100svh, 60rem);
+    padding-top: calc(var(--header-h) + 3rem);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    /* Le motif s'efface vers la gauche et vers le bas, sous le texte */
+    mask-image: linear-gradient(to right, rgb(0 0 0 / 0.25), #000 55%),
+      linear-gradient(to bottom, #000 70%, transparent);
+    mask-composite: intersect;
+  }
+
+  .hero__svg,
+  .hero__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero__canvas {
+    opacity: 0;
+    transition: opacity 600ms var(--ease-out);
+  }
+
+  .hero__canvas.is-live {
+    opacity: 1;
+  }
+
+  .hero__bg:has(.is-live) .hero__svg {
+    opacity: 0;
+  }
+
+  .hero__svg {
+    transition: opacity 600ms var(--ease-out);
+  }
+
+  .hero__inner {
+    position: relative;
+    padding-bottom: clamp(3rem, 2rem + 4vw, 5.5rem);
+  }
+
+  .hero__eyebrow {
+    margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+    color: var(--text-2);
+  }
+
+  .hero__title {
+    font-size: clamp(2.5rem, 0.7rem + 5.4vw, 5.75rem);
+  }
+
+  .hero__line {
+    display: block;
+    overflow: clip;
+    /* Laisse de la place aux jambages (g, p) pendant l'animation */
+    padding-bottom: 0.06em;
+    margin-bottom: -0.06em;
+  }
+
+  .hero__line + .hero__line .hero__line-inner {
+    color: var(--text-2);
+  }
+
+  .hero__line-inner {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__line-inner {
+      animation: hero-line 1100ms var(--ease-out) both;
+      animation-delay: calc(120ms + var(--d) * 140ms);
+    }
+
+    .hero__eyebrow,
+    .hero__bottom,
+    .hero__meta {
+      animation: hero-fade 900ms var(--ease-out) both;
+      animation-delay: 520ms;
+    }
+
+    .hero__eyebrow {
+      animation-delay: 60ms;
+    }
+
+    .hero__meta {
+      animation-delay: 760ms;
+    }
+  }
+
+  @keyframes hero-line {
+    from {
+      transform: translateY(105%);
+    }
+  }
+
+  @keyframes hero-fade {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  .hero__bottom {
+    display: grid;
+    gap: 2rem;
+    margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  }
+
+  .hero__sub {
+    max-width: 36rem;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .hero__meta {
+    position: relative;
+    padding-bottom: 1.5rem;
+  }
+
+  .hero__meta p {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    color: var(--text-3);
+  }
+
+  @media (max-width: 29.99em) {
+    .hero__actions .btn {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+
+  @media (min-width: 64em) {
+    .hero__bottom {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 3rem;
+    }
+  }
+</style>
+
+<script>
+  // Animation du réseau : ordinateur uniquement, sans « mouvement réduit ».
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-network]');
+  const query = window.matchMedia(
+    '(min-width: 64em) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
+  );
+  if (canvas && query.matches) {
+    const start = async () => {
+      const { startNetwork } = await import('~/scripts/network-canvas');
+      const opts = JSON.parse(canvas.dataset.network ?? '{}');
+      startNetwork(canvas, opts);
+      requestAnimationFrame(() => canvas.classList.add('is-live'));
+    };
+    if ('requestIdleCallback' in window) window.requestIdleCallback(() => void start(), { timeout: 1500 });
+    else setTimeout(() => void start(), 600);
+  }
+</script>

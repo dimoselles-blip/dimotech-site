@@ -1,0 +1,59 @@
+---
+/* Groupe de choix (boutons radio) : en pastilles ou en grandes cases. */
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  options: Array<{ valeur: string; label: string; aide?: string }>;
+  variant?: 'chips' | 'cards';
+  required?: boolean;
+  value?: string;
+}
+
+const { id, name, label, options, variant = 'chips', required = false, value } = Astro.props;
+const errorId = `${id}-erreur`;
+---
+
+<fieldset class="field" data-field data-group={name} aria-describedby={errorId}>
+  <legend class="field__label"><span>{label}</span></legend>
+  {
+    variant === 'chips' ? (
+      <div class="chips">
+        {options.map((o, i) => (
+          <label class="chip">
+            <input
+              type="radio"
+              name={name}
+              value={o.valeur}
+              id={`${id}-${i}`}
+              required={required && i === 0}
+              checked={o.valeur === value}
+            />
+            <span>{o.label}</span>
+          </label>
+        ))}
+      </div>
+    ) : (
+      <div class="choices">
+        {options.map((o, i) => (
+          <label class="choice">
+            <input
+              type="radio"
+              name={name}
+              value={o.valeur}
+              id={`${id}-${i}`}
+              required={required && i === 0}
+              checked={o.valeur === value}
+            />
+            <span class="choice__box">
+              <span class="choice__radio" aria-hidden="true" />
+              <span class="choice__title">{o.label}</span>
+              {o.aide && <span class="choice__hint">{o.aide}</span>}
+            </span>
+          </label>
+        ))}
+      </div>
+    )
+  }
+  <p class="field__error" id={errorId} data-error></p>
+</fieldset>

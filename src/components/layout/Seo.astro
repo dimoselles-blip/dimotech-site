@@ -1,0 +1,55 @@
+---
+import { ROUTES, routeKeyFromPath, type Lang } from '~/i18n/routes';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Image Open Graph (1200×630), chemin absolu depuis la racine du site. */
+  ogImage?: string;
+  noindex?: boolean;
+  jsonLd?: Array<Record<string, unknown>>;
+}
+
+const { lang, title, description, ogImage, noindex = false, jsonLd = [] } = Astro.props;
+const site = Astro.site ?? new URL('https://dimotech.fr');
+const pathname = Astro.url.pathname;
+const canonical = new URL(pathname, site).href;
+const key = routeKeyFromPath(pathname);
+const alternates = key
+  ? (['fr', 'en'] as const).map((l) => ({ lang: l, href: new URL(ROUTES[key][l], site).href }))
+  : [];
+const ogUrl = ogImage ? new URL(ogImage, site).href : undefined;
+const locale = lang === 'fr' ? 'fr_FR' : 'en_US';
+const altLocale = lang === 'fr' ? 'en_US' : 'fr_FR';
+// Sous-domaine de test : on demande aux moteurs de ne pas indexer.
+const forceNoindex = import.meta.env.PUBLIC_NOINDEX === 'true';
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{(noindex || forceNoindex) && <meta name="robots" content="noindex, nofollow" />}
+{alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+{alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={alternates[0]!.href} />}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="DIMO Tech" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={locale} />
+<meta property="og:locale:alternate" content={altLocale} />
+{ogUrl && <meta property="og:image" content={ogUrl} />}
+{ogUrl && <meta property="og:image:width" content="1200" />}
+{ogUrl && <meta property="og:image:height" content="630" />}
+<meta name="twitter:card" content={ogUrl ? 'summary_large_image' : 'summary'} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+{ogUrl && <meta name="twitter:image" content={ogUrl} />}
+
+{
+  jsonLd.map((data) => (
+    <script type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+  ))
+}

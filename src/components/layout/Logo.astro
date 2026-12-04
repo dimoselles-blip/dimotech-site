@@ -1,0 +1,54 @@
+---
+import { logoDimoTech } from '~/lib/brand';
+
+interface Props {
+  class?: string;
+  height?: number;
+}
+const { class: className, height = 32 } = Astro.props;
+const logo = logoDimoTech();
+const width = logo ? Math.round((logo.meta.width / logo.meta.height) * height) : 0;
+---
+
+{
+  logo ? (
+    <img
+      src={logo.meta.src}
+      width={width}
+      height={height}
+      alt="DIMO Tech"
+      class:list={['logo', className]}
+      decoding="async"
+    />
+  ) : (
+    <span class:list={['wordmark', className]} style={`--h:${height}px`}>
+      DIMO<span class="wordmark__light">Tech</span>
+    </span>
+  )
+}
+
+<style>
+  .logo {
+    display: block;
+    width: auto;
+  }
+
+  /* Nom en texte, en attendant le fichier du logo (assets/logos/). */
+  .wordmark {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.28em;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: calc(var(--h) * 0.68);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .wordmark__light {
+    font-weight: 500;
+    color: var(--text-2);
+  }
+</style>

@@ -1,0 +1,93 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel' | 'textarea' | 'select';
+  required?: boolean;
+  optionalLabel?: string;
+  hint?: string;
+  placeholder?: string;
+  autocomplete?: HTMLAttributes<'input'>['autocomplete'];
+  options?: Array<{ valeur: string; label: string }>;
+  value?: string;
+  inputmode?: HTMLAttributes<'input'>['inputmode'];
+  class?: string;
+}
+
+const {
+  id,
+  name,
+  label,
+  type = 'text',
+  required = false,
+  optionalLabel,
+  hint,
+  placeholder,
+  autocomplete,
+  options = [],
+  value,
+  inputmode,
+  class: className,
+} = Astro.props;
+
+const hintId = hint ? `${id}-aide` : undefined;
+const errorId = `${id}-erreur`;
+const describedBy = [hintId, errorId].filter(Boolean).join(' ');
+---
+
+<div class:list={['field', className]} data-field>
+  <label class="field__label" for={id}>
+    <span>{label}</span>
+    {!required && optionalLabel && <span class="field__opt">{optionalLabel}</span>}
+  </label>
+  {hint && <p class="field__hint" id={hintId}>{hint}</p>}
+  {
+    type === 'textarea' ? (
+      <textarea
+        id={id}
+        name={name}
+        class="input"
+        required={required}
+        aria-required={required ? 'true' : undefined}
+        aria-describedby={describedBy}
+        placeholder={placeholder || undefined}
+        rows={5}
+      />
+    ) : type === 'select' ? (
+      <select
+        id={id}
+        name={name}
+        class="input"
+        required={required}
+        aria-required={required ? 'true' : undefined}
+        aria-describedby={describedBy}
+      >
+        <option value="">—</option>
+        {options.map((o) => (
+          <option value={o.valeur} selected={o.valeur === value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+    ) : (
+      <input
+        id={id}
+        name={name}
+        type={type}
+        class="input"
+        required={required}
+        aria-required={required ? 'true' : undefined}
+        aria-describedby={describedBy}
+        autocomplete={autocomplete}
+        placeholder={placeholder || undefined}
+        inputmode={inputmode}
+        value={value}
+        spellcheck={type === 'email' ? 'false' : undefined}
+      />
+    )
+  }
+  <p class="field__error" id={errorId} data-error></p>
+</div>

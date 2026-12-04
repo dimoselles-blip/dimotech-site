@@ -1,0 +1,91 @@
+---
+import type { Lang } from '~/i18n/routes';
+import type { SiteData } from '~/lib/content';
+import Icon from '~/components/ui/Icon.astro';
+import FormShell from './FormShell.astro';
+import TextField from './TextField.astro';
+import ChoiceField from './ChoiceField.astro';
+import Consent from './Consent.astro';
+
+interface Props {
+  lang: Lang;
+  site: SiteData;
+  action: string;
+  id?: string;
+  /** Version courte (fin des pages Services) : sans WhatsApp ni profil. */
+  short?: boolean;
+}
+
+const { lang, site, action, id = 'form-guide', short = false } = Astro.props;
+const f = site.formulaires;
+const ch = f.champs;
+---
+
+<FormShell type="guide" {lang} {site} {action} {id} label={site.guide.titre}>
+  <ChoiceField
+    id={`${id}-objectif`}
+    name="objectif"
+    label={ch.objectif!.label}
+    options={f.options.objectif!}
+    variant="cards"
+    required
+  />
+  <div class="form__row form__row--2">
+    <TextField id={`${id}-prenom`} name="prenom" label={ch.prenom!.label} required autocomplete="given-name" />
+    <TextField
+      id={`${id}-email`}
+      name="email"
+      type="email"
+      label={ch.email!.label}
+      placeholder={ch.email!.placeholder}
+      required
+      autocomplete="email"
+    />
+  </div>
+  {
+    !short && (
+      <>
+        <ChoiceField id={`${id}-profil`} name="profil" label={ch.profil!.label} options={f.options.profil!} required />
+        <TextField
+          id={`${id}-whatsapp`}
+          name="whatsapp"
+          type="tel"
+          label={ch.whatsapp!.label}
+          placeholder={ch.whatsapp!.placeholder}
+          optionalLabel={f.facultatif}
+          autocomplete="tel"
+          inputmode="tel"
+        />
+      </>
+    )
+  }
+  <Consent id={`${id}-consentement`} text={f.consentement.guide} {lang} linkLabel={f.confidentialiteLien} />
+  <div class="guide-form__submit">
+    <button type="submit" class="btn btn--primary">
+      {f.boutons.guide}
+      <Icon name="arrow-right" />
+    </button>
+    <p class="guide-form__note mono">
+      <Icon name="file-pdf" size={16} />
+      {f.noteGuide}
+    </p>
+  </div>
+</FormShell>
+
+<style>
+  .guide-form__submit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    padding-top: 0.5rem;
+  }
+
+  .guide-form__note {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-3);
+    letter-spacing: 0.08em;
+  }
+</style>

@@ -1,0 +1,61 @@
+# ──────────────────────────────────────────────────────────────
+# Réglages communs aux deux langues : coordonnées, réseaux sociaux,
+# mesure d'audience. Une valeur « [À COMPLÉTER] » n'est jamais affichée.
+# ──────────────────────────────────────────────────────────────
+
+contact:
+  email: contact@dimotech.fr
+  # Numéro affiché sur le site
+  telephone: "+229 01 43 37 36 86"
+  # Même numéro, sans espaces, pour les liens « appeler »
+  telephoneLien: "+2290143373686"
+  whatsapp: https://wa.me/2290143373686
+  adresse: "[À COMPLÉTER : adresse postale complète]"
+  ville: Cotonou, Bénin
+  # Lien Google Maps (facultatif). La carte n'est chargée qu'au clic.
+  carteLien: ""
+
+# Réseaux sociaux : remplacez « [À COMPLÉTER] » par l'adresse complète
+# (https://…). Tant qu'un lien est vide, l'icône ne s'affiche pas.
+reseaux:
+  - entite: DIMO Tech
+    reseau: facebook
+    url: "[À COMPLÉTER]"
+  - entite: DIMO Tech
+    reseau: tiktok
+    url: "[À COMPLÉTER]"
+  - entite: DIMO Tech Academy
+    reseau: linkedin
+    url: "[À COMPLÉTER]"
+  - entite: DIMO Tech Academy
+    reseau: tiktok
+    url: "[À COMPLÉTER]"
+  - entite: SADIA
+    reseau: facebook
+    url: "[À COMPLÉTER]"
+  - entite: SADIA
+    reseau: linkedin
+    url: "[À COMPLÉTER]"
+  - entite: SADIA
+    reseau: tiktok
+    url: "[À COMPLÉTER]"
+  - entite: Morelle ATIN
+    reseau: linkedin
+    url: "[À COMPLÉTER]"
+  - entite: Morelle ATIN
+    reseau: tiktok
+    url: "[À COMPLÉTER]"
+
+# Profil LinkedIn de Morelle (bouton sur la page Fondatrice)
+linkedinMorelle: "[À COMPLÉTER]"
+
+# Mesure d'audience. Laisser vide = aucun outil chargé, aucun bandeau cookies.
+mesure:
+  # Identifiant Google Analytics 4, ex. G-XXXXXXXXXX
+  ga4: ""
+  # Identifiant du pixel Meta (Facebook), ex. 123456789012345
+  metaPixel: ""
+
+formulaire:
+  # Adresse du script qui reçoit les formulaires (ne pas modifier)
+  action: /api/form.php

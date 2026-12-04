@@ -1,0 +1,117 @@
+# ──────────────────────────────────────────────────────────────
+# Page d'accueil (français)
+# Les lignes « [À FAIRE VALIDER] » sont affichées : Morelle doit les relire.
+# Les valeurs « [À COMPLÉTER] » ou « [À CONFIRMER] » ne s'affichent pas.
+# ──────────────────────────────────────────────────────────────
+page: accueil
+
+seo:
+  titre: DIMO Tech — Conseil data & IA, formation et solutions numériques à Cotonou
+  description: "DIMO Tech aide les entreprises du Bénin et d'Afrique francophone à tirer parti de leurs données : conseil data et IA, formation des équipes, solutions numériques et communication digitale."
+
+hero:
+  etiquette: Conseil · Formation · Solutions · Communication
+  # Une ligne par élément (le titre est validé par Morelle)
+  titre:
+    - Vos données ont des réponses.
+    - On vous aide à les trouver.
+  sousTitre: "Ventes, stocks, factures, Mobile Money : vos chiffres existent déjà. Ils sont éparpillés entre Excel, WhatsApp et la tête de vos équipes. DIMO Tech les rassemble et vous aide à décider."
+  boutonGuide: Recevoir le guide gratuit
+  boutonProjet: Parler de votre projet
+  legende: Cotonou, Bénin — 6°22′ N, 2°25′ E
+
+preuves:
+  etiquette: En chiffres
+  chiffres:
+    - valeur: 100
+      suffixe: "+"
+      label: participants à la première édition du SADIA, en août 2026
+    - valeur: 10
+      prefixe: "≈"
+      label: partenaires réunis autour du SADIA 2026
+    - valeur: 2022
+      compter: false
+      label: création de DIMO Tech et de DIMO Tech Academy
+    - valeur: 4
+      label: pôles d'expertise, du conseil à la communication
+  logosTitre: Partenaires et références
+
+services:
+  etiquette: Services
+  titre: Quatre métiers, un seul interlocuteur.
+  intro: Faites appel à un seul pôle, ou combinez-les. Un tableau de bord sert peu si l'équipe ne sait pas le lire, et un bon outil doit se faire connaître.
+  lienTous: Voir les 4 services
+  lienService: En savoir plus
+
+methode:
+  etiquette: Méthode
+  titre: Notre façon de travailler
+  intro: Pas de projet lancé à l'aveugle. On commence par comprendre votre activité, puis on avance par étapes, avec des résultats que vous pouvez vérifier.
+  etapes:
+    - titre: Diagnostic
+      texte: On fait le point avec vous sur vos outils, vos chiffres et ce qui coince au quotidien.
+    - titre: Plan d'action
+      texte: Vous recevez un plan clair, qui dit quoi faire, dans quel ordre et pour quel résultat.
+    - titre: Mise en place
+      texte: On construit les outils, on forme les équipes et on les accompagne pendant la prise en main.
+    - titre: Suivi
+      texte: On mesure ce qui a changé et on ajuste. Le projet ne s'arrête pas à la livraison.
+  bouton: Réserver un diagnostic gratuit
+  # Affiché à côté du bouton, ex. « 30 minutes, en visio ou à Cotonou »
+  dureeDiagnostic: "[À CONFIRMER : durée du diagnostic gratuit]"
+
+# [À FAIRE VALIDER] Texte et points de l'offre « L'IA au bureau »
+offrePhare:
+  etiquette: Offre phare
+  titre: L'IA au bureau
+  meta:
+    - Formation en entreprise
+    - 1 journée
+    - Sur devis
+  texte: Vos équipes utilisent sans doute déjà ChatGPT ou d'autres outils d'IA, souvent sans méthode, parfois avec des données sensibles. En une journée, elles apprennent à s'en servir correctement dans leur travail de tous les jours.
+  pointsTitre: À la fin de la journée, vos équipes savent
+  points:
+    - rédiger, résumer et relire plus vite, en gardant la main sur le résultat ;
+    - formuler des consignes claires et vérifier ce que l'IA leur répond ;
+    - reconnaître les informations à ne jamais confier à un outil en ligne.
+  bouton: Découvrir la formation
+
+academy:
+  etiquette: Pour les particuliers
+  nom: DIMO Tech Academy
+  texte: Vous voulez vous former à titre personnel ? DIMO Tech Academy, notre organisme de formation, est la première académie hybride Data & IA du Bénin, à Akpakpa.
+  slogan: Apprendre aujourd'hui, construire demain.
+  bouton: Découvrir l'Academy
+
+sadia:
+  etiquette: Événement
+  nom: Sommet Africain de la Data et de l'Intelligence Artificielle
+  slogan: L'Afrique innove. L'Afrique se connecte. L'Afrique construit son avenir.
+  # [À FAIRE VALIDER]
+  texte: Organisé par DIMO Tech, le SADIA réunit celles et ceux qui font avancer la data et l'IA en Afrique. La première édition s'est tenue à Godomey en août 2026.
+  prochaineEditionLabel: Prochaine édition
+  # Remplacez par les dates, ex. « 26–28 août 2027, Cotonou »
+  prochaineEdition: "[À ANNONCER]"
+  prochaineEditionVide: Dates annoncées prochainement
+  faits:
+    - label: Édition 2026
+      valeur: 27–29 août
+    - label: Lieu
+      valeur: Bibliothèque Bénin Excellence, Godomey
+    - label: Participants
+      valeur: 100+
+  bouton: Découvrir le SADIA
+  legendePhoto: SADIA 2026 — Godomey
+
+fondatrice:
+  etiquette: Fondatrice
+  # [À FAIRE VALIDER] Citation à relire et valider par Morelle
+  citation: J'ai passé près de huit ans à construire des réseaux télécoms. Aujourd'hui, je veux que les entreprises d'ici décident avec leurs propres chiffres, pas à l'aveugle.
+  nom: Morelle ATIN
+  titre: Ingénieur Télécoms et TIC, Consultante Data/IA
+  bouton: Découvrir son parcours
+
+evenements:
+  etiquette: Agenda
+  titre: Prochains événements
+  lien: Détails et inscription

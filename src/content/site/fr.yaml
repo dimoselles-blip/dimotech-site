@@ -1,0 +1,199 @@
+# ──────────────────────────────────────────────────────────────
+# Textes communs à toutes les pages françaises :
+# menu, pied de page, formulaires, bandeau cookies.
+# ──────────────────────────────────────────────────────────────
+
+nomSite: DIMO Tech
+description: Conseil data et IA, formation en entreprise, solutions numériques et communication digitale, à Cotonou.
+lienEvitement: Aller au contenu
+
+# Menu principal. « academy » ouvre academy.dimotech.fr dans un nouvel onglet.
+navigation:
+  - cle: services
+    label: Services
+  - cle: sadia
+    label: SADIA
+  - cle: academy
+    label: Academy
+  - cle: fondatrice
+    label: Fondatrice
+  - cle: aPropos
+    label: À propos
+  - cle: contact
+    label: Contact
+
+boutonGuide: Guide gratuit
+
+menu:
+  ouvrir: Menu
+  fermer: Fermer
+  ouvrirAria: Ouvrir le menu
+  fermerAria: Fermer le menu
+  navAria: Navigation principale
+
+langue:
+  aria: Langue du site
+  fr: Français
+  en: English
+
+nouvelOnglet: s'ouvre dans un nouvel onglet
+
+whatsapp:
+  label: Écrire à DIMO Tech sur WhatsApp
+
+piedDePage:
+  accroche: Parlons de vos données.
+  texte: Dites-nous où vous en êtes et ce qui vous fait perdre du temps. On vous propose un premier échange pour voir par où commencer.
+  bouton: Parler de votre projet
+  titreNavigation: Le site
+  titreContact: Contact
+  titreReseaux: Réseaux
+  titreGroupe: DIMO Group
+  groupe:
+    - nom: DIMO Tech
+      texte: Services numériques, data et IA pour les entreprises.
+    - nom: DIMO Tech Academy
+      texte: La formation Data & IA, en ligne et à Akpakpa.
+      lien: https://academy.dimotech.fr
+    - nom: SADIA
+      texte: Le Sommet Africain de la Data et de l'IA.
+  newsletter:
+    titre: La lettre DIMO Tech
+    texte: Des conseils concrets sur la data et l'IA, et les dates de nos événements.
+  mentions: Mentions légales
+  confidentialite: Confidentialité
+  cookies: Gérer les cookies
+  societe: DIMO Group SARL
+  droits: Tous droits réservés.
+  creditPhotos: "Photos SADIA 2026 : @emmanueldiazwinsou"
+  retourHaut: Haut de page
+  whatsapp: WhatsApp
+  telephone: Téléphone
+  email: E-mail
+  adresse: Adresse
+
+# Bloc « guide gratuit » (accueil, page Guide, fin des pages Services)
+guide:
+  etiquette: Guide gratuit
+  titre: Débuter en Data Analyse
+  texte: "Un guide PDF pour comprendre ce que l'analyse de données peut faire pour vous, et par où commencer. Indiquez votre objectif : on vous enverra ensuite des contenus qui vous correspondent."
+  # [À COMPLÉTER : 3 à 5 points du sommaire du guide]
+  points:
+    - "[À COMPLÉTER : point 1 du sommaire]"
+    - "[À COMPLÉTER : point 2 du sommaire]"
+    - "[À COMPLÉTER : point 3 du sommaire]"
+  couverture:
+    surtitre: Guide pratique
+    titre: Débuter en Data Analyse
+    soustitre: Les bases pour lire, nettoyer et présenter vos données.
+    edition: DIMO Tech — Édition 2026
+  court:
+    titre: Recevez le guide « Débuter en Data Analyse »
+    texte: Gratuit, en PDF, directement dans votre boîte mail.
+
+formulaires:
+  obligatoire: obligatoire
+  facultatif: facultatif
+  envoiEnCours: Envoi en cours…
+  succes: C'est envoyé. Merci !
+  confidentialiteLien: politique de confidentialité
+  erreurs:
+    requis: Ce champ est obligatoire.
+    email: "Vérifiez l'adresse e-mail (exemple : nom@domaine.com)."
+    choix: Choisissez une option.
+    consentement: Cochez la case pour continuer.
+    envoi: L'envoi n'a pas abouti. Réessayez dans un instant, ou écrivez-nous sur WhatsApp.
+    resume: "Le formulaire contient des erreurs :"
+  champs:
+    prenom:
+      label: Prénom
+      placeholder: ""
+    nom:
+      label: Nom
+    nomComplet:
+      label: Nom et prénom
+    email:
+      label: E-mail
+      placeholder: vous@exemple.com
+    whatsapp:
+      label: WhatsApp
+      placeholder: "+229 …"
+    telephone:
+      label: Téléphone ou WhatsApp
+      placeholder: "+229 …"
+    profil:
+      label: Vous êtes
+    objectif:
+      label: Votre objectif
+    entreprise:
+      label: Entreprise ou organisation
+    fonction:
+      label: Fonction
+    sujet:
+      label: Sujet
+    budget:
+      label: Budget envisagé
+    message:
+      label: Votre message
+      aide: "Quelques lignes suffisent : votre activité, ce qui bloque, ce que vous aimeriez obtenir."
+    organisation:
+      label: Organisation
+    contact:
+      label: Personne à contacter
+    niveau:
+      label: Niveau de partenariat envisagé
+    newsletterEmail:
+      label: Votre adresse e-mail
+      placeholder: vous@exemple.com
+  options:
+    profil:
+      - valeur: ETUDIANT
+        label: Étudiant·e
+      - valeur: PROFESSIONNEL
+        label: Professionnel·le
+      - valeur: ENTREPRENEUR
+        label: Entrepreneur·e
+      - valeur: ENTREPRISE
+        label: Entreprise
+    objectif:
+      - valeur: DATA
+        label: Me lancer dans la data
+        aide: Comprendre les bases et savoir par où commencer.
+      - valeur: IA
+        label: Mieux utiliser l'IA au quotidien
+        aide: Gagner du temps au travail, sans faire n'importe quoi.
+    sujet:
+      - valeur: conseil
+        label: Conseil data & IA
+      - valeur: formation
+        label: Formation en entreprise
+      - valeur: solutions
+        label: Solutions numériques
+      - valeur: communication
+        label: Communication digitale
+      - valeur: intervention
+        label: Intervention / conférence de Morelle
+      - valeur: sadia
+        label: SADIA
+      - valeur: autre
+        label: Autre
+    # [À CONFIRMER : fourchettes de budget en FCFA]
+    budget: []
+  consentement:
+    guide: J'accepte de recevoir le guide et les e-mails de DIMO Tech. Je peux me désinscrire à tout moment.
+    contact: J'accepte que DIMO Tech utilise ces informations pour me recontacter.
+    newsletter: J'accepte de recevoir la lettre de DIMO Tech. Je peux me désinscrire à tout moment.
+    sadia: J'accepte que DIMO Tech m'écrive au sujet du SADIA.
+  boutons:
+    guide: Recevoir le guide
+    contact: Envoyer ma demande
+    newsletter: M'inscrire
+    attente: M'inscrire sur la liste
+    partenaire: Envoyer la demande
+  noteGuide: Le guide arrive par e-mail, en PDF.
+
+cookies:
+  texte: Avec votre accord, nous mesurons la fréquentation du site pour l'améliorer. Rien n'est activé sans votre choix.
+  accepter: Accepter
+  refuser: Refuser
+  lien: En savoir plus
