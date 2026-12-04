@@ -28,7 +28,7 @@ npm run check      # vérifie les types et les fichiers de contenu
 | `src/views/` | La composition de chaque page, partagée entre FR et EN |
 | `src/pages/` | Les adresses du site (une ligne par page et par langue) |
 | `src/styles/global.css` | Le système de design : couleurs, typographies, boutons, champs |
-| `public/api/` | Le script PHP qui reçoit les formulaires (Brevo) |
+| `public/api/` | Le script PHP qui reçoit les formulaires et les envoie à Brevo (voir `BREVO.md`) |
 
 ## Fichiers attendus dans `assets/`
 
@@ -50,5 +50,10 @@ bloc qui l'utilise ne s'affiche pas (jamais d'image cassée).
 | `assets/guide/guide-couverture.jpg` | Couverture du guide (sinon couverture dessinée en CSS) |
 | `assets/fonts/satoshi/Satoshi-Medium.woff2` et `Satoshi-Bold.woff2` | Police des titres (sinon DM Sans) |
 
-La documentation complète (modifier un texte, déployer, liste des
-informations à compléter) arrive avec les phases suivantes.
+## Documentation
+
+- `BREVO.md` : relier les formulaires à Brevo (listes, attributs, clé API,
+  mode test, envoi automatique du guide).
+
+Les guides pour modifier le contenu, déployer et compléter les
+informations manquantes arrivent avec les phases suivantes.

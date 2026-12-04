@@ -48,7 +48,7 @@ const ch = f.champs;
   <Consent id={`${id}-consentement`} text={f.consentement.sadia} {lang} linkLabel={f.confidentialiteLien} prefix={site.libelles.voirLa} />
   <div>
     <button type="submit" class="btn btn--primary">
-      {f.boutons.attente}
+      <span class="btn__label">{f.boutons.attente}</span>
       <Icon name="arrow-right" />
     </button>
   </div>

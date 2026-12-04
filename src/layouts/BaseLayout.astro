@@ -7,6 +7,7 @@ import Seo from '~/components/layout/Seo.astro';
 import Header from '~/components/layout/Header.astro';
 import Footer from '~/components/layout/Footer.astro';
 import WhatsAppFloat from '~/components/layout/WhatsAppFloat.astro';
+import CookieBanner from '~/components/layout/CookieBanner.astro';
 
 interface Props {
   lang: Lang;
@@ -62,6 +63,7 @@ const reglages = await getReglages();
     </main>
     <Footer {lang} {site} {reglages} {minimal} cta={footerCta} />
     {!minimal && <WhatsAppFloat href={reglages.contact.whatsapp} label={site.whatsapp.label} newTab={site.nouvelOnglet} />}
+    <CookieBanner {lang} {site} {reglages} />
   </body>
 </html>
 

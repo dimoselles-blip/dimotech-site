@@ -72,7 +72,12 @@ export const siteSchema = z.object({
       consentement: s,
       envoi: s,
       resume: s,
+      telephone: s,
+      longueur: s,
+      limite: s,
     }),
+    /* Page affichée par form.php quand le navigateur n'exécute pas le JavaScript */
+    pageErreur: z.object({ titre: s, texte: s, retour: s }),
     champs: z.record(s, champ),
     options: z.record(s, z.array(option)),
     consentement: z.object({ guide: s, contact: s, newsletter: s, sadia: s }),
@@ -85,7 +90,7 @@ export const siteSchema = z.object({
     }),
     noteGuide: s,
   }),
-  cookies: z.object({ texte: s, accepter: s, refuser: s, lien: s }),
+  cookies: z.object({ aria: s, texte: s, accepter: s, refuser: s, lien: s }),
 });
 
 /* ---------- Pages ---------- */

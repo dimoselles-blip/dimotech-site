@@ -1,0 +1,111 @@
+---
+/*
+ * Bandeau cookies. Il n'existe que si un outil de mesure est configuré
+ * dans src/content/reglages.yaml (rubrique « mesure »). Google Analytics
+ * et le pixel Meta ne se chargent qu'après un clic sur « Accepter ».
+ */
+import type { Lang } from '~/i18n/routes';
+import { ROUTES } from '~/i18n/routes';
+import type { Reglages, SiteData } from '~/lib/content';
+import { isFilled } from '~/lib/text';
+
+interface Props {
+  lang: Lang;
+  site: SiteData;
+  reglages: Reglages;
+}
+
+const { lang, site, reglages } = Astro.props;
+const c = site.cookies;
+const ga4 = isFilled(reglages.mesure.ga4) ? reglages.mesure.ga4.trim() : '';
+const meta = isFilled(reglages.mesure.metaPixel) ? reglages.mesure.metaPixel.trim() : '';
+const merci = [ROUTES.merci.fr, ROUTES.merci.en].join(' ');
+---
+
+{
+  (ga4 || meta) && (
+    <section
+      class="cookies"
+      aria-label={c.aria}
+      data-cookies
+      data-ga4={ga4}
+      data-meta={meta}
+      data-merci={merci}
+      hidden
+    >
+      <div class="cookies__inner">
+        <p class="cookies__text">
+          {c.texte}{' '}
+          <a href={ROUTES.confidentialite[lang]}>{c.lien}</a>
+        </p>
+        <div class="cookies__actions">
+          <button type="button" class="btn btn--small" data-consent="non">
+            {c.refuser}
+          </button>
+          <button type="button" class="btn btn--small btn--primary" data-consent="oui">
+            {c.accepter}
+          </button>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  import { initConsent } from '~/scripts/consent';
+  initConsent();
+</script>
+
+<style>
+  .cookies {
+    position: fixed;
+    z-index: 60;
+    left: max(1rem, env(safe-area-inset-left));
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    max-width: 34rem;
+    padding: 1.25rem;
+    border: 1px solid var(--line-field);
+    border-radius: var(--radius-lg);
+    background: var(--ink-800);
+    color: var(--text-2);
+    font-size: var(--fs-small);
+    line-height: 1.55;
+  }
+
+  .cookies[hidden] {
+    display: none;
+  }
+
+  .cookies__inner {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .cookies__text {
+    margin: 0;
+  }
+
+  .cookies__text a {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .cookies__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .cookies__actions .btn {
+    flex: 1 1 8rem;
+  }
+
+  /* Le bouton WhatsApp s'efface tant que le bandeau est ouvert sur petit écran. */
+  @media (max-width: 40em) {
+    :global(html[data-cookies-open] .wa-float) {
+      display: none;
+    }
+  }
+</style>

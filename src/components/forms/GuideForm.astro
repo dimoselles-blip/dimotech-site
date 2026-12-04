@@ -62,7 +62,7 @@ const ch = f.champs;
   <Consent id={`${id}-consentement`} text={f.consentement.guide} {lang} linkLabel={f.confidentialiteLien} prefix={site.libelles.voirLa} />
   <div class="guide-form__submit">
     <button type="submit" class="btn btn--primary">
-      {f.boutons.guide}
+      <span class="btn__label">{f.boutons.guide}</span>
       <Icon name="arrow-right" />
     </button>
     <p class="guide-form__note mono">

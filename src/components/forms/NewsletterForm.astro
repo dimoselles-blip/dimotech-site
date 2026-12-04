@@ -29,12 +29,13 @@ const field = f.champs.newsletterEmail!;
         required
         aria-required="true"
         autocomplete="email"
+        maxlength="254"
         spellcheck="false"
         placeholder={field.placeholder}
         aria-describedby={`${id}-email-erreur`}
       />
       <button type="submit" class="btn btn--primary newsletter__btn">
-        <span>{f.boutons.newsletter}</span>
+        <span class="btn__label">{f.boutons.newsletter}</span>
         <Icon name="arrow-right" />
       </button>
     </div>

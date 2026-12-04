@@ -48,6 +48,14 @@ blocs:
 
       Every email we send includes an unsubscribe link.
 
+      Contact and partnership requests also reach us by email, at contact@dimotech.fr.
+
+  - titre: On our web host
+    texte: |
+      The site is hosted by Hostinger. If Brevo is briefly unavailable, your submission is set aside there until we record it ourselves, and then deleted.
+
+      To limit spam, we also keep, for a short time, a fingerprint of your IP address. This fingerprint can't be turned back into the address itself.
+
   - titre: How long we keep it
     texte: |
       We keep your data for as long as you stay subscribed, and no longer than three years after our last exchange. You can ask us to delete it at any time.

@@ -97,7 +97,7 @@ const budget = f.options.budget ?? [];
   <Consent id={`${id}-consentement`} text={f.consentement.contact} {lang} linkLabel={f.confidentialiteLien} prefix={site.libelles.voirLa} />
   <div>
     <button type="submit" class="btn btn--primary">
-      {f.boutons.contact}
+      <span class="btn__label">{f.boutons.contact}</span>
       <Icon name="arrow-right" />
     </button>
   </div>

@@ -131,6 +131,14 @@ formulaires:
     consentement: Please tick the box to continue.
     envoi: "Your message didn't go through. Please try again in a moment, or message us on WhatsApp."
     resume: "Please check the form:"
+    telephone: Please check the number, including the country code (+229 for Benin).
+    longueur: This text is too long. Please shorten it a little.
+    limite: Several forms were just sent from your connection. Please try again in a few minutes, or message us on WhatsApp.
+  # Page shown by form.php when the browser doesn't run JavaScript and something is missing
+  pageErreur:
+    titre: Your form wasn't sent.
+    texte: "Here's what needs fixing:"
+    retour: Back to the form
   champs:
     prenom:
       label: First name
@@ -221,6 +229,7 @@ formulaires:
   noteGuide: Sent by email as a PDF, in French.
 
 cookies:
+  aria: Cookies and analytics
   texte: With your consent, we measure visits to improve the site. Nothing is switched on until you choose.
   accepter: Accept
   refuser: Decline

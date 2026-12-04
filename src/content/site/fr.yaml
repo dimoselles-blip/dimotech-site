@@ -129,6 +129,14 @@ formulaires:
     consentement: Cochez la case pour continuer.
     envoi: L'envoi n'a pas abouti. Réessayez dans un instant, ou écrivez-nous sur WhatsApp.
     resume: "Le formulaire contient des erreurs :"
+    telephone: Vérifiez le numéro, avec l'indicatif du pays (+229 pour le Bénin).
+    longueur: Ce texte est trop long. Raccourcissez-le un peu.
+    limite: Plusieurs envois viennent d'être faits depuis votre connexion. Réessayez dans quelques minutes, ou écrivez-nous sur WhatsApp.
+  # Page affichée si le formulaire est envoyé sans JavaScript et qu'il manque quelque chose
+  pageErreur:
+    titre: Le formulaire n'est pas parti.
+    texte: "Voici ce qu'il faut corriger :"
+    retour: Revenir au formulaire
   champs:
     prenom:
       label: Prénom
@@ -218,6 +226,7 @@ formulaires:
   noteGuide: Le guide arrive par e-mail, en PDF.
 
 cookies:
+  aria: Cookies et mesure d'audience
   texte: Avec votre accord, nous mesurons la fréquentation du site pour l'améliorer. Rien n'est activé sans votre choix.
   accepter: Accepter
   refuser: Refuser

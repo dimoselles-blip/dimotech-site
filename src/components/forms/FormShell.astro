@@ -2,7 +2,9 @@
 /*
  * Enveloppe commune à tous les formulaires : champs cachés (langue,
  * page d'origine, type de formulaire), champ piège anti-spam et
- * message d'état. Fonctionne sans JavaScript (envoi POST classique).
+ * message d'état. Fonctionne sans JavaScript (envoi POST classique,
+ * validation du navigateur) ; avec JavaScript, src/scripts/forms.ts
+ * prend le relais : envoi sans rechargement, erreurs à côté des champs.
  */
 import type { Lang } from '~/i18n/routes';
 import type { SiteData } from '~/lib/content';
@@ -22,6 +24,11 @@ interface Props {
 const { type, lang, site, action, id, class: className, label } = Astro.props;
 const source = Astro.url.pathname;
 const f = site.formulaires;
+const messages = JSON.stringify({
+  ...f.erreurs,
+  envoiEnCours: f.envoiEnCours,
+  succes: f.succes,
+});
 ---
 
 <form
@@ -29,38 +36,60 @@ const f = site.formulaires;
   class:list={['form', className]}
   method="post"
   action={action}
-  novalidate
   data-form={type}
   aria-label={label}
-  data-msg-required={f.erreurs.requis}
-  data-msg-email={f.erreurs.email}
-  data-msg-choice={f.erreurs.choix}
-  data-msg-consent={f.erreurs.consentement}
-  data-msg-send={f.erreurs.envoi}
-  data-msg-summary={f.erreurs.resume}
-  data-msg-sending={f.envoiEnCours}
+  data-messages={messages}
 >
   <input type="hidden" name="formulaire" value={type} />
   <input type="hidden" name="langue" value={lang} />
   <input type="hidden" name="source" value={source} />
-  <input type="hidden" name="ts" value={Date.now().toString()} data-ts />
+  <input type="hidden" name="duree" value="" />
   <div class="hp" aria-hidden="true">
     <label for={`${id}-site`}>{site.libelles.champPiege}</label>
     <input type="text" id={`${id}-site`} name="site_web" tabindex="-1" autocomplete="off" />
   </div>
-  <div class="form__status" role="alert" aria-live="assertive" data-form-status hidden></div>
+  <div class="form__status" role="alert" data-form-status hidden></div>
   <slot />
 </form>
 
+<script>
+  import { initForms } from '~/scripts/forms';
+  initForms();
+</script>
+
 <style>
   .form__status {
-    display: flex;
-    gap: 0.625rem;
+    display: grid;
+    gap: 0.5rem;
     padding: 0.875rem 1rem;
     border: 1px solid var(--orange-300);
+    border-left-width: 3px;
     border-radius: var(--radius);
     color: var(--text);
     font-size: var(--fs-small);
     line-height: 1.5;
+  }
+
+  .form__status :global(ul) {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding-left: 1.1rem;
+    list-style: square;
+  }
+
+  .form__status :global(a) {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .form__status:global(.form__status--ok) {
+    border-color: var(--blue-300);
+  }
+
+  .form:global([aria-busy='true']) :global(button[type='submit']) {
+    cursor: progress;
+    opacity: 0.75;
   }
 </style>

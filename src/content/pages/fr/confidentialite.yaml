@@ -49,6 +49,14 @@ blocs:
 
       Chaque e-mail que nous envoyons contient un lien de désinscription.
 
+      Les demandes de contact et de partenariat nous parviennent aussi par e-mail, à l'adresse contact@dimotech.fr.
+
+  - titre: Sur notre hébergement
+    texte: |
+      Le site est hébergé par Hostinger. Si Brevo est momentanément indisponible, votre envoi y est gardé de côté, le temps que nous l'enregistrions nous-mêmes, puis il est effacé.
+
+      Pour limiter le spam, nous gardons aussi pendant un temps court une empreinte de votre adresse IP. Cette empreinte ne permet pas de retrouver l'adresse elle-même.
+
   - titre: Combien de temps nous les gardons
     texte: |
       Nous conservons vos données tant que vous restez inscrit à nos envois, et au plus trois ans après notre dernier échange. Vous pouvez demander leur suppression à tout moment.

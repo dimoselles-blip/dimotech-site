@@ -34,6 +34,10 @@ export function typo(input: string, lang: Lang): string {
     .replace(/(\d) (\d{3})(?!\d)/g, '$1\u202f$2');
 }
 
+const RAW_KEY = /^(lien|url|href|email|telephone|telephoneLien|whatsapp|id|cle|logo|photo|image|fichier)$/i;
+/** Valeur brute : un seul mot (adresse, identifiant) ou un numéro de téléphone. */
+const RAW_VALUE = /^(\S+|\+?[\d\s().-]+)$/;
+
 /** Applique `typo` à toutes les chaînes d'un objet (contenu chargé depuis YAML). */
 export function deepTypo<T>(data: T, lang: Lang): T {
   if (typeof data === 'string') return typo(data, lang) as T;
@@ -41,10 +45,10 @@ export function deepTypo<T>(data: T, lang: Lang): T {
   if (data && typeof data === 'object' && !(data instanceof Date)) {
     const out: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(data)) {
-      // On ne touche pas aux adresses, e-mails, numéros, identifiants.
-      out[k] = /^(lien|url|href|email|telephone|whatsapp|id|cle|logo|photo|image)$/i.test(k)
-        ? v
-        : deepTypo(v, lang);
+      // On ne touche pas aux adresses, e-mails, numéros, identifiants…
+      // (mais un message d'erreur rangé sous la clé « email » reste du texte).
+      const raw = RAW_KEY.test(k) && typeof v === 'string' && RAW_VALUE.test(v.trim());
+      out[k] = raw ? v : deepTypo(v, lang);
     }
     return out as T;
   }
