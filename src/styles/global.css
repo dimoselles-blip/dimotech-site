@@ -668,6 +668,7 @@ select.input {
 .choice__box {
   display: grid;
   grid-template-columns: auto 1fr;
+  align-content: start;
   gap: 0.25rem 0.875rem;
   height: 100%;
   padding: 1.125rem 1.125rem 1.25rem;

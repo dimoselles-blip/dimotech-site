@@ -1,0 +1,29 @@
+# ──────────────────────────────────────────────────────────────
+# Page Contact (français) : /contact/
+# Les coordonnées elles-mêmes (e-mail, téléphone, adresse) sont dans
+# src/content/reglages.yaml. Les champs du formulaire sont dans
+# src/content/site/fr.yaml (rubrique « formulaires »).
+# ──────────────────────────────────────────────────────────────
+page: contact
+
+seo:
+  titre: Contact — DIMO Tech, Cotonou
+  description: Écrivez à DIMO Tech pour un projet de conseil data et IA, une formation en entreprise, un outil numérique, une intervention de Morelle ATIN ou le SADIA.
+
+hero:
+  etiquette: Contact
+  titre: Parlons de votre projet.
+  texte: Décrivez votre besoin en quelques lignes. Nous revenons vers vous pour fixer un premier échange.
+
+formTitre: Votre demande
+
+direct:
+  titre: Nous joindre directement
+  texte: Vous préférez écrire ou appeler ?
+  whatsapp: WhatsApp
+  whatsappAide: Même numéro pour les appels et WhatsApp.
+  telephone: Téléphone
+  email: E-mail
+  adresse: Adresse
+  carte: Afficher la carte
+  carteNote: La carte est chargée depuis Google Maps, seulement si vous cliquez.

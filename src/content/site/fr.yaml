@@ -63,6 +63,8 @@ libelles:
   # Début du lien sous les cases de consentement : « Voir la politique de confidentialité »
   voirLa: Voir la
   champPiege: Ne pas remplir ce champ
+  # Titre du sommaire des pages légales
+  sommaire: Sur cette page
 
 piedDePage:
   accroche: Parlons de vos données.

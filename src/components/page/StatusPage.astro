@@ -1,0 +1,203 @@
+---
+/*
+ * Page courte de statut (Merci, 404) : grand titre, texte, liens utiles.
+ * Les messages « alternatifs » (un par formulaire sur la page Merci) sont
+ * rendus cachés ; un petit script affiche le bon selon l'adresse.
+ */
+import { ROUTES, type Lang, type RouteKey } from '~/i18n/routes';
+import Icon from '~/components/ui/Icon.astro';
+
+interface Message {
+  titre: string;
+  texte: string;
+}
+
+interface Props {
+  lang: Lang;
+  label: string;
+  message: Message;
+  /** Messages par variante, choisis par le paramètre d'adresse `param` */
+  variants?: Record<string, Message>;
+  param?: string;
+  linksTitle: string;
+  links: Array<{ label: string; cle: string }>;
+  code?: string;
+}
+
+const { lang, label, message, variants = {}, param = 'formulaire', linksTitle, links, code } = Astro.props;
+const href = (cle: string) => (cle in ROUTES ? ROUTES[cle as RouteKey][lang] : ROUTES.accueil[lang]);
+---
+
+<section class="status bg-grid" aria-labelledby="page-title">
+  <div class="container status__inner">
+    {code && <p class="status__code" aria-hidden="true">{code}</p>}
+    <div class="status__main" data-status={param}>
+      <p class="eyebrow mono status__eyebrow">
+        <span class="eyebrow__dot" aria-hidden="true"></span>
+        {label}
+      </p>
+      <div class="status__message" data-variant="">
+        <h1 class="h1 status__title" id="page-title">{message.titre}</h1>
+        <p class="lead status__text">{message.texte}</p>
+      </div>
+      {
+        Object.entries(variants).map(([key, m]) => (
+          <div class="status__message" data-variant={key} hidden>
+            <p class="h1 status__title">{m.titre}</p>
+            <p class="lead status__text">{m.texte}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <nav class="status__links" aria-labelledby="status-links-title">
+      <h2 class="mono status__links-title" id="status-links-title">{linksTitle}</h2>
+      <ul role="list">
+        {
+          links.map((l) => (
+            <li>
+              <a href={href(l.cle)} class="status__link">
+                <span>{l.label}</span>
+                <Icon name="arrow-right" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<script>
+  // Page Merci : affiche le message du formulaire envoyé (?formulaire=guide…).
+  document.querySelectorAll<HTMLElement>('[data-status]').forEach((box) => {
+    const key = new URLSearchParams(window.location.search).get(box.dataset.status ?? '');
+    if (!key) return;
+    const target = box.querySelector<HTMLElement>(`[data-variant="${CSS.escape(key)}"]`);
+    const fallback = box.querySelector<HTMLElement>('[data-variant=""]');
+    if (!target || !fallback) return;
+    // Le titre visible reste le h1 de la page
+    const h1 = fallback.querySelector('h1');
+    const title = target.querySelector('.status__title');
+    if (h1 && title) h1.textContent = title.textContent;
+    const text = fallback.querySelector('.status__text');
+    const newText = target.querySelector('.status__text');
+    if (text && newText) text.textContent = newText.textContent;
+  });
+</script>
+
+<style>
+  .status {
+    min-height: min(calc(100svh - 4rem), 46rem);
+    padding-top: calc(var(--header-h) + clamp(3rem, 2rem + 4vw, 6rem));
+    padding-bottom: clamp(4rem, 3rem + 4vw, 7rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .status__inner {
+    position: relative;
+    display: grid;
+    gap: 3.5rem var(--gap);
+    align-content: start;
+  }
+
+  .status__code {
+    font-family: var(--font-mono);
+    font-size: clamp(5rem, 3rem + 12vw, 14rem);
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--line-field);
+    user-select: none;
+  }
+
+  .status__main {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+  }
+
+  .status__eyebrow {
+    color: var(--text-2);
+  }
+
+  .status__message {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .status__message[hidden] {
+    display: none;
+  }
+
+  .status__title {
+    max-width: 16ch;
+  }
+
+  .status__text {
+    max-width: 36rem;
+  }
+
+  .status__links {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+
+  .status__links-title {
+    color: var(--text-3);
+    font-weight: 400;
+  }
+
+  .status__links ul {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .status__link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--fs-lead);
+    color: var(--text);
+    text-decoration: none;
+    transition:
+      color var(--dur-fast) ease,
+      padding var(--dur) var(--ease-out);
+  }
+
+  .status__link :global(.icon) {
+    color: var(--blue-300);
+    transition: transform var(--dur) var(--ease-out);
+  }
+
+  .status__link:hover {
+    color: var(--blue-300);
+  }
+
+  .status__link:hover :global(.icon) {
+    transform: translateX(4px);
+  }
+
+  @media (min-width: 64em) {
+    .status__inner {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: end;
+    }
+
+    .status__code {
+      grid-column: 1 / -1;
+    }
+
+    .status__main {
+      grid-column: 1 / span 7;
+    }
+
+    .status__links {
+      grid-column: 9 / span 4;
+    }
+  }
+</style>

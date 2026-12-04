@@ -1,0 +1,24 @@
+---
+import type { Lang } from '~/i18n/routes';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getPage } from '~/lib/content';
+import StatusPage from '~/components/page/StatusPage.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const page = await getPage('merci', lang === 'fr' ? 'merci' : 'thank-you', lang);
+---
+
+<BaseLayout {lang} title={page.seo.titre} description={page.seo.description} noindex footerCta={false}>
+  <StatusPage
+    {lang}
+    label={page.etiquette}
+    message={page.defaut}
+    variants={page.messages}
+    linksTitle={page.liensTitre}
+    links={page.liens}
+  />
+</BaseLayout>

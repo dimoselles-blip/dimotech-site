@@ -1,0 +1,43 @@
+# ──────────────────────────────────────────────────────────────
+# Page Merci (français) : /merci/
+# Affichée après l'envoi d'un formulaire. Le message dépend du
+# formulaire envoyé (adresse /merci/?formulaire=guide, contact…).
+# Cette page n'est pas indexée par les moteurs de recherche.
+# ──────────────────────────────────────────────────────────────
+page: merci
+
+seo:
+  titre: Merci — DIMO Tech
+  description: Votre envoi a bien été reçu.
+
+etiquette: Envoi confirmé
+
+# Message par défaut (si le type de formulaire n'est pas connu)
+defaut:
+  titre: C'est bien reçu.
+  texte: Merci pour votre message. Nous revenons vers vous dès que possible.
+
+messages:
+  guide:
+    titre: Le guide est en route.
+    texte: "Le guide « Débuter en Data Analyse » arrive dans votre boîte mail dans quelques minutes. Pensez à vérifier les spams et l'onglet Promotions."
+  contact:
+    titre: Votre demande est bien partie.
+    texte: "Nous lisons chaque demande et revenons vers vous par e-mail ou par téléphone pour fixer un premier échange. Une question urgente ? Écrivez-nous sur WhatsApp."
+  newsletter:
+    titre: Inscription confirmée.
+    texte: La prochaine lettre DIMO Tech arrivera dans votre boîte mail. Pensez à vérifier les spams si vous ne la voyez pas.
+  attente:
+    titre: Vous êtes sur la liste.
+    texte: Vous serez parmi les premiers informés des dates du SADIA 2027 et de l'ouverture des inscriptions.
+  partenaire:
+    titre: Merci pour votre intérêt pour le SADIA.
+    texte: Votre demande de partenariat est bien arrivée. L'équipe d'organisation revient vers vous pour en discuter.
+
+liensTitre: En attendant
+# « cle » : accueil, services, sadia, fondatrice, aPropos, contact…
+liens:
+  - label: Découvrir nos services
+    cle: services
+  - label: Voir le SADIA en images
+    cle: sadia

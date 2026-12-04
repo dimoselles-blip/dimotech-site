@@ -28,7 +28,7 @@ export const siteSchema = z.object({
   visionneuse: z.object({ aria: s, ouvrir: s, fermer: s, precedente: s, suivante: s }),
   faq: z.object({ etiquette: s }),
   /** Petits libellés réutilisés dans plusieurs composants */
-  libelles: z.object({ etape: s, logoAccueil: s, voirLa: s, champPiege: s }),
+  libelles: z.object({ etape: s, logoAccueil: s, voirLa: s, champPiege: s, sommaire: s }),
   piedDePage: z.object({
     accroche: s,
     texte: s,
@@ -253,9 +253,12 @@ const aPropos = z.object({
   seo,
   hero,
   histoire: z.object({ ...section, texte: s, legendePhoto: s }),
+  mission: z.object({ etiquette: s, texte: s }),
   entites: z.object({
     ...section,
-    items: z.array(z.object({ nom: s, texte: s, lien: s.default(''), bouton: s.default('') })),
+    items: z.array(
+      z.object({ nom: s, texte: s, lien: s.default(''), bouton: s.default(''), externe: z.boolean().default(false) }),
+    ),
   }),
   valeurs: z.object({ ...section, items: z.array(z.object({ titre: s, texte: s })) }),
   chiffres: z.object({ ...section, items: z.array(chiffre) }),
@@ -288,7 +291,9 @@ const contact = z.object({
     telephone: s,
     email: s,
     adresse: s,
+    /** Bouton qui charge la carte Google Maps (seulement si l'adresse est renseignée) */
     carte: s,
+    carteNote: s.default(''),
   }),
 });
 

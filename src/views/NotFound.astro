@@ -1,0 +1,24 @@
+---
+import type { Lang } from '~/i18n/routes';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getPage } from '~/lib/content';
+import StatusPage from '~/components/page/StatusPage.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const page = await getPage('erreur', '404', lang);
+---
+
+<BaseLayout {lang} title={page.seo.titre} description={page.seo.description} noindex footerCta={false}>
+  <StatusPage
+    {lang}
+    code="404"
+    label={page.etiquette}
+    message={{ titre: page.titre, texte: page.texte }}
+    linksTitle={page.liensTitre}
+    links={page.liens}
+  />
+</BaseLayout>

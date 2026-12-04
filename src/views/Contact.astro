@@ -1,0 +1,244 @@
+---
+import { ROUTES, type Lang } from '~/i18n/routes';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getPage, getReglages, getSite } from '~/lib/content';
+import { crumbsLd } from '~/lib/jsonld';
+import { isFilled } from '~/lib/text';
+import PageHeader from '~/components/page/PageHeader.astro';
+import ContactForm from '~/components/forms/ContactForm.astro';
+import Icon from '~/components/ui/Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const [page, site, reglages] = await Promise.all([getPage('contact', 'contact', lang), getSite(lang), getReglages()]);
+const c = reglages.contact;
+const d = page.direct;
+const hasAddress = isFilled(c.adresse);
+const mapQuery = hasAddress ? encodeURIComponent(`${c.adresse}, ${c.ville}`) : '';
+const mapLink = isFilled(c.carteLien) ? c.carteLien : hasAddress ? `https://www.google.com/maps/search/?api=1&query=${mapQuery}` : '';
+
+const siteUrl = Astro.site ?? new URL('https://dimotech.fr');
+const crumbs = [{ label: page.hero.etiquette }];
+const jsonLd = [
+  crumbsLd(siteUrl, { label: site.filAriane.accueil, href: ROUTES.accueil[lang] }, crumbs, ROUTES.contact[lang]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: page.seo.titre,
+    url: new URL(ROUTES.contact[lang], siteUrl).href,
+    about: { '@id': new URL('/#organisation', siteUrl).href },
+  },
+];
+---
+
+<BaseLayout {lang} title={page.seo.titre} description={page.seo.description} {jsonLd} footerCta={false}>
+  <PageHeader {lang} {site} {crumbs} label={page.hero.etiquette} title={page.hero.titre} text={page.hero.texte} class="contact-header" />
+
+  <section class="section contact" aria-label={page.formTitre}>
+    <div class="container contact__grid">
+      <div class="contact__form">
+        <h2 class="h3 contact__form-title">{page.formTitre}</h2>
+        <ContactForm {lang} {site} action={reglages.formulaire.action} label={page.formTitre} />
+      </div>
+
+      <aside class="contact__direct" aria-labelledby="direct-title">
+        <h2 class="h4" id="direct-title">{d.titre}</h2>
+        {isFilled(d.texte) && <p class="contact__intro">{d.texte}</p>}
+        <dl class="contact__list">
+          <div>
+            <dt class="mono">{d.whatsapp}</dt>
+            <dd>
+              <a href={c.whatsapp} class="contact__link" target="_blank" rel="noopener">
+                <Icon name="whatsapp" />
+                <span>{c.telephone}</span>
+                <span class="visually-hidden">({site.nouvelOnglet})</span>
+              </a>
+              {isFilled(d.whatsappAide) && <p class="contact__hint">{d.whatsappAide}</p>}
+            </dd>
+          </div>
+          <div>
+            <dt class="mono">{d.telephone}</dt>
+            <dd>
+              <a href={`tel:${c.telephoneLien}`} class="contact__link">
+                <Icon name="phone" />
+                <span>{c.telephone}</span>
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt class="mono">{d.email}</dt>
+            <dd>
+              <a href={`mailto:${c.email}`} class="contact__link">
+                <Icon name="envelope" />
+                <span>{c.email}</span>
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt class="mono">{d.adresse}</dt>
+            <dd>
+              <p class="contact__address">
+                <Icon name="map-pin" />
+                <span>
+                  {hasAddress && (
+                    <>
+                      {c.adresse}
+                      <br />
+                    </>
+                  )}
+                  {c.ville}
+                </span>
+              </p>
+            </dd>
+          </div>
+        </dl>
+
+        {
+          hasAddress && (
+            <div class="contact__map" data-map={`https://www.google.com/maps?q=${mapQuery}&output=embed`}>
+              <button type="button" class="btn contact__map-btn" data-map-load>
+                <Icon name="map-pin" />
+                {d.carte}
+              </button>
+              {isFilled(d.carteNote) && <p class="contact__hint">{d.carteNote}</p>}
+              {mapLink && (
+                <noscript>
+                  <a href={mapLink} target="_blank" rel="noopener">
+                    {d.carte}
+                  </a>
+                </noscript>
+              )}
+            </div>
+          )
+        }
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact__grid {
+    display: grid;
+    gap: 3.5rem var(--gap);
+  }
+
+  .contact__form {
+    display: grid;
+    gap: 2rem;
+    align-content: start;
+  }
+
+  .contact__direct {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .contact__intro {
+    color: var(--text-2);
+  }
+
+  .contact__list {
+    display: grid;
+    margin: 0.5rem 0 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .contact__list > div {
+    display: grid;
+    gap: 0.5rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .contact__list dt {
+    color: var(--text-3);
+  }
+
+  .contact__list dd {
+    margin: 0;
+  }
+
+  .contact__link,
+  .contact__address {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: var(--fs-lead);
+    line-height: 1.4;
+    color: var(--text);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .contact__link :global(.icon),
+  .contact__address :global(.icon) {
+    flex: none;
+    margin-top: 0.15em;
+    color: var(--blue-300);
+  }
+
+  .contact__link:hover span {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .contact__hint {
+    margin-top: 0.35rem;
+    padding-left: calc(1.25rem + 0.75rem);
+    color: var(--text-3);
+    font-size: var(--fs-small);
+  }
+
+  .contact__map {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: start;
+    margin-top: 0.5rem;
+  }
+
+  .contact__map .contact__hint {
+    padding-left: 0;
+  }
+
+  .contact__map :global(iframe) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+
+  @media (min-width: 64em) {
+    .contact__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .contact__form {
+      grid-column: 1 / span 7;
+    }
+
+    .contact__direct {
+      grid-column: 9 / span 4;
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+    }
+  }
+</style>
+
+<script>
+  // La carte Google Maps n'est chargée qu'au clic (pas de cookie tiers sans action).
+  document.querySelectorAll<HTMLElement>('[data-map]').forEach((box) => {
+    const btn = box.querySelector<HTMLButtonElement>('[data-map-load]');
+    btn?.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = box.dataset.map ?? '';
+      frame.title = btn.textContent?.trim() ?? '';
+      frame.loading = 'lazy';
+      frame.referrerPolicy = 'no-referrer-when-downgrade';
+      box.replaceChildren(frame);
+    });
+  });
+</script>

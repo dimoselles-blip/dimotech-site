@@ -1,0 +1,75 @@
+# ──────────────────────────────────────────────────────────────
+# Page Fondatrice (français) : /morelle-atin/
+# Écrite à la première personne : Morelle parle en « je ».
+# [À FAIRE VALIDER] Chaque ligne de cette page est à relire par Morelle.
+# Le portrait va dans assets/photos/morelle-atin-portrait.jpg.
+# ──────────────────────────────────────────────────────────────
+page: fondatrice
+
+seo:
+  titre: Morelle ATIN — Ingénieur Télécoms et TIC, Consultante Data & IA
+  description: Fondatrice de DIMO Group (DIMO Tech, DIMO Tech Academy) et du SADIA, Morelle ATIN accompagne les entreprises et forme les équipes à la data et à l'IA, à Cotonou.
+
+hero:
+  etiquette: Fondatrice
+  nom: Morelle ATIN
+  titre: Ingénieur Télécoms et TIC · Consultante Data & IA · Fondatrice de DIMO Group
+  intro: J'ai commencé ma carrière dans les télécoms, à configurer et mettre en service des réseaux. Aujourd'hui, j'aide les entreprises et les institutions à se servir de leurs données et de l'IA, et je forme celles et ceux qui veulent s'y mettre.
+
+parcours:
+  etiquette: Parcours
+  titre: Des réseaux télécoms à la data
+  etapes:
+    - repere: Formation
+      titre: Master en ingénierie des télécommunications
+    - repere: ≈ 8 ans
+      titre: Les réseaux télécoms
+      texte: J'ai travaillé environ huit ans sur la configuration et la mise en service de réseaux.
+    - repere: Ensuite
+      titre: Le passage à la data et à l'IA
+      texte: Je me suis tournée vers l'analyse de données et l'intelligence artificielle.
+    - repere: "2022"
+      titre: DIMO Tech et DIMO Tech Academy
+      texte: "Je crée deux structures complémentaires : l'une accompagne les entreprises, l'autre forme les particuliers."
+    - repere: "2026"
+      titre: Le premier SADIA
+      texte: J'organise la première édition du Sommet Africain de la Data et de l'Intelligence Artificielle, à Godomey.
+
+aujourdhui:
+  etiquette: Aujourd'hui
+  titre: Ce que je fais aujourd'hui
+  items:
+    - Je dirige DIMO Group et je pilote le comité d'organisation du SADIA.
+    - Je forme des équipes et des particuliers, et j'accompagne des entreprises en tant que consultante data et IA.
+    - Je suis membre d'Internet Society Bénin depuis 2018.
+    # [OPTIONNEL, À CONFIRMER] Retirez « [À CONFIRMER] » pour afficher cette ligne.
+    - "[À CONFIRMER] J'ai fondé Reelance, une plateforme de freelances en montage vidéo pour l'Afrique francophone."
+
+interventions:
+  etiquette: Interventions
+  titre: Prises de parole
+  items:
+    - date: Août 2026
+      titre: SADIA 2026
+      texte: Organisatrice du Sommet Africain de la Data et de l'Intelligence Artificielle, à Godomey.
+    - date: 30 octobre 2026
+      titre: BPIF
+      texte: "Modération du panel « Pourquoi garder le trafic local ? Performance, coûts et résilience de l'Internet béninois »."
+    - date: ""
+      titre: "[À COMPLÉTER : autres conférences et ateliers]"
+
+certifications:
+  etiquette: Certifications
+  titre: Certifications
+  items:
+    - Certificat Internet Society, 2026
+    - Formation de formateurs en réseaux communautaires sans fil
+    - "[À COMPLÉTER : autres certifications]"
+
+inviter:
+  titre: Vous organisez un événement ?
+  texte: "Conférence, panel, atelier, modération : écrivez-moi en quelques lignes, avec la date, le thème et le public attendu."
+  bouton: M'inviter à intervenir
+
+# Libellé du lien vers LinkedIn (l'adresse est dans src/content/reglages.yaml)
+linkedin: Me suivre sur LinkedIn

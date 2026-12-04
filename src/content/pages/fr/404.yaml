@@ -1,0 +1,23 @@
+# ──────────────────────────────────────────────────────────────
+# Page d'erreur 404 (français)
+# ──────────────────────────────────────────────────────────────
+page: erreur
+
+seo:
+  titre: Page introuvable — DIMO Tech
+  description: Cette page n'existe pas ou a été déplacée.
+
+etiquette: Erreur 404
+titre: Cette page n'existe pas, ou plus.
+texte: L'adresse a peut-être changé quand le site a été refait. Voici de quoi retrouver votre chemin.
+
+liensTitre: Pages utiles
+liens:
+  - label: Revenir à l'accueil
+    cle: accueil
+  - label: Voir les services
+    cle: services
+  - label: Découvrir le SADIA
+    cle: sadia
+  - label: Nous écrire
+    cle: contact

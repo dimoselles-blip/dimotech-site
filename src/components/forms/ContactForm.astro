@@ -1,0 +1,114 @@
+---
+/*
+ * Demande de contact / devis (liste Brevo « Prospects entreprises » + notification).
+ * Le sujet peut être prérempli par l'adresse : /contact/?sujet=formation
+ */
+import type { Lang } from '~/i18n/routes';
+import type { SiteData } from '~/lib/content';
+import Icon from '~/components/ui/Icon.astro';
+import FormShell from './FormShell.astro';
+import TextField from './TextField.astro';
+import Consent from './Consent.astro';
+
+interface Props {
+  lang: Lang;
+  site: SiteData;
+  action: string;
+  id?: string;
+  label: string;
+}
+
+const { lang, site, action, id = 'form-contact', label } = Astro.props;
+const f = site.formulaires;
+const ch = f.champs;
+const budget = f.options.budget ?? [];
+---
+
+<FormShell type="contact" {lang} {site} {action} {id} {label}>
+  <div class="form__row form__row--2">
+    <TextField id={`${id}-nom`} name="nom" label={ch.nomComplet!.label} required autocomplete="name" />
+    <TextField
+      id={`${id}-email`}
+      name="email"
+      type="email"
+      label={ch.email!.label}
+      placeholder={ch.email!.placeholder}
+      required
+      autocomplete="email"
+    />
+  </div>
+  <div class="form__row form__row--2">
+    <TextField
+      id={`${id}-entreprise`}
+      name="entreprise"
+      label={ch.entreprise!.label}
+      optionalLabel={f.facultatif}
+      autocomplete="organization"
+    />
+    <TextField
+      id={`${id}-fonction`}
+      name="fonction"
+      label={ch.fonction!.label}
+      optionalLabel={f.facultatif}
+      autocomplete="organization-title"
+    />
+  </div>
+  <div class="form__row form__row--2">
+    <TextField
+      id={`${id}-telephone`}
+      name="telephone"
+      type="tel"
+      label={ch.telephone!.label}
+      placeholder={ch.telephone!.placeholder}
+      required
+      autocomplete="tel"
+      inputmode="tel"
+    />
+    <TextField
+      id={`${id}-sujet`}
+      name="sujet"
+      type="select"
+      label={ch.sujet!.label}
+      options={f.options.sujet!}
+      required
+      class="contact-form__sujet"
+    />
+  </div>
+  {
+    budget.length > 0 && (
+      <TextField
+        id={`${id}-budget`}
+        name="budget"
+        type="select"
+        label={ch.budget!.label}
+        optionalLabel={f.facultatif}
+        options={budget}
+      />
+    )
+  }
+  <TextField
+    id={`${id}-message`}
+    name="message"
+    type="textarea"
+    label={ch.message!.label}
+    hint={ch.message!.aide}
+    required
+  />
+  <Consent id={`${id}-consentement`} text={f.consentement.contact} {lang} linkLabel={f.confidentialiteLien} prefix={site.libelles.voirLa} />
+  <div>
+    <button type="submit" class="btn btn--primary">
+      {f.boutons.contact}
+      <Icon name="arrow-right" />
+    </button>
+  </div>
+</FormShell>
+
+<script>
+  // Préremplit le sujet à partir de l'adresse (?sujet=formation).
+  const sujet = new URLSearchParams(window.location.search).get('sujet');
+  if (sujet) {
+    document.querySelectorAll<HTMLSelectElement>('.contact-form__sujet select').forEach((select) => {
+      if ([...select.options].some((o) => o.value === sujet)) select.value = sujet;
+    });
+  }
+</script>

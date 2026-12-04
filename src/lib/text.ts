@@ -97,14 +97,20 @@ function inline(input: string): string {
  * Texte long (pages légales, biographie) : une ligne vide sépare deux
  * paragraphes, une ligne qui commence par « - » devient un point de liste.
  * Gère aussi **gras** et [lien](https://…). Le reste est échappé.
+ * Les lignes qui contiennent un marqueur « [À COMPLÉTER…] » sont ignorées.
  */
 export function richBlocks(input: string): string {
   return input
     .trim()
     .split(/\n\s*\n/)
     .map((block) => {
-      const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
-      if (lines.length && lines.every((l) => l.startsWith('- '))) {
+      // Une ligne qui contient « [À COMPLÉTER…] » n'est pas affichée.
+      const lines = block
+        .split('\n')
+        .map((l) => l.trim())
+        .filter((l) => l && !MISSING.test(l));
+      if (!lines.length) return '';
+      if (lines.every((l) => l.startsWith('- '))) {
         return `<ul>${lines.map((l) => `<li>${inline(l.slice(2))}</li>`).join('')}</ul>`;
       }
       return `<p>${lines.map(inline).join('<br>')}</p>`;

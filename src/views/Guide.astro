@@ -1,0 +1,220 @@
+---
+/*
+ * Landing du guide gratuit : pas de menu, pas d'appel à l'action concurrent,
+ * seulement la promesse du guide et le formulaire.
+ */
+import { ROUTES, type Lang } from '~/i18n/routes';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getPage, getReglages, getSite } from '~/lib/content';
+import { isFilled } from '~/lib/text';
+import GuideCover from '~/components/GuideCover.astro';
+import GuideForm from '~/components/forms/GuideForm.astro';
+import Icon from '~/components/ui/Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const slug = lang === 'fr' ? 'guide-data' : 'data-guide';
+const [page, site, reglages] = await Promise.all([getPage('guide', slug, lang), getSite(lang), getReglages()]);
+const points = site.guide.points.filter(isFilled);
+const pourQui = page.pourQui.filter(isFilled);
+---
+
+<BaseLayout {lang} title={page.seo.titre} description={page.seo.description} minimal>
+  <section class="guide-page bg-grid" aria-labelledby="page-title">
+    <div class="container guide-page__grid">
+      <div class="guide-page__intro">
+        <a href={ROUTES.accueil[lang]} class="mono guide-page__back">
+          <Icon name="arrow-left" size={16} />
+          {page.retour}
+        </a>
+        <p class="eyebrow mono guide-page__eyebrow">
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          {page.hero.etiquette}
+        </p>
+        <h1 class="h1 guide-page__title" id="page-title">{page.hero.titre}</h1>
+        <p class="lead guide-page__text">{page.hero.texte}</p>
+      </div>
+
+      <div class="guide-page__panel">
+        <GuideForm {lang} {site} action={reglages.formulaire.action} id="form-guide" />
+      </div>
+
+      <div class="guide-page__details">
+        <div class="guide-page__cover">
+          <GuideCover {site} eager />
+        </div>
+        <div class="guide-page__lists">
+          {
+            points.length > 0 && (
+              <div class="guide-page__block">
+                <h2 class="mono guide-page__subtitle">{page.apprendreTitre}</h2>
+                <ul role="list" class="guide-page__list">
+                  {points.map((p) => (
+                    <li>
+                      <Icon name="check" size={18} class="guide-page__icon" />
+                      <span>{p}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
+          {
+            pourQui.length > 0 && (
+              <div class="guide-page__block">
+                <h2 class="mono guide-page__subtitle">{page.pourQuiTitre}</h2>
+                <ul role="list" class="guide-page__list">
+                  {pourQui.map((p) => (
+                    <li>
+                      <Icon name="arrow-right" size={18} class="guide-page__icon" />
+                      <span>{p}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .guide-page {
+    padding-top: calc(var(--header-h) + clamp(1.5rem, 1rem + 2vw, 3rem));
+    padding-bottom: clamp(4rem, 3rem + 4vw, 7rem);
+  }
+
+  .guide-page__grid {
+    display: grid;
+    gap: 2.5rem var(--gap);
+    grid-template-areas:
+      'intro'
+      'panel'
+      'details';
+  }
+
+  .guide-page__intro {
+    grid-area: intro;
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+
+  .guide-page__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+    color: var(--text-3);
+    text-decoration: none;
+    transition: color var(--dur-fast) ease;
+  }
+
+  .guide-page__back:hover {
+    color: var(--text);
+  }
+
+  .guide-page__eyebrow {
+    color: var(--text-2);
+  }
+
+  .guide-page__title {
+    max-width: 12ch;
+  }
+
+  .guide-page__text {
+    max-width: 36rem;
+  }
+
+  .guide-page__panel {
+    grid-area: panel;
+    padding: clamp(1.5rem, 1rem + 2vw, 3rem);
+    border: 1px solid var(--line);
+    background: var(--ink-900);
+    border-radius: var(--radius);
+  }
+
+  .guide-page__details {
+    grid-area: details;
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .guide-page__cover {
+    max-width: 15rem;
+  }
+
+  .guide-page__lists {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .guide-page__block {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .guide-page__subtitle {
+    color: var(--text-3);
+    font-weight: 400;
+  }
+
+  .guide-page__list {
+    display: grid;
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .guide-page__list li {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--text-2);
+  }
+
+  .guide-page__list :global(.guide-page__icon) {
+    margin-top: 0.2em;
+    color: var(--blue-300);
+  }
+
+  @media (min-width: 48em) {
+    .guide-page__details {
+      grid-template-columns: 13rem minmax(0, 1fr);
+      gap: var(--gap);
+    }
+  }
+
+  @media (min-width: 64em) {
+    .guide-page__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-areas: none;
+      row-gap: clamp(3rem, 2rem + 3vw, 5rem);
+      align-items: start;
+    }
+
+    .guide-page__intro {
+      grid-column: 1 / span 6;
+      grid-row: 1;
+    }
+
+    .guide-page__details {
+      grid-column: 1 / span 6;
+      grid-row: 2;
+    }
+
+    .guide-page__panel {
+      grid-column: 8 / span 5;
+      grid-row: 1 / span 2;
+      position: sticky;
+      top: calc(var(--header-h) + 1.5rem);
+    }
+  }
+</style>

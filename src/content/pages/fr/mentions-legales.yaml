@@ -1,0 +1,58 @@
+# ──────────────────────────────────────────────────────────────
+# Mentions légales (français) : /mentions-legales/
+# [À FAIRE VALIDER] Texte à relire par Morelle (et idéalement par un juriste).
+#
+# Mise en forme des textes :
+#   - une ligne vide sépare deux paragraphes ;
+#   - une ligne qui commence par « - » devient un point de liste ;
+#   - **texte** met en gras ; [texte](https://adresse) crée un lien.
+# Une ligne qui contient « [À COMPLÉTER] » n'est pas affichée.
+# ──────────────────────────────────────────────────────────────
+page: simple
+
+seo:
+  titre: Mentions légales — DIMO Tech
+  description: Éditeur, hébergeur et conditions d'utilisation du site dimotech.fr.
+
+etiquette: Informations légales
+titre: Mentions légales
+miseAJour: Mise à jour en décembre 2026
+
+blocs:
+  - titre: Éditeur du site
+    texte: |
+      Le site dimotech.fr est édité par :
+
+      - **Société :** DIMO Group SARL
+      - **Siège :** [À COMPLÉTER : adresse du siège]
+      - **Ville :** Cotonou, Bénin
+      - **RCCM :** [À COMPLÉTER : numéro RCCM]
+      - **IFU :** [À COMPLÉTER : numéro IFU]
+      - **Directrice de la publication :** Morelle ATIN
+      - **E-mail :** [contact@dimotech.fr](mailto:contact@dimotech.fr)
+      - **Téléphone :** [+229 01 43 37 36 86](tel:+2290143373686)
+
+  # [À FAIRE VALIDER] Coordonnées de l'hébergeur à vérifier sur hostinger.com
+  - titre: Hébergement
+    texte: |
+      Le site est hébergé par Hostinger International Ltd, 61 Lordou Vironos Street, 6023 Larnaca, Chypre.
+
+      Les formulaires du site sont traités par un petit script installé chez cet hébergeur, puis enregistrés dans Brevo. Le détail figure dans la [politique de confidentialité](/confidentialite/).
+
+  - titre: Propriété intellectuelle
+    texte: |
+      Les textes, logos et marques présents sur ce site (DIMO Tech, DIMO Tech Academy, SADIA) appartiennent à DIMO Group SARL. Toute reproduction, même partielle, demande une autorisation écrite préalable.
+
+      Les photos du SADIA 2026 sont l'œuvre de @emmanueldiazwinsou et ne peuvent pas être réutilisées sans son accord.
+
+  - titre: Liens vers d'autres sites
+    texte: |
+      Le site contient des liens vers d'autres sites, comme la plateforme de DIMO Tech Academy ou les réseaux sociaux. DIMO Group SARL n'est pas responsable de leur contenu.
+
+  - titre: Données personnelles
+    texte: |
+      L'usage des informations que vous nous transmettez est expliqué dans la [politique de confidentialité](/confidentialite/).
+
+  - titre: Contact
+    texte: |
+      Pour toute question sur ce site, écrivez à [contact@dimotech.fr](mailto:contact@dimotech.fr).

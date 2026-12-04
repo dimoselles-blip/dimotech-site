@@ -1,0 +1,472 @@
+---
+import { Picture } from 'astro:assets';
+import { ROUTES, contactUrl, type Lang } from '~/i18n/routes';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getPage, getReglages, getSite } from '~/lib/content';
+import { crumbsLd } from '~/lib/jsonld';
+import { image } from '~/lib/images';
+import { isFilled } from '~/lib/text';
+import PageHeader from '~/components/page/PageHeader.astro';
+import CtaBand from '~/components/page/CtaBand.astro';
+import Motion from '~/components/Motion.astro';
+import Icon from '~/components/ui/Icon.astro';
+import SectionLabel from '~/components/ui/SectionLabel.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const [page, site, reglages] = await Promise.all([getPage('fondatrice', 'morelle-atin', lang), getSite(lang), getReglages()]);
+
+const siteUrl = Astro.site ?? new URL('https://dimotech.fr');
+const portrait = image('photos/morelle-atin-portrait');
+const linkedin = isFilled(reglages.linkedinMorelle) ? reglages.linkedinMorelle : '';
+const invite = contactUrl(lang, 'intervention');
+const roles = page.hero.titre.split('·').map((r) => r.trim()).filter(Boolean);
+
+// Les lignes « [À COMPLÉTER] » ou « [À CONFIRMER] » restent dans le fichier mais ne s'affichent pas.
+const aujourdhui = page.aujourdhui.items.filter(isFilled);
+const interventions = page.interventions.items.filter((i) => isFilled(i.titre));
+const certifications = page.certifications.items.filter(isFilled);
+
+const crumbs = [{ label: page.hero.nom }];
+const jsonLd = [
+  crumbsLd(siteUrl, { label: site.filAriane.accueil, href: ROUTES.accueil[lang] }, crumbs, ROUTES.fondatrice[lang]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': new URL('/morelle-atin/#personne', siteUrl).href,
+    name: 'Morelle ATIN',
+    jobTitle: roles,
+    description: page.seo.description,
+    url: new URL(ROUTES.fondatrice[lang], siteUrl).href,
+    ...(portrait ? { image: new URL(portrait.meta.src, siteUrl).href } : {}),
+    worksFor: { '@id': new URL('/#organisation', siteUrl).href, '@type': 'Organization', name: 'DIMO Tech' },
+    memberOf: { '@type': 'Organization', name: 'Internet Society Bénin' },
+    knowsAbout: ['Data', 'Intelligence artificielle', 'Télécommunications'],
+    ...(linkedin ? { sameAs: [linkedin] } : {}),
+  },
+];
+
+let n = 0;
+const num = () => ++n;
+const nParcours = num();
+const nAujourdhui = aujourdhui.length ? num() : 0;
+const nInterventions = interventions.length ? num() : 0;
+const nCertifs = certifications.length ? num() : 0;
+---
+
+<BaseLayout {lang} title={page.seo.titre} description={page.seo.description} {jsonLd} footerCta={false}>
+  <PageHeader {lang} {site} {crumbs} label={page.hero.etiquette} title={page.hero.nom} text={page.hero.intro} class="founder-header">
+    <Fragment slot="actions">
+      <a href={invite} class="btn btn--primary">
+        {page.inviter.bouton}
+        <Icon name="arrow-right" />
+      </a>
+      {
+        linkedin && (
+          <a href={linkedin} class="btn" target="_blank" rel="noopener">
+            <Icon name="linkedin" />
+            {page.linkedin}
+            <span class="visually-hidden">({site.nouvelOnglet})</span>
+          </a>
+        )
+      }
+    </Fragment>
+    <Fragment slot="aside">
+      <div class:list={['founder-id', { 'founder-id--photo': portrait }]}>
+        {
+          portrait && (
+            <div class="photo founder-id__photo">
+              <Picture
+                src={portrait.meta}
+                formats={['avif', 'webp']}
+                widths={[360, 540, 720]}
+                sizes="(min-width: 64em) 30vw, 80vw"
+                alt={`${page.hero.nom}, ${page.hero.titre}`}
+                loading="eager"
+                fetchpriority="high"
+              />
+            </div>
+          )
+        }
+        <ul role="list" class="founder-id__roles mono">
+          {roles.map((r) => <li>{r}</li>)}
+        </ul>
+      </div>
+    </Fragment>
+  </PageHeader>
+
+  <!-- Parcours : frise chronologique -->
+  <section class="section timeline" aria-labelledby="parcours-title">
+    <div class="container">
+      <div class="timeline__head">
+        <SectionLabel num={nParcours} text={page.parcours.etiquette} />
+        <h2 class="h2" id="parcours-title" data-reveal="lines">{page.parcours.titre}</h2>
+      </div>
+      <ol role="list" class="timeline__list" style={`--steps:${page.parcours.etapes.length}`}>
+        {
+          page.parcours.etapes.map((e) => (
+            <li class="timeline__item" data-reveal>
+              <p class="mono timeline__mark">{e.repere}</p>
+              <span class="timeline__dot" aria-hidden="true" />
+              <h3 class="h4 timeline__title">{e.titre}</h3>
+              {isFilled(e.texte) && <p class="timeline__text">{e.texte}</p>}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  {
+    aujourdhui.length > 0 && (
+      <section class="section section--rule today" aria-labelledby="aujourdhui-title">
+        <div class="container today__inner">
+          <div class="today__head">
+            <SectionLabel num={nAujourdhui} text={page.aujourdhui.etiquette} />
+            <h2 class="h2" id="aujourdhui-title" data-reveal="lines">
+              {page.aujourdhui.titre}
+            </h2>
+            {isFilled(page.aujourdhui.texte) && <p class="prose">{page.aujourdhui.texte}</p>}
+          </div>
+          <ul role="list" class="today__list" data-reveal>
+            {aujourdhui.map((item) => (
+              <li>
+                <Icon name="arrow-right" class="today__icon" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    interventions.length > 0 && (
+      <section class="section section--rule talks" aria-labelledby="interventions-title">
+        <div class="container">
+          <div class="talks__head">
+            <SectionLabel num={nInterventions} text={page.interventions.etiquette} />
+            <h2 class="h2" id="interventions-title" data-reveal="lines">
+              {page.interventions.titre}
+            </h2>
+          </div>
+          <ul role="list" class="talks__list">
+            {interventions.map((t) => (
+              <li class="talks__item" data-reveal>
+                <p class="mono talks__date">{t.date}</p>
+                <h3 class="h4 talks__title">{t.titre}</h3>
+                {isFilled(t.texte) && <p class="talks__text">{t.texte}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    certifications.length > 0 && (
+      <section class="section section--tight section--rule certs" aria-labelledby="certifications-title">
+        <div class="container certs__inner">
+          <div class="certs__head">
+            <SectionLabel num={nCertifs} text={page.certifications.etiquette} />
+            <h2 class="h3" id="certifications-title">
+              {page.certifications.titre}
+            </h2>
+          </div>
+          <ul role="list" class="certs__list" data-reveal>
+            {certifications.map((c) => (
+              <li>{c}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand {site} {reglages} title={page.inviter.titre} text={page.inviter.texte} button={page.inviter.bouton} href={invite} />
+  <Motion />
+</BaseLayout>
+
+<style>
+  /* Colonne d'identité dans l'en-tête */
+  .founder-id {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .founder-id__photo {
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius);
+  }
+
+  .founder-id__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+
+  .founder-id__roles {
+    display: grid;
+    margin: 0;
+    border-top: 1px solid var(--line);
+    color: var(--text-2);
+  }
+
+  .founder-id__roles li {
+    display: flex;
+    gap: 0.75rem;
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .founder-id__roles li::before {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-top: 0.45em;
+    border-radius: 50%;
+    border: 1px solid var(--blue-300);
+  }
+
+  .founder-id__roles li:last-child::before {
+    background: var(--orange);
+    border-color: var(--orange);
+  }
+
+  /* Frise : verticale sur mobile, horizontale à partir de 64em */
+  .timeline__head {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: clamp(2.5rem, 2rem + 3vw, 5rem);
+    max-width: 44rem;
+  }
+
+  .timeline__list {
+    position: relative;
+    display: grid;
+    gap: 2.25rem;
+    margin: 0;
+    padding-left: 2rem;
+  }
+
+  .timeline__list::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .timeline__item {
+    position: relative;
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+
+  .timeline__dot {
+    position: absolute;
+    left: -2rem;
+    top: 0.3rem;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ink-900);
+    border: 1px solid var(--blue-300);
+  }
+
+  .timeline__item:last-child .timeline__dot {
+    background: var(--orange);
+    border-color: var(--orange);
+  }
+
+  .timeline__mark {
+    color: var(--orange-300);
+  }
+
+  .timeline__text {
+    color: var(--text-2);
+    max-width: 30rem;
+  }
+
+  @media (min-width: 64em) {
+    .timeline__list {
+      grid-template-columns: repeat(var(--steps, 5), minmax(0, 1fr));
+      gap: 0 var(--gap);
+      padding-left: 0;
+    }
+
+    .timeline__list::before {
+      left: 0;
+      right: 0;
+      top: 2.6rem;
+      bottom: auto;
+      width: auto;
+      height: 1px;
+    }
+
+    .timeline__item {
+      grid-template-rows: 2rem auto auto 1fr;
+      gap: 0;
+    }
+
+    .timeline__mark {
+      align-self: start;
+    }
+
+    .timeline__dot {
+      position: relative;
+      left: 0;
+      top: 0;
+      margin-top: 0.35rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .timeline__text {
+      margin-top: 0.75rem;
+      font-size: var(--fs-small);
+    }
+  }
+
+  /* Aujourd'hui */
+  .today__inner {
+    display: grid;
+    gap: 2.5rem var(--gap);
+  }
+
+  .today__head {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .today__list {
+    display: grid;
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .today__list li {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+  }
+
+  .today__list :global(.today__icon) {
+    margin-top: 0.3em;
+    color: var(--blue-300);
+  }
+
+  @media (min-width: 64em) {
+    .today__inner {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .today__head {
+      grid-column: 1 / span 5;
+    }
+
+    .today__list {
+      grid-column: 7 / span 6;
+    }
+  }
+
+  /* Interventions */
+  .talks__head {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  }
+
+  .talks__list {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .talks__item {
+    display: grid;
+    gap: 0.5rem 1rem;
+    padding-block: clamp(1.25rem, 1rem + 1vw, 2rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .talks__date {
+    color: var(--orange-300);
+  }
+
+  .talks__text {
+    color: var(--text-2);
+    max-width: 40rem;
+  }
+
+  @media (min-width: 64em) {
+    .talks__item {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gap);
+      align-items: baseline;
+    }
+
+    .talks__date {
+      grid-column: 1 / span 2;
+    }
+
+    .talks__title {
+      grid-column: 3 / span 4;
+    }
+
+    .talks__text {
+      grid-column: 7 / span 6;
+    }
+  }
+
+  /* Certifications */
+  .certs__inner {
+    display: grid;
+    gap: 1.5rem var(--gap);
+  }
+
+  .certs__head {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+
+  .certs__list {
+    display: grid;
+    margin: 0;
+    border-top: 1px solid var(--line);
+    color: var(--text-2);
+  }
+
+  .certs__list li {
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  @media (min-width: 64em) {
+    .certs__inner {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .certs__head {
+      grid-column: 1 / span 5;
+    }
+
+    .certs__list {
+      grid-column: 7 / span 6;
+    }
+  }
+</style>

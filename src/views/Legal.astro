@@ -1,0 +1,191 @@
+---
+/* Pages de texte (mentions légales, confidentialité) : sommaire + blocs. */
+import { ROUTES, type Lang } from '~/i18n/routes';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getPage, getSite } from '~/lib/content';
+import { crumbsLd } from '~/lib/jsonld';
+import { isFilled, richBlocks } from '~/lib/text';
+import PageHeader from '~/components/page/PageHeader.astro';
+
+interface Props {
+  lang: Lang;
+  slug: string;
+  route: 'mentions' | 'confidentialite';
+}
+
+const { lang, slug, route } = Astro.props;
+const [page, site] = await Promise.all([getPage('simple', slug, lang), getSite(lang)]);
+const blocs = page.blocs
+  .map((b, i) => ({ ...b, id: `section-${i + 1}`, html: richBlocks(b.texte) }))
+  .filter((b) => b.html.trim() !== '');
+
+const siteUrl = Astro.site ?? new URL('https://dimotech.fr');
+const crumbs = [{ label: page.titre }];
+const jsonLd = [crumbsLd(siteUrl, { label: site.filAriane.accueil, href: ROUTES.accueil[lang] }, crumbs, ROUTES[route][lang])];
+---
+
+<BaseLayout {lang} title={page.seo.titre} description={page.seo.description} {jsonLd}>
+  <PageHeader {lang} {site} {crumbs} label={page.etiquette} title={page.titre} text={isFilled(page.intro) ? page.intro : undefined} layout="wide">
+    {
+      isFilled(page.miseAJour) && (
+        <Fragment slot="actions">
+          <p class="mono legal__date">{page.miseAJour}</p>
+        </Fragment>
+      )
+    }
+  </PageHeader>
+
+  <section class="section legal">
+    <div class="container legal__inner">
+      <nav class="legal__toc" aria-labelledby="toc-title">
+        <p class="mono legal__toc-title" id="toc-title">{site.libelles.sommaire}</p>
+        <ol role="list">
+          {
+            blocs.map((b, i) => (
+              <li>
+                <a href={`#${b.id}`}>
+                  <span class="mono" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span>{b.titre}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+
+      <div class="legal__body">
+        {
+          blocs.map((b, i) => (
+            <section class="legal__block" id={b.id} aria-labelledby={`${b.id}-title`}>
+              <p class="mono legal__num" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </p>
+              <h2 class="h3" id={`${b.id}-title`}>
+                {b.titre}
+              </h2>
+              <div class="prose legal__text" set:html={b.html} />
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal__date {
+    color: var(--text-3);
+  }
+
+  .legal__inner {
+    display: grid;
+    gap: 3rem var(--gap);
+  }
+
+  .legal__toc {
+    display: none;
+  }
+
+  .legal__body {
+    display: grid;
+  }
+
+  .legal__block {
+    display: grid;
+    gap: 1rem;
+    padding-block: clamp(2rem, 1.5rem + 1.5vw, 3rem);
+    border-top: 1px solid var(--line);
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+
+  .legal__block:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .legal__num {
+    color: var(--orange-300);
+  }
+
+  .legal__text {
+    max-width: 42rem;
+  }
+
+  .legal__text :global(ul) {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .legal__text :global(li) {
+    position: relative;
+    padding-left: 1.25rem;
+  }
+
+  .legal__text :global(li)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.75em;
+    width: 0.5rem;
+    height: 1px;
+    background: var(--blue-300);
+  }
+
+  .legal__text :global(a) {
+    color: var(--text);
+    text-underline-offset: 0.2em;
+  }
+
+  @media (min-width: 64em) {
+    .legal__inner {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .legal__toc {
+      display: grid;
+      gap: 1rem;
+      grid-column: 1 / span 4;
+      position: sticky;
+      top: calc(var(--header-h) + 2rem);
+      align-self: start;
+    }
+
+    .legal__toc-title {
+      color: var(--text-3);
+    }
+
+    .legal__toc ol {
+      margin: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .legal__toc a {
+      display: grid;
+      grid-template-columns: 2rem minmax(0, 1fr);
+      gap: 0.5rem;
+      padding-block: 0.7rem;
+      border-bottom: 1px solid var(--line);
+      color: var(--text-2);
+      font-size: var(--fs-small);
+      text-decoration: none;
+      transition: color var(--dur-fast) ease;
+    }
+
+    .legal__toc a:hover {
+      color: var(--text);
+    }
+
+    .legal__toc a .mono {
+      color: var(--text-3);
+    }
+
+    .legal__body {
+      grid-column: 6 / span 7;
+    }
+  }
+</style>

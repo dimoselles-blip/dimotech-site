@@ -1,0 +1,81 @@
+# ──────────────────────────────────────────────────────────────
+# Politique de confidentialité (français) : /confidentialite/
+# [À FAIRE VALIDER] Texte à relire par Morelle, et idéalement par un juriste,
+# en particulier la durée de conservation et les transferts hors du Bénin.
+#
+# Mise en forme : voir l'en-tête de mentions-legales.yaml.
+# ──────────────────────────────────────────────────────────────
+page: simple
+
+seo:
+  titre: Politique de confidentialité — DIMO Tech
+  description: Comment DIMO Tech utilise et protège les informations que vous transmettez par les formulaires du site, et comment exercer vos droits.
+
+etiquette: Vos données
+titre: Politique de confidentialité
+intro: "Cette page explique, simplement, ce que nous faisons des informations que vous nous confiez sur dimotech.fr. Elle s'inscrit dans le cadre de la loi n° 2017-20 du 20 avril 2018 portant Code du numérique en République du Bénin."
+miseAJour: Mise à jour en décembre 2026
+
+blocs:
+  - titre: Qui est responsable de vos données ?
+    texte: |
+      DIMO Group SARL, qui exploite la marque DIMO Tech, à Cotonou (Bénin).
+
+      Pour toute question sur vos données : [contact@dimotech.fr](mailto:contact@dimotech.fr).
+
+  - titre: Ce que nous collectons
+    texte: |
+      Uniquement ce que vous saisissez dans nos formulaires :
+
+      - **Guide gratuit :** prénom, e-mail, profil, objectif, et numéro WhatsApp si vous le donnez.
+      - **Contact et devis :** nom, e-mail, téléphone, sujet et message ; entreprise, fonction et budget si vous les indiquez.
+      - **SADIA :** prénom, nom, e-mail, organisation et profil pour la liste d'attente ; coordonnées de votre organisation pour une demande de partenariat.
+      - **Lettre d'information :** votre adresse e-mail.
+
+      Nous enregistrons aussi la page d'où vous avez envoyé le formulaire et la langue du site, pour savoir ce qui vous intéresse.
+
+  - titre: Pourquoi nous les utilisons
+    texte: |
+      - Vous envoyer le guide demandé, puis des contenus liés à l'objectif que vous avez choisi.
+      - Répondre à votre demande de contact ou de devis.
+      - Vous tenir informé du SADIA, si vous vous êtes inscrit sur la liste d'attente ou proposé un partenariat.
+      - Vous envoyer la lettre DIMO Tech, si vous vous y êtes inscrit.
+
+      Chaque formulaire demande votre accord, par une case à cocher. Nous ne vendons ni ne louons vos données.
+
+  - titre: Brevo, notre outil d'envoi d'e-mails
+    texte: |
+      Les informations des formulaires sont enregistrées dans Brevo, un service d'e-mailing édité par une société française. Brevo héberge ces données dans l'Union européenne et agit uniquement pour notre compte.
+
+      Chaque e-mail que nous envoyons contient un lien de désinscription.
+
+  - titre: Combien de temps nous les gardons
+    texte: |
+      Nous conservons vos données tant que vous restez inscrit à nos envois, et au plus trois ans après notre dernier échange. Vous pouvez demander leur suppression à tout moment.
+
+  - titre: Qui peut les voir
+    texte: |
+      Seule l'équipe de DIMO Tech, et Brevo pour l'envoi des e-mails. Pour une demande de partenariat SADIA, les membres du comité d'organisation peuvent aussi en prendre connaissance.
+
+  - titre: Vos droits
+    texte: |
+      Vous pouvez à tout moment :
+
+      - savoir quelles informations nous détenons sur vous ;
+      - les faire corriger ;
+      - vous opposer à leur utilisation ;
+      - demander leur suppression.
+
+      Écrivez-nous à [contact@dimotech.fr](mailto:contact@dimotech.fr). Si notre réponse ne vous satisfait pas, vous pouvez saisir l'Autorité de Protection des Données à caractère Personnel du Bénin ([APDP](https://apdp.bj)).
+
+  - titre: Cookies et mesure d'audience
+    texte: |
+      Le site ne dépose aucun cookie publicitaire ou de mesure d'audience sans votre accord.
+
+      Lorsque nous mesurons la fréquentation du site (Google Analytics) ou l'efficacité de nos publicités (pixel Meta), un bandeau vous demande d'abord votre choix. Vous pouvez ensuite le modifier avec le lien « Gérer les cookies », en bas de chaque page.
+
+      La carte Google Maps de la page Contact n'est chargée que si vous cliquez pour l'afficher.
+
+  - titre: Modifications
+    texte: |
+      Nous pouvons mettre à jour cette page, par exemple si nous ajoutons un outil. La date de la dernière mise à jour figure en haut de la page.

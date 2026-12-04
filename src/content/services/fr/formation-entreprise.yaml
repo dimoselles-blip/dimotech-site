@@ -7,7 +7,7 @@ cle: formation
 ordre: 2
 titre: Formation en entreprise
 resume: Des formations pratiques pour vos équipes, dont « L'IA au bureau », une journée pour bien utiliser l'IA dans le travail de tous les jours.
-motsCles: [L'IA au bureau, Data, Power BI, IA, Agents IA, Sur mesure]
+motsCles: [L'IA au bureau, Data, Power BI, IA, Agents IA, Vos cas réels]
 
 seo:
   titre: Formation en entreprise — L'IA au bureau, data, Power BI | DIMO Tech
@@ -100,7 +100,7 @@ faq:
     - question: Quels outils d'IA utilisez-vous pendant la formation ?
       reponse: "Les outils grand public, comme ChatGPT, ou ceux que votre entreprise utilise déjà. L'important est la méthode : elle reste valable quel que soit l'outil."
     - question: Peut-on adapter le contenu à notre secteur ?
-      reponse: "Oui, c'est le principe des formations sur mesure : les exemples et les exercices viennent de votre activité."
+      reponse: "Oui, c'est le principe : les exemples et les exercices viennent de votre activité."
     - question: Combien coûte une formation ?
       reponse: Chaque formation fait l'objet d'un devis, selon le nombre de participants, la durée et les options retenues.
 

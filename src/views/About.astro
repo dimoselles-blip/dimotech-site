@@ -1,0 +1,424 @@
+---
+import { Picture } from 'astro:assets';
+import { ROUTES, type Lang } from '~/i18n/routes';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getClients, getPage, getPartenaires, getSite } from '~/lib/content';
+import { crumbsLd } from '~/lib/jsonld';
+import { image } from '~/lib/images';
+import { logoAcademy, logoDimoTech } from '~/lib/brand';
+import { isFilled, richBlocks } from '~/lib/text';
+import PageHeader from '~/components/page/PageHeader.astro';
+import Photo from '~/components/page/Photo.astro';
+import Figures from '~/components/page/Figures.astro';
+import LogoGrid from '~/components/page/LogoGrid.astro';
+import Motion from '~/components/Motion.astro';
+import Icon from '~/components/ui/Icon.astro';
+import SectionLabel from '~/components/ui/SectionLabel.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const slug = lang === 'fr' ? 'a-propos' : 'about';
+const [page, site, partenaires, clients] = await Promise.all([
+  getPage('aPropos', slug, lang),
+  getSite(lang),
+  getPartenaires(),
+  getClients(),
+]);
+
+const siteUrl = Astro.site ?? new URL('https://dimotech.fr');
+const crumbs = [{ label: page.hero.etiquette }];
+const jsonLd = [crumbsLd(siteUrl, { label: site.filAriane.accueil, href: ROUTES.accueil[lang] }, crumbs, ROUTES.aPropos[lang])];
+
+const logos = [...partenaires, ...clients];
+const portrait = image('photos/morelle-atin-portrait');
+// Un logo par entité, dans l'ordre du fichier de contenu
+const entityLogos = [logoDimoTech(), logoAcademy()];
+
+let n = 0;
+const num = () => ++n;
+const nHistoire = num();
+const nEntites = num();
+const nValeurs = num();
+const nChiffres = num();
+const nPartenaires = logos.length ? num() : 0;
+---
+
+<BaseLayout {lang} title={page.seo.titre} description={page.seo.description} {jsonLd}>
+  <PageHeader {lang} {site} {crumbs} label={page.hero.etiquette} title={page.hero.titre} text={page.hero.texte} layout="wide" />
+
+  <!-- Histoire -->
+  <section class="section story" aria-labelledby="histoire-title">
+    <div class="container story__inner">
+      <div class="story__head">
+        <SectionLabel num={nHistoire} text={page.histoire.etiquette} />
+        <h2 class="h2" id="histoire-title" data-reveal="lines">{page.histoire.titre}</h2>
+      </div>
+      <div class="prose story__text" data-reveal set:html={richBlocks(page.histoire.texte)} />
+      <Photo
+        {lang}
+        name="sadia-2026-scene-duo-intervenantes"
+        caption={page.histoire.legendePhoto}
+        sizes="(min-width: 64em) 58vw, 92vw"
+        class="story__photo"
+      />
+    </div>
+  </section>
+
+  <!-- Mission -->
+  <section class="section section--rule mission bg-grid" aria-labelledby="mission-title">
+    <div class="container">
+      <p class="eyebrow mono mission__label" id="mission-title">
+        <span class="eyebrow__dot" aria-hidden="true"></span>
+        {page.mission.etiquette}
+      </p>
+      <p class="h2 mission__text" data-reveal="lines">{page.mission.texte}</p>
+    </div>
+  </section>
+
+  <!-- Les deux entités -->
+  <section class="section section--rule entities" aria-labelledby="entites-title">
+    <div class="container">
+      <div class="entities__head">
+        <SectionLabel num={nEntites} text={page.entites.etiquette} />
+        <h2 class="h2" id="entites-title" data-reveal="lines">{page.entites.titre}</h2>
+      </div>
+      <div class="entities__grid">
+        {
+          page.entites.items.map((e, i) => {
+            const logo = entityLogos[i];
+            const h = i === 0 ? 36 : 88;
+            return (
+              <article class="entity" data-reveal>
+                {logo && (
+                  <img
+                    src={logo.meta.src}
+                    width={Math.round((logo.meta.width / logo.meta.height) * h)}
+                    height={h}
+                    alt=""
+                    class="entity__logo"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+                <h3 class="h3 entity__name">{e.nom}</h3>
+                <p class="entity__text">{e.texte}</p>
+                {isFilled(e.lien) && isFilled(e.bouton) && (
+                  <a
+                    href={e.lien}
+                    class="link-arrow entity__link"
+                    {...(e.externe ? { target: '_blank', rel: 'noopener' } : {})}
+                  >
+                    {e.bouton}
+                    <Icon name={e.externe ? 'arrow-up-right' : 'arrow-right'} />
+                    {e.externe && <span class="visually-hidden">({site.nouvelOnglet})</span>}
+                  </a>
+                )}
+              </article>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Valeurs -->
+  <section class="section section--rule values" aria-labelledby="valeurs-title">
+    <div class="container">
+      <div class="values__head">
+        <SectionLabel num={nValeurs} text={page.valeurs.etiquette} />
+        <h2 class="h2" id="valeurs-title" data-reveal="lines">{page.valeurs.titre}</h2>
+      </div>
+      <ol role="list" class="values__list">
+        {
+          page.valeurs.items.map((v, i) => (
+            <li class="values__item" data-reveal>
+              <span class="mono values__num" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <h3 class="h3 values__title">{v.titre}</h3>
+              <p class="values__text">{v.texte}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Chiffres -->
+  <section class="section section--rule" aria-labelledby="chiffres-title">
+    <div class="container about-figures">
+      <SectionLabel num={nChiffres} text={page.chiffres.etiquette} />
+      <h2 class="h2" id="chiffres-title" data-reveal="lines">{page.chiffres.titre}</h2>
+      <Figures items={page.chiffres.items} />
+    </div>
+  </section>
+
+  {
+    logos.length > 0 && (
+      <section class="section section--rule" aria-labelledby="partenaires-title">
+        <div class="container about-partners">
+          <SectionLabel num={nPartenaires} text={page.partenaires.etiquette} />
+          <h2 class="h2" id="partenaires-title" data-reveal="lines">
+            {page.partenaires.titre}
+          </h2>
+          <LogoGrid {logos} newTab={site.nouvelOnglet} />
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Vers la page Fondatrice -->
+  <section class:list={['section section--rule founder-link', { 'founder-link--photo': portrait }]} aria-labelledby="fondatrice-title">
+    <div class="container founder-link__inner">
+      {
+        portrait && (
+          <div class="photo founder-link__photo" data-reveal="image">
+            <Picture
+              src={portrait.meta}
+              formats={['avif', 'webp']}
+              widths={[320, 480, 640]}
+              sizes="(min-width: 64em) 25vw, 60vw"
+              alt="Morelle ATIN"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        )
+      }
+      <h2 class="h1 founder-link__title" id="fondatrice-title" data-reveal="lines">{page.fondatrice.titre}</h2>
+      <div class="founder-link__side" data-reveal>
+        <p class="lead">{page.fondatrice.texte}</p>
+        <a href={ROUTES.fondatrice[lang]} class="btn btn--primary">
+          {page.fondatrice.bouton}
+          <Icon name="arrow-right" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Motion />
+</BaseLayout>
+
+<style>
+  /* Histoire */
+  .story__inner {
+    display: grid;
+    gap: 2.5rem var(--gap);
+  }
+
+  .story__head {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .story__text {
+    max-width: 38rem;
+  }
+
+  @media (min-width: 64em) {
+    .story__inner {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      row-gap: clamp(3rem, 2rem + 3vw, 5rem);
+    }
+
+    .story__head {
+      grid-column: 1 / span 5;
+    }
+
+    .story__text {
+      grid-column: 7 / span 6;
+    }
+
+    :global(.story__photo) {
+      grid-column: 1 / span 8;
+    }
+  }
+
+  /* Mission */
+  .mission__label {
+    color: var(--text-2);
+    margin-bottom: 1.75rem;
+  }
+
+  .mission__text {
+    max-width: 26ch;
+    font-weight: 500;
+  }
+
+  /* Entités */
+  .entities__head {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  }
+
+  .entities__grid {
+    display: grid;
+    border-top: 1px solid var(--line);
+  }
+
+  .entity {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    justify-items: start;
+    padding-block: clamp(2rem, 1.5rem + 2vw, 3rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .entity__logo {
+    height: auto;
+    max-height: 88px;
+    width: auto;
+    margin-bottom: 0.75rem;
+  }
+
+  .entity__text {
+    color: var(--text-2);
+    max-width: 34rem;
+  }
+
+  .entity__link {
+    margin-top: 0.5rem;
+  }
+
+  @media (min-width: 48em) {
+    .entities__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .entity {
+      padding-right: clamp(1.5rem, 1rem + 2vw, 3rem);
+      border-bottom: 0;
+    }
+
+    .entity + .entity {
+      padding-left: clamp(1.5rem, 1rem + 2vw, 3rem);
+      border-left: 1px solid var(--line);
+    }
+  }
+
+  /* Valeurs */
+  .values__head {
+    display: grid;
+    gap: 1.25rem;
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  }
+
+  .values__list {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .values__item {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 0.75rem 1rem;
+    padding-block: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .values__num {
+    padding-top: 0.55em;
+    color: var(--orange-300);
+  }
+
+  .values__text {
+    grid-column: 2;
+    color: var(--text-2);
+    max-width: 38rem;
+  }
+
+  @media (min-width: 64em) {
+    .values__item {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gap);
+      align-items: baseline;
+    }
+
+    .values__num {
+      grid-column: 1;
+    }
+
+    .values__title {
+      grid-column: 2 / span 4;
+    }
+
+    .values__text {
+      grid-column: 7 / span 6;
+    }
+  }
+
+  /* Chiffres, partenaires */
+  .about-figures,
+  .about-partners {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .about-figures :global(.figures),
+  .about-partners :global(.logo-grid) {
+    margin-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+  }
+
+  /* Lien vers la page Fondatrice */
+  .founder-link__inner {
+    display: grid;
+    gap: 2rem var(--gap);
+  }
+
+  .founder-link__photo {
+    aspect-ratio: 4 / 5;
+    max-width: 16rem;
+    border-radius: var(--radius);
+  }
+
+  .founder-link__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+
+  .founder-link__title {
+    max-width: 14ch;
+  }
+
+  .founder-link__side {
+    display: grid;
+    gap: 1.75rem;
+    align-content: end;
+    justify-items: start;
+  }
+
+  .founder-link__side .lead {
+    max-width: 34rem;
+  }
+
+  @media (min-width: 64em) {
+    .founder-link__inner {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      align-items: end;
+    }
+
+    .founder-link__title {
+      grid-column: 1 / span 6;
+    }
+
+    .founder-link__side {
+      grid-column: 8 / span 5;
+    }
+
+    .founder-link--photo .founder-link__photo {
+      grid-column: 1 / span 3;
+    }
+
+    .founder-link--photo .founder-link__title {
+      grid-column: 4 / span 4;
+    }
+  }
+</style>

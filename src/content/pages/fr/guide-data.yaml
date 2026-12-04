@@ -1,0 +1,31 @@
+# ──────────────────────────────────────────────────────────────
+# Page Guide gratuit (français) : /guide-data/
+# Page « sans distraction » : pas de menu, seulement le formulaire.
+# Le titre du guide, son résumé et les points du sommaire sont dans
+# src/content/site/fr.yaml (rubrique « guide »), car ils servent aussi
+# sur l'accueil et en fin des pages Services.
+# La couverture : déposez l'image dans assets/guide/guide-couverture.jpg
+# (sinon une couverture sobre est dessinée automatiquement).
+# ──────────────────────────────────────────────────────────────
+page: guide
+
+seo:
+  titre: Guide gratuit « Débuter en Data Analyse » — DIMO Tech
+  description: Recevez gratuitement le guide PDF « Débuter en Data Analyse » de DIMO Tech, pour comprendre ce que les données peuvent faire pour vous et par où commencer.
+
+hero:
+  etiquette: Guide gratuit · PDF
+  titre: Débuter en Data Analyse
+  texte: "Un guide gratuit pour comprendre ce que l'analyse de données peut faire pour vous, et par où commencer. Indiquez votre objectif : nous vous enverrons ensuite des contenus qui vous correspondent."
+
+apprendreTitre: Ce que vous allez apprendre
+
+# [À FAIRE VALIDER]
+pourQuiTitre: Pour qui ?
+pourQui:
+  - Vous êtes étudiant ou jeune diplômé, et vous vous demandez si la data est faite pour vous.
+  - Vous travaillez déjà avec des tableaux Excel et vous voulez en tirer davantage.
+  - Vous dirigez une entreprise et vous voulez comprendre ce que vos données peuvent vous apprendre.
+
+# Petit lien de retour, en haut de la page
+retour: Revenir au site
