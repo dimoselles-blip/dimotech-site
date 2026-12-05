@@ -242,6 +242,18 @@ button {
   font-weight: 500;
 }
 
+/* Liens dans un texte : soulignés, pas seulement colorés (WCAG 1.4.1) */
+.prose a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.prose a:hover {
+  text-decoration-thickness: 2px;
+}
+
 .small {
   font-size: var(--fs-small);
   line-height: 1.5;
@@ -384,10 +396,18 @@ button {
   letter-spacing: -0.005em;
   text-align: left;
   white-space: nowrap;
+  max-width: 100%;
   transition:
     background-color var(--dur-fast) var(--ease-out),
     border-color var(--dur-fast) var(--ease-out),
     color var(--dur-fast) var(--ease-out);
+}
+
+/* Très petits écrans (320 px, zoom 400 %) : un libellé long passe à la ligne. */
+@media (max-width: 22.5em) {
+  .btn {
+    white-space: normal;
+  }
 }
 
 .btn:hover {
@@ -482,6 +502,9 @@ button {
 .form {
   display: grid;
   gap: 1.5rem;
+  /* Les champs se placent selon la largeur du formulaire, pas celle de l'écran :
+     un formulaire dans une colonne étroite reste sur une seule colonne. */
+  container-type: inline-size;
 }
 
 .form__row {
@@ -489,9 +512,26 @@ button {
   gap: 1.5rem;
 }
 
-@media (min-width: 40em) {
+@container (min-width: 26rem) {
   .form__row--2 {
     grid-template-columns: 1fr 1fr;
+  }
+
+  /* Deux champs côte à côte restent alignés, même si un libellé passe sur
+     deux lignes : libellé, champ et message d'erreur partagent les mêmes rangées. */
+  @supports (grid-template-rows: subgrid) {
+    .form__row--2 {
+      row-gap: 0.5rem;
+    }
+
+    .form__row--2 > .field:not(:has(.field__hint)) {
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+    }
+
+    .form__row--2 > .field > .field__label {
+      align-self: end;
+    }
   }
 }
 
@@ -517,7 +557,7 @@ button {
 
 .field__opt {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: var(--fs-mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-3);
@@ -653,7 +693,7 @@ select.input {
   gap: 0.75rem;
 }
 
-@media (min-width: 40em) {
+@container (min-width: 30rem) {
   .choices {
     grid-template-columns: 1fr 1fr;
   }

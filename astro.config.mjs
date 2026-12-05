@@ -11,6 +11,9 @@ export default defineConfig({
   trailingSlash: 'always',
   build: {
     format: 'directory',
+    // Les styles (7 à 10 Ko compressés par page) sont intégrés au HTML :
+    // la page s'affiche sans attendre de fichier CSS, ce qui compte en 3G/4G.
+    inlineStylesheets: 'always',
   },
   i18n: {
     defaultLocale: 'fr',

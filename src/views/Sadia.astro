@@ -12,6 +12,7 @@ import {
   photoAlt,
 } from '~/lib/content';
 import { logoSadia } from '~/lib/brand';
+import { logoImage } from '~/lib/logo-image';
 import { image, imagesNamed, type AssetImage } from '~/lib/images';
 import { crumbsLd } from '~/lib/jsonld';
 import { formatDate, isFilled, richBlocks } from '~/lib/text';
@@ -45,6 +46,7 @@ const action = reglages.formulaire.action;
 const siteUrl = Astro.site ?? new URL('https://dimotech.fr');
 const logo = logoSadia();
 const logoH = 96;
+const logoImg = logo ? await logoImage(logo, logoH) : undefined;
 
 /* Photos : la plénière en tête, le duo dans « Le sommet », les photos de
    gala dans leur bloc, toutes les autres (dont le buffet) dans la galerie. */
@@ -75,6 +77,19 @@ const extra = imagesNamed('sadia-2026')
 const galerie = await Promise.all(
   [...known, ...extra].map(async (g) => ({ img: g.img!, span: g.span, alt: await photoAlt(g.img!.name, lang) })),
 );
+/* Sur mobile et tablette, la galerie a 2 colonnes : les grandes photos prennent
+   toute la largeur. Une petite photo qui resterait seule sur sa ligne (la dernière,
+   ou celle qui précède une grande) prend aussi toute la largeur. */
+let col = 0;
+const galerieLarge = galerie.map((g, i) => {
+  let large = g.span >= 5;
+  if (!large && col === 0) {
+    const next = galerie[i + 1];
+    large = !next || next.span >= 5;
+  }
+  col = large ? 0 : (col + 1) % 2;
+  return large;
+});
 const galaPhotos = await Promise.all(gala.map(async (img) => ({ img, alt: await photoAlt(img.name, lang) })));
 
 const edition = isFilled(page.hero.edition) ? page.hero.edition : page.hero.editionVide;
@@ -146,11 +161,12 @@ const jours = [...new Set(programme.map((p) => p.jour.toISOString().slice(0, 10)
     <Fragment slot="aside">
       <div class="sadia-header__aside">
         {
-          logo && (
+          logoImg && (
             <img
-              src={logo.meta.src}
-              width={Math.round((logo.meta.width / logo.meta.height) * logoH)}
-              height={logoH}
+              src={logoImg.src}
+              srcset={logoImg.srcset}
+              width={logoImg.width}
+              height={logoImg.height}
               alt="SADIA"
               class="sadia-header__logo"
               fetchpriority="high"
@@ -173,7 +189,7 @@ const jours = [...new Set(programme.map((p) => p.jour.toISOString().slice(0, 10)
           <Picture
             src={hero.meta}
             formats={['avif', 'webp']}
-            widths={[640, 960, 1280, 1600, 2000]}
+            widths={[640, 800, 960, 1280, 1600, 2000]}
             sizes="(min-width: 90rem) 1280px, 92vw"
             alt={heroAlt}
             loading="eager"
@@ -232,12 +248,12 @@ const jours = [...new Set(programme.map((p) => p.jour.toISOString().slice(0, 10)
           </div>
           <ul role="list" class="gallery__grid">
             {galerie.map((g, i) => (
-              <li class="gallery__item" style={`--span:${g.span}`} data-reveal>
+              <li class:list={['gallery__item', { 'gallery__item--large': galerieLarge[i] }]} style={`--span:${g.span}`} data-reveal>
                 <LightboxPhoto
                   img={g.img}
                   alt={g.alt}
                   openLabel={site.visionneuse.ouvrir}
-                  sizes={`(min-width: 64em) ${Math.round((g.span / 12) * 100)}vw, ${g.span >= 6 ? 92 : 46}vw`}
+                  sizes={`(min-width: 64em) ${Math.round((g.span / 12) * 100)}vw, ${galerieLarge[i] ? 92 : 46}vw`}
                 />
                 <p class="mono gallery__num" aria-hidden="true">
                   {String(i + 1).padStart(2, '0')}
@@ -441,7 +457,7 @@ const jours = [...new Set(programme.map((p) => p.jour.toISOString().slice(0, 10)
     <div class="container organizer__inner">
       <p class="mono organizer__label">{page.organisation.texte}</p>
       <a href={ROUTES.accueil[lang]} class="organizer__logo" aria-label="DIMO Tech">
-        <Logo height={40} />
+        <Logo height={40} loading="lazy" />
       </a>
       <a href={ROUTES.aPropos[lang]} class="link-arrow organizer__link">
         {page.organisation.lien}
@@ -630,9 +646,7 @@ const jours = [...new Set(programme.map((p) => p.jour.toISOString().slice(0, 10)
     grid-column: span 1;
   }
 
-  .gallery__item[style*='--span:7'],
-  .gallery__item[style*='--span:6'],
-  .gallery__item[style*='--span:5'] {
+  .gallery__item--large {
     grid-column: span 2;
   }
 

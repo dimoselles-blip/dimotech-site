@@ -28,6 +28,10 @@ async function init() {
   document.querySelectorAll<HTMLElement>('[data-reveal="lines"]').forEach((el) => {
     SplitText.create(el, {
       type: 'lines',
+      // Titres : SplitText leur donne un aria-label (texte lu d'un seul tenant).
+      // Paragraphes : aria-label y est interdit ; découpé en lignes, le texte
+      // reste lisible tel quel par les lecteurs d'écran.
+      aria: /^H[1-6]$/.test(el.tagName) ? 'auto' : 'none',
       mask: 'lines',
       autoSplit: true,
       linesClass: 'split-line',

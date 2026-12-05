@@ -2,6 +2,7 @@
 import { ACADEMY_URL, type Lang } from '~/i18n/routes';
 import type { PageOf } from '~/lib/content';
 import { logoAcademy } from '~/lib/brand';
+import { logoImage } from '~/lib/logo-image';
 import Icon from '~/components/ui/Icon.astro';
 
 interface Props {
@@ -13,6 +14,7 @@ interface Props {
 const { lang, content, newTab } = Astro.props;
 const logo = logoAcademy();
 const H = 84;
+const img = logo ? await logoImage(logo, H) : undefined;
 ---
 
 <section class="academy" aria-labelledby="academy-title">
@@ -20,12 +22,13 @@ const H = 84;
     <div class="academy__id">
       <p class="mono academy__label">{content.etiquette}</p>
       {
-        logo ? (
+        img ? (
           <h2 id="academy-title">
             <img
-              src={logo.meta.src}
-              width={Math.round((logo.meta.width / logo.meta.height) * H)}
-              height={H}
+              src={img.src}
+              srcset={img.srcset}
+              width={img.width}
+              height={img.height}
               alt={content.nom}
               loading="lazy"
               decoding="async"

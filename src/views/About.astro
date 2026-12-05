@@ -6,6 +6,7 @@ import { getClients, getPage, getPartenaires, getSite } from '~/lib/content';
 import { crumbsLd } from '~/lib/jsonld';
 import { image } from '~/lib/images';
 import { logoAcademy, logoDimoTech } from '~/lib/brand';
+import { logoImage } from '~/lib/logo-image';
 import { isFilled, richBlocks } from '~/lib/text';
 import PageHeader from '~/components/page/PageHeader.astro';
 import Photo from '~/components/page/Photo.astro';
@@ -34,7 +35,9 @@ const jsonLd = [crumbsLd(siteUrl, { label: site.filAriane.accueil, href: ROUTES.
 const logos = [...partenaires, ...clients];
 const portrait = image('photos/morelle-atin-portrait');
 // Un logo par entité, dans l'ordre du fichier de contenu
-const entityLogos = [logoDimoTech(), logoAcademy()];
+const entityLogos = await Promise.all(
+  [logoDimoTech(), logoAcademy()].map((l, i) => (l ? logoImage(l, i === 0 ? 36 : 88) : undefined)),
+);
 
 let n = 0;
 const num = () => ++n;
@@ -88,14 +91,14 @@ const nPartenaires = logos.length ? num() : 0;
         {
           page.entites.items.map((e, i) => {
             const logo = entityLogos[i];
-            const h = i === 0 ? 36 : 88;
             return (
               <article class="entity" data-reveal>
                 {logo && (
                   <img
-                    src={logo.meta.src}
-                    width={Math.round((logo.meta.width / logo.meta.height) * h)}
-                    height={h}
+                    src={logo.src}
+                    srcset={logo.srcset}
+                    width={logo.width}
+                    height={logo.height}
                     alt=""
                     class="entity__logo"
                     loading="lazy"

@@ -42,7 +42,7 @@ const c = reglages.contact;
 <header class:list={['site-header', { 'site-header--minimal': minimal }]} data-header>
   <div class="container site-header__inner">
     <a href={homeHref} class="site-header__brand" aria-label={`${site.nomSite} — ${site.libelles.logoAccueil}`}>
-      <Logo height={32} />
+      <Logo height={32} priority />
     </a>
 
     <nav class="site-nav" aria-label={site.menu.navAria}>
@@ -102,7 +102,7 @@ const c = reglages.contact;
   <div class="menu__inner">
     <div class="container menu__top">
       <a href={homeHref} class="site-header__brand" aria-label={site.nomSite}>
-        <Logo height={30} />
+        <Logo height={32} />
       </a>
       <button type="button" class="burger burger--close" data-menu-close aria-label={site.menu.fermerAria} autofocus>
         <span class="burger__label mono" aria-hidden="true">{site.menu.fermer}</span>
@@ -302,6 +302,8 @@ const c = reglages.contact;
   .lang-switch a {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-width: 1.75rem;
     min-height: 44px;
     color: var(--text-2);
     transition: color var(--dur-fast);

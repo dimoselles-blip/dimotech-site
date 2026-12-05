@@ -1,25 +1,33 @@
 ---
 import { logoDimoTech } from '~/lib/brand';
+import { logoImage } from '~/lib/logo-image';
 
 interface Props {
   class?: string;
   height?: number;
+  /** « lazy » pour un logo situé bas dans la page (pied de page). */
+  loading?: 'eager' | 'lazy';
+  /** Logo de l'en-tête : premier élément affiché sur mobile, chargé en priorité. */
+  priority?: boolean;
 }
-const { class: className, height = 32 } = Astro.props;
+const { class: className, height = 32, loading, priority = false } = Astro.props;
 const logo = logoDimoTech();
-const width = logo ? Math.round((logo.meta.width / logo.meta.height) * height) : 0;
+const img = logo ? await logoImage(logo, height) : undefined;
 ---
 
 {
-  logo ? (
+  img ? (
     <img
-      src={logo.meta.src}
-      width={width}
-      height={height}
+      src={img.src}
+      srcset={img.srcset}
+      width={img.width}
+      height={img.height}
       alt="DIMO Tech"
       class:list={['logo', className]}
       style={`--h:${height}px`}
       decoding="async"
+      loading={loading}
+      fetchpriority={priority ? 'high' : undefined}
     />
   ) : (
     <span class:list={['wordmark', className]} style={`--h:${height}px`}>

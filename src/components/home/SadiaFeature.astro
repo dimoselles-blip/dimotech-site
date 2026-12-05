@@ -3,6 +3,7 @@ import { Picture } from 'astro:assets';
 import { ROUTES, type Lang } from '~/i18n/routes';
 import { photoAlt, type PageOf } from '~/lib/content';
 import { logoSadia } from '~/lib/brand';
+import { logoImage } from '~/lib/logo-image';
 import { image, imagesNamed } from '~/lib/images';
 import { isFilled } from '~/lib/text';
 import { networkSvg } from '~/lib/network';
@@ -17,6 +18,7 @@ interface Props {
 
 const { lang, num, content } = Astro.props;
 const logo = logoSadia();
+const logoImg = logo ? await logoImage(logo, 72) : undefined;
 // Photo principale : la plénière (voir assets/README.md), sinon la première photo du sommet hors gala.
 const photo =
   image('photos/sadia-2026-scene-pleniere') ?? imagesNamed('sadia-2026').find((p) => !p.name.includes('gala') && !p.isSvg);
@@ -54,11 +56,12 @@ const next = isFilled(content.prochaineEdition) ? content.prochaineEdition : con
         )
       }
       {
-        logo && (
+        logoImg && (
           <img
-            src={logo.meta.src}
-            width={Math.round((logo.meta.width / logo.meta.height) * 72)}
-            height={72}
+            src={logoImg.src}
+            srcset={logoImg.srcset}
+            width={logoImg.width}
+            height={logoImg.height}
             alt="SADIA"
             class="sadia-feature__logo"
             loading="lazy"

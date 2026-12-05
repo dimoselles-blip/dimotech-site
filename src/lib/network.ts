@@ -58,23 +58,46 @@ export function makeLinks(points: NetPoint[], maxDist: number): Array<[number, n
   return links;
 }
 
-/** Image fixe du motif, en SVG (mobile, mouvement réduit, et avant le canvas). */
+/**
+ * Image fixe du motif, en SVG (mobile, mouvement réduit, et avant le canvas).
+ * Pour garder le HTML léger, les traits sont regroupés en quelques tracés
+ * (un par niveau d'opacité) et les points dessinés comme des traits de
+ * longueur nulle à bouts ronds ; coordonnées arrondies au pixel.
+ */
 export function networkSvg(opts: NetworkOptions & { maxDist: number }): string {
   const pts = makePoints(opts);
   const links = makeLinks(pts, opts.maxDist);
-  const f = (n: number) => Math.round(n * 10) / 10;
-  const lines = links
-    .map(
-      ([i, j, w]) =>
-        `<line x1="${f(pts[i]!.x)}" y1="${f(pts[i]!.y)}" x2="${f(pts[j]!.x)}" y2="${f(pts[j]!.y)}" stroke-opacity="${(w * 0.5).toFixed(2)}"/>`,
-    )
+  const r = (n: number) => Math.round(n);
+
+  // Traits : opacité arrondie au 0,05 le plus proche.
+  const byOpacity = new Map<string, string[]>();
+  for (const [i, j, w] of links) {
+    const op = (Math.round(w * 0.5 * 20) / 20).toFixed(2);
+    if (op === '0.00') continue;
+    const a = pts[i]!;
+    const b = pts[j]!;
+    const seg = `M${r(a.x)} ${r(a.y)} ${r(b.x)} ${r(b.y)}`;
+    byOpacity.set(op, [...(byOpacity.get(op) ?? []), seg]);
+  }
+  const lines = [...byOpacity]
+    .map(([op, segs]) => `<path stroke-opacity="${op}" d="${segs.join('')}"/>`)
     .join('');
-  const dots = pts
-    .map((p) => {
-      const fill = p.kind === 'accent' ? '#E9573C' : p.kind === 'node' ? '#4C9BFF' : '#A3B0C6';
-      const op = p.kind === 'dot' ? 0.55 : 0.9;
-      return `<circle cx="${f(p.x)}" cy="${f(p.y)}" r="${p.r}" fill="${fill}" fill-opacity="${op}"/>`;
+
+  // Points : un tracé par type (couleur, opacité, taille).
+  const styles = {
+    dot: { color: '#A3B0C6', op: 0.55 },
+    node: { color: '#4C9BFF', op: 0.9 },
+    accent: { color: '#E9573C', op: 0.9 },
+  } as const;
+  const dots = (Object.keys(styles) as Array<keyof typeof styles>)
+    .map((kind) => {
+      const group = pts.filter((p) => p.kind === kind);
+      if (!group.length) return '';
+      const { color, op } = styles[kind];
+      const d = group.map((p) => `M${r(p.x)} ${r(p.y)}h0`).join('');
+      return `<path stroke="${color}" stroke-opacity="${op}" stroke-width="${group[0]!.r * 2}" d="${d}"/>`;
     })
     .join('');
-  return `<g stroke="#4C9BFF" stroke-width="0.6">${lines}</g><g>${dots}</g>`;
+
+  return `<g fill="none" stroke="#4C9BFF" stroke-width="0.6">${lines}</g><g fill="none" stroke-linecap="round">${dots}</g>`;
 }

@@ -28,7 +28,7 @@ const full = await getImage({ src: img.meta, width: Math.min(1800, img.meta.widt
   data-h={full.attributes.height}
 >
   <span class="photo lb-photo__frame" style={`aspect-ratio:${img.meta.width / img.meta.height}`}>
-    <Picture src={img.meta} formats={['avif', 'webp']} widths={[400, 640, 960, 1280]} {sizes} {alt} loading="lazy" decoding="async" />
+    <Picture src={img.meta} formats={['avif', 'webp']} widths={[400, 640, 800, 960, 1280]} {sizes} {alt} loading="lazy" decoding="async" />
   </span>
   <span class="lb-photo__zoom" aria-hidden="true">
     <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6V2h4M14 10v4h-4M10 2h4v4M6 14H2v-4"></path></svg>

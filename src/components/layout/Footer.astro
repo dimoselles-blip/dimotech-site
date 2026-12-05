@@ -77,7 +77,7 @@ const year = new Date().getFullYear();
     <div class:list={['footer__cols', { 'footer__cols--4': parEntite.length > 0 }]}>
       <div class="footer__col footer__col--brand">
         <a href={ROUTES.accueil[lang]} class="footer__logo" aria-label={site.nomSite}>
-          <Logo height={34} />
+          <Logo height={34} loading="lazy" />
         </a>
         <h2 class="footer__title mono">{p.titreGroupe}</h2>
         <ul role="list" class="footer__group">
@@ -328,7 +328,7 @@ const year = new Date().getFullYear();
 
   .footer__contact dt {
     color: var(--text-3);
-    font-size: 0.6875rem;
+    font-size: var(--fs-mono);
   }
 
   .footer__contact dd {

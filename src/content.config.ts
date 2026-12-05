@@ -103,7 +103,10 @@ const programme = defineCollection({
 /** Lit une liste YAML (éventuellement vide) et donne à chaque ligne l'identifiant de son logo. */
 function listeLogos(text: string) {
   const data = parseYaml(text) as Array<Record<string, unknown>> | null;
-  return (data ?? []).map((item) => ({ ...item, id: String(item.logo) }));
+  const items = (data ?? []).map((item) => ({ ...item, id: String(item.logo) }));
+  // Liste encore vide : une ligne vide (sans logo, donc jamais affichée)
+  // évite les avertissements « collection vide » à chaque construction.
+  return items.length ? items : [{ id: '_vide', logo: '', nom: '' }];
 }
 
 const logoEntry = z.object({
