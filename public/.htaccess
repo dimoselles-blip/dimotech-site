@@ -1,0 +1,104 @@
+# ═════════════════════════════════════════════════════════════════════
+#  dimotech.fr : réglages du serveur (Hostinger, Apache / LiteSpeed)
+#
+#  Ce fichier est copié à la racine du site à chaque construction.
+#  Il ne concerne que ce site : academy.dimotech.fr a son propre dossier
+#  sur Hostinger et n'est pas touché.
+#
+#  La ligne « Content-Security-Policy » est complétée automatiquement à la
+#  construction (empreintes des scripts du site). Ne la modifiez pas à la
+#  main dans le dossier dist/ : modifiez ce fichier-ci.
+# ═════════════════════════════════════════════════════════════════════
+
+Options -Indexes
+DirectoryIndex index.html index.php
+AddDefaultCharset utf-8
+
+# ─── Pages d'erreur ──────────────────────────────────────────────────
+# Les adresses /en/… ont leur page en anglais : voir en/.htaccess.
+ErrorDocument 404 /404.html
+ErrorDocument 403 /404.html
+
+# ─── Types de fichiers ───────────────────────────────────────────────
+<IfModule mod_mime.c>
+  AddType image/avif .avif
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType text/javascript .js .mjs
+  AddCharset utf-8 .html .css .js .mjs .json .xml .txt .svg
+</IfModule>
+
+# ─── Adresses ────────────────────────────────────────────────────────
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1. Une seule adresse pour le site : dimotech.fr, sans « www ».
+  RewriteCond %{HTTP_HOST} ^www\.dimotech\.fr(:\d+)?$ [NC]
+  RewriteRule ^ https://dimotech.fr%{REQUEST_URI} [R=301,L]
+
+  # 2. HTTPS obligatoire (aussi derrière le CDN de Hostinger).
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # 3. Anciennes adresses du site → nouvelles pages (redirections 301).
+  #    [À COMPLÉTER : liste des anciennes adresses] Une ligne par adresse,
+  #    sur ce modèle (sans le « # » du début) :
+  #    RewriteRule ^ancienne-page/?$ /nouvelle-page/ [R=301,L]
+
+  # 4. Pages sans « / » final : une seule redirection, directement en HTTPS.
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.*[^/])$ https://%{HTTP_HOST}/$1/ [R=301,L]
+</IfModule>
+
+# Fichiers cachés du serveur (dossier .git du déploiement, etc.) : introuvables.
+RedirectMatch 404 /\.(?!well-known/)
+
+# ─── Sécurité ────────────────────────────────────────────────────────
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+
+  # Sources autorisées : le site lui-même, et Google Analytics / pixel Meta
+  # (chargés seulement après « Accepter » dans le bandeau cookies).
+  # Les formulaires envoient vers /api/form.php : Brevo n'est appelé que par
+  # le serveur, il n'a rien à faire ici.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' CSP_SCRIPT_HASHES https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://www.facebook.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://*.google.com https://www.facebook.com https://connect.facebook.net; frame-src https://www.facebook.com; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests"
+
+  # Toute autre adresse que dimotech.fr (sous-domaine de test, adresse
+  # provisoire Hostinger) n'est pas indexée par les moteurs de recherche.
+  SetEnvIfNoCase Host ^(www\.)?dimotech\.fr(:\d+)?$ DIMO_PRODUCTION
+  Header always set X-Robots-Tag "noindex, nofollow" env=!DIMO_PRODUCTION
+</IfModule>
+
+# ─── Cache ───────────────────────────────────────────────────────────
+<IfModule mod_headers.c>
+  # Fichiers du dossier _astro/ : leur nom change à chaque modification,
+  # le navigateur peut donc les garder un an.
+  SetEnvIf Request_URI "^/_astro/" DIMO_ASSET
+  Header set Cache-Control "public, max-age=31536000, immutable" env=DIMO_ASSET
+
+  # Pages, plan du site : toujours vérifier s'il y a une nouvelle version.
+  <FilesMatch "\.(html|xml|txt|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+
+  # Images de partage, icône : une semaine.
+  <FilesMatch "\.(png|jpe?g|webp|avif|svg|ico)$">
+    Header set Cache-Control "public, max-age=604800" env=!DIMO_ASSET
+  </FilesMatch>
+
+  # Formulaires : jamais mis en cache.
+  <FilesMatch "\.php$">
+    Header set Cache-Control "no-store"
+  </FilesMatch>
+</IfModule>
+
+# ─── Compression ─────────────────────────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>

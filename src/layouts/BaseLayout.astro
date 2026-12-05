@@ -1,6 +1,6 @@
 ---
 import '~/styles/global.css';
-import type { Lang } from '~/i18n/routes';
+import { routeKeyFromPath, type Lang } from '~/i18n/routes';
 import { getReglages, getSite } from '~/lib/content';
 import Fonts from '~/components/layout/Fonts.astro';
 import Seo from '~/components/layout/Seo.astro';
@@ -37,6 +37,9 @@ const {
 } = Astro.props;
 const site = await getSite(lang);
 const reglages = await getReglages();
+// Image de partage générée pour chaque page (src/pages/og/) ; Merci et 404 reprennent celle de l'accueil.
+const pageKey = routeKeyFromPath(Astro.url.pathname);
+const shareImage = ogImage ?? `/og/${lang}/${pageKey && pageKey !== 'merci' ? pageKey : 'accueil'}.png`;
 ---
 
 <!doctype html>
@@ -50,7 +53,7 @@ const reglages = await getReglages();
       document.documentElement.classList.add('js');
     </script>
     <Fonts />
-    <Seo {lang} {title} {description} {ogImage} {noindex} {jsonLd} />
+    <Seo {lang} {title} {description} ogImage={shareImage} {noindex} {jsonLd} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <slot name="head" />

@@ -1,9 +1,11 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import htaccessCsp from './integrations/htaccess-csp.mjs';
 
-// Adresse publique du site. Sur le sous-domaine de test, la GitHub Action
-// remplace cette valeur via la variable SITE_URL.
+// Adresse publique du site, utilisée dans les balises (canonical, partage,
+// plan du site). Le sous-domaine de test garde ces adresses : il n'est pas
+// indexé (voir public/.htaccess). Une variable SITE_URL peut la remplacer.
 const SITE_URL = process.env.SITE_URL || 'https://dimotech.fr';
 
 export default defineConfig({
@@ -26,6 +28,8 @@ export default defineConfig({
     sitemap({
       filter: (page) => !/\/(merci|thank-you|404)\/?$/.test(page),
     }),
+    // En dernier : complète la politique de sécurité de dist/.htaccess.
+    htaccessCsp(),
   ],
   devToolbar: {
     enabled: false,

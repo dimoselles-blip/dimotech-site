@@ -29,6 +29,8 @@ npm run check      # vérifie les types et les fichiers de contenu
 | `src/pages/` | Les adresses du site (une ligne par page et par langue) |
 | `src/styles/global.css` | Le système de design : couleurs, typographies, boutons, champs |
 | `public/api/` | Le script PHP qui reçoit les formulaires et les envoie à Brevo (voir `BREVO.md`) |
+| `public/.htaccess` | Réglages du serveur : HTTPS, redirections, sécurité, cache |
+| `.github/workflows/` | Construction et publication automatiques |
 
 ## Fichiers attendus dans `assets/`
 
@@ -46,14 +48,24 @@ bloc qui l'utilise ne s'affiche pas (jamais d'image cassée).
 | `assets/photos/morelle-atin-portrait.jpg` ✓ | Portrait de la fondatrice |
 | `assets/partenaires/*.png` | Logos des partenaires (PNG transparent ou SVG) |
 | `assets/clients/*.png` | Logos des clients |
-| `assets/guide/debuter-en-data-analyse.pdf` | Le guide gratuit |
+| `assets/intervenants/*.jpg` | Photos des intervenants du SADIA |
+| `assets/guide/debuter-en-data-analyse.pdf` | Le guide gratuit (facultatif ici : il est envoyé par Brevo, voir `BREVO.md`) |
 | `assets/guide/guide-couverture.jpg` | Couverture du guide (sinon couverture dessinée en CSS) |
 | `assets/fonts/satoshi/Satoshi-Medium.woff2` et `Satoshi-Bold.woff2` | Police des titres (sinon DM Sans) |
 
 ## Documentation
 
-- `BREVO.md` : relier les formulaires à Brevo (listes, attributs, clé API,
-  mode test, envoi automatique du guide).
+| Fichier | Pour quoi faire |
+|---|---|
+| `MODIFIER-LE-CONTENU.md` | Changer un texte, ajouter un logo partenaire, un intervenant du SADIA ou un événement, remplacer une photo |
+| `DEPLOIEMENT.md` | Mettre le site en ligne sur Hostinger, le site de test, la bascule de dimotech.fr, les redirections, la solution de secours |
+| `BREVO.md` | Relier les formulaires à Brevo (listes, attributs, clé API, mode test, envoi automatique du guide) et la mesure d'audience |
+| `A-COMPLETER.md` | Tout ce qui manque ou reste à relire, page par page |
 
-Les guides pour modifier le contenu, déployer et compléter les
-informations manquantes arrivent avec les phases suivantes.
+## Mise en ligne
+
+À chaque modification de `main`, l'action GitHub
+`.github/workflows/deploy.yml` vérifie et construit le site, puis publie
+`dist/` sur la branche `deploy`, que Hostinger récupère (voir
+`DEPLOIEMENT.md`). La clé Brevo (`public/api/config.php`) n'est jamais dans
+Git : on la crée à la main sur le serveur, à partir de `config.example.php`.

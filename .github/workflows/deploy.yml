@@ -1,0 +1,104 @@
+# ─────────────────────────────────────────────────────────────────────
+#  Construction et publication du site
+#
+#  À chaque modification de la branche « main », chaque lundi matin,
+#  ou en cliquant sur « Run workflow » dans l'onglet Actions de GitHub :
+#    1. le site est vérifié puis construit (dossier dist/) ;
+#    2. le résultat est publié sur la branche « deploy » ;
+#    3. Hostinger récupère la branche « deploy » (voir DEPLOIEMENT.md).
+#
+#  La clé Brevo (api/config.php) n'est jamais dans GitHub : elle est
+#  créée une seule fois à la main sur le serveur et n'est pas touchée
+#  par les publications.
+# ─────────────────────────────────────────────────────────────────────
+name: Publier le site
+
+on:
+  push:
+    branches: [main]
+  # Chaque lundi matin : les événements passés disparaissent de l'accueil.
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Une seule publication à la fois, dans l'ordre des modifications.
+concurrency:
+  group: publication
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    name: Construire et publier
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Vérifier le code et les contenus
+        run: npx astro check
+
+      - name: Construire le site
+        run: npm run build
+        env:
+          # Facultatif : variable « SITE_URL » (Settings → Secrets and
+          # variables → Actions → Variables). Par défaut : https://dimotech.fr
+          SITE_URL: ${{ vars.SITE_URL }}
+
+      - name: Contrôler le résultat
+        run: |
+          set -eu
+          for fichier in index.html en/index.html 404.html .htaccess robots.txt sitemap-index.xml api/form.php; do
+            test -f "dist/$fichier" || { echo "::error::Fichier manquant après la construction : $fichier"; exit 1; }
+          done
+          if grep -q CSP_SCRIPT_HASHES dist/.htaccess; then
+            echo "::error::La politique de sécurité de .htaccess n'a pas été complétée."; exit 1
+          fi
+          if [ -e dist/api/config.php ] || [ -e dist/api/data ]; then
+            echo "::error::config.php ou api/data ne doivent jamais être publiés."; exit 1
+          fi
+
+      - name: Publier sur la branche deploy
+        run: |
+          set -euo pipefail
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          SORTIE="$RUNNER_TEMP/deploy"
+
+          # La branche deploy garde son historique : Hostinger n'a qu'à
+          # récupérer la nouvelle version (« git pull »).
+          if git ls-remote --exit-code --heads origin deploy > /dev/null; then
+            git fetch --depth=1 origin deploy
+            git worktree add --detach "$SORTIE" FETCH_HEAD
+            cd "$SORTIE"
+            git checkout -B deploy
+          else
+            git worktree add --detach "$SORTIE"
+            cd "$SORTIE"
+            git checkout --orphan deploy
+          fi
+
+          # Remplace tout le contenu par le site construit.
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$GITHUB_WORKSPACE/dist/." .
+          git add --all
+
+          if git diff --cached --quiet; then
+            echo "Le site construit est identique à la version publiée : rien à publier."
+            exit 0
+          fi
+          git commit --quiet -m "Site construit depuis ${GITHUB_SHA::7}"
+          git push origin deploy
+          echo "Publié sur la branche deploy (version ${GITHUB_SHA::7})." >> "$GITHUB_STEP_SUMMARY"
